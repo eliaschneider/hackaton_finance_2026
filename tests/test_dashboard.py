@@ -316,7 +316,8 @@ def test_models_tab_shows_the_archil_comparison(demo, monkeypatch):
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
     verdicts = [s.value for s in list(at.success) + list(at.warning)]
-    assert any(c["verdict"]["status"].capitalize() in v for v in verdicts)
+    expected = "stays in charge" if c["verdict"]["status"] == "champion kept" else "takes over"
+    assert any(expected in v for v in verdicts)
     tables = [df.value for df in at.dataframe]
     assert any("Archil fork" in t.columns and len(t) == len(c["models"]) for t in tables)
     assert any("Challenger better" in t.columns for t in tables)
@@ -352,3 +353,13 @@ def test_live_replay_plays_to_the_last_day(monkeypatch):
     assert at.select_slider[0].value == date(2026, 1, 30)
     labels = {m.label: m.value for m in at.metric}
     assert labels["Simulated profit so far"].startswith("+$") and labels["Day"] == "Fri Jan 30"
+
+
+def test_models_verdict_in_plain_words(demo, monkeypatch):
+    monkeypatch.setenv("ARCHIL_DIR", str(ROOT / "out" / "archil"))
+    if data.comparison() is None:
+        pytest.skip("no committed comparison record")
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    text = " ".join(s.value for s in list(at.success) + list(at.warning))
+    assert "stays in charge" in text or "takes over" in text
+    assert "skill_vs_pjm" not in text and "coverage_80" not in text  # no raw field names on screen

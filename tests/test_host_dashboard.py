@@ -10,7 +10,8 @@ from archil_runner import host_dashboard as h
 def test_bundle_has_what_the_dashboard_reads(tmp_path):
     names = set(tarfile.open(h.bundle(tmp_path / "site.tgz")).getnames())
     for need in ("app/dashboard.py", "app/data.py", "policy.yaml", "replay/run.py", "governor/checks.py",
-                 "events/institutions.json", "events/seed_fern.json", "out/replay/decisions.parquet"):
+                 "events/institutions.json", "events/seed_fern.json", "out/replay/decisions.parquet",
+                 "docs/walkthrough.md", "docs/about.md"):
         assert need in names, need
     assert not any(n.startswith(".env") or "/.env" in n for n in names)
 

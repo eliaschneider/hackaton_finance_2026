@@ -478,6 +478,29 @@ def _score_chart(models: list[dict], metric: str, title: str, target: float | No
     return _grid(f)
 
 
+def verdict_sentence(v: dict) -> str:
+    """The promotion gate's verdict in plain words, from its checks (compare.py: the challenger must
+    be better on both skill vs PJM and closeness to the 80% target)."""
+    c = v.get("checks", {})
+    sk, cov = c.get("skill_vs_pjm", {}), c.get("coverage_80", {})
+    if not sk or not cov:
+        return f"**{v['status'].capitalize()}.** {v.get('reason', '')}"
+    target = cov.get("target", 0.8)
+    range_word = "closer to" if cov.get("challenger_better") else "further from"
+    skill_word = "more" if sk.get("challenger_better") else "less"
+    cov_txt = (f"its range was {range_word} the {target:.0%} target, "
+               f"{cov['challenger']:.0%} of hours inside vs {cov['champion']:.0%}")
+    sk_txt = f"it cut PJM's error {skill_word}, {sk['challenger']:.1%} vs {sk['champion']:.1%}"
+    who = "The challenger, PJM's forecast plus a fixed band,"
+    if v["status"] != "champion kept":
+        return f"**The challenger takes over.** {who} won both checks: {cov_txt}, and {sk_txt}."
+    wins = [t for t, ok in ((cov_txt, cov.get("challenger_better")), (sk_txt, sk.get("challenger_better"))) if ok]
+    losses = [t for t, ok in ((cov_txt, cov.get("challenger_better")), (sk_txt, sk.get("challenger_better"))) if not ok]
+    body = (f"{who} won one check ({wins[0]}) but lost the other: {losses[0]}." if wins
+            else f"{who} lost both checks: {' and '.join(losses)}.")
+    return f"**Our model stays in charge.** {body} It must win both to take over."
+
+
 def models_tab() -> None:
     """Champion vs challenger, each backtested on its own Archil fork of the same frozen data, and
     the promotion gate's verdict. Reads out/archil/comparison.json (archil_runner)."""
@@ -491,8 +514,7 @@ def models_tab() -> None:
              if c.get("backend") == "archil" else "**locally** (Archil not used for this record)")
     st.markdown(f"Both models were backtested {where}.")
     kept = v["status"] == "champion kept"
-    (st.success if kept else st.warning)(
-        f"**{v['status'].capitalize()}: {MODEL_NAMES.get(v['promoted_model'], v['promoted_model'])}.** {v['reason']}.")
+    (st.success if kept else st.warning)(verdict_sentence(v))
     a, b = st.columns(2)
     a.plotly_chart(_score_chart(models, "coverage_80", "Actual load inside our 80% range", target=0.8),
                    width="stretch")
