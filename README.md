@@ -142,13 +142,13 @@ Champion and challenger backtested on the same frozen data snapshot. Test window
 | LightGBM champion `lgbm-v1` | +5.5% | 70% | 796 | +14.8% | 35% |
 | PJM-band challenger `pjm-band-v1` | +3.9% | 74% | 810 | +24.7% | 50% |
 
-Verdict: **champion kept** (the challenger is not better on skill). Record: [`out/archil/comparison.json`](out/archil/comparison.json). The committed record is from the **local fallback** run; see Sponsor tools.
+Verdict: **champion kept** (the challenger is not better on skill). Record: [`out/archil/comparison.json`](out/archil/comparison.json). The committed record is from a **real Archil run**: one snapshot sandbox, one fork per model; its numbers are identical to the local run.
 
 ## Sponsor tools
 
 | Tool | Job in the system | Status |
 |---|---|---|
-| **Archil** | Freeze the data as a checkpoint, then backtest each model on its own fork of it, so the comparison is on identical data | Runner and gate built ([`archil_runner/`](archil_runner/)). Committed record is the local fallback until a real fork run is captured |
+| **Archil** | Freeze the data as a checkpoint, then backtest each model on its own fork of it, so the comparison is on identical data | Real fork run ([`archil_runner/`](archil_runner/)): snapshot sandbox paused as the checkpoint, `lgbm` and `pjm-band` each on its own fork, about 40 s end to end; results match the local run |
 | **Oasis** | Human approval of escalated orders: the request is posted to a room and the risk officer replies APPROVE or REJECT | Client built ([`approval/oasis.py`](approval/oasis.py)). The dashboard button is the working path and answers the same request |
 | **MongoDB Atlas** | Store for closure observations and the daily index | Built, with a local file fallback |
 | **You.com** | Verifies seeded closures with cited search results, and explains forecast misses after the fact | Built. January 27 results are cached so the demo runs offline |
