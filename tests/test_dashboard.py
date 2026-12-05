@@ -331,6 +331,18 @@ def test_models_tab_without_a_record(demo, tmp_path, monkeypatch):
     assert any("No model comparison yet" in m.value for m in at.markdown)
 
 
+def test_closures_grid_zones_by_days_with_version_switch(demo):
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    at.radio(key="view").set_value("Closures").run()
+    assert not at.exception, at.exception
+    switch = at.radio(key="grid-version")
+    assert len(switch.options) == 2 and "Day-ahead" in switch.value
+    switch.set_value(switch.options[1]).run()
+    assert not at.exception, at.exception
+    tables = [df.value for df in at.dataframe if "deadline" in df.value.columns]
+    assert tables and all(v.startswith(("✅", "⏰")) for v in tables[0]["deadline"])
+
+
 def test_each_day_opens_with_the_outcome_hidden(demo):
     # U4: actual load stays hidden until "Reveal outcome"; moving to another day hides it again.
     at = AppTest.from_file(DASH, default_timeout=60).run()
