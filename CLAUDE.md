@@ -2,6 +2,9 @@
 
 Hackathon build. Deadline 4:30 PM ET. Prefer the simplest thing that works.
 
+See `requirements.md` for what to build and `implementation-plan.md` for how.
+`PLAN.md` is the task checklist; `tasks/` holds one brief per task with a ready prompt.
+
 ## Rules
 - Python 3.11+. Dependencies in pyproject.toml. Run pytest before every commit.
 - Ownership: Person A owns data/, forecast/, agent/, governor/, replay/.
@@ -16,6 +19,8 @@ Hackathon build. Deadline 4:30 PM ET. Prefer the simplest thing that works.
 - All trades are simulated. Nothing is sent to PJM.
 - Never commit .env, data/cache/, out/ or model weights.
 - Keep functions small and typed. No new frameworks without asking.
+- UI: Streamlit and Plotly only. The dashboard reads out/replay/ and the index
+  table, never the models. Profit and loss is always labelled "Simulated".
 
 ## Commands
 - Tests: pytest -q
