@@ -169,6 +169,22 @@ def _approvals_allowed() -> tuple[bool, str]:
     return False, "Enter the approver password to approve or reject."
 
 
+def miss_explanation(day: date) -> None:
+    """After-the-fact You.com Research answer for the day's forecast miss, under the chart.
+    Retrospective: never read by the agent or the governor (events/explain.py)."""
+    from events.explain import explanation_for
+
+    why = explanation_for(day)
+    if not why:
+        return
+    with st.expander(f"Why did PJM's forecast miss by {abs(why['err_mw']):,.0f} MW? "
+                     "(after the fact, You.com Research)"):
+        st.markdown(why["primary_cause"])
+        for e in why["evidence"][:4]:
+            st.markdown(f"- [{e['claim']}]({e['url']})")
+        st.caption(why["label"])
+
+
 def approval_card(t: data.Tables, day: date, human: pd.DataFrame) -> None:
     st.subheader("Waiting for a human")
     answered = set(human["order_id"]) if not human.empty else set()
@@ -181,15 +197,6 @@ def approval_card(t: data.Tables, day: date, human: pd.DataFrame) -> None:
         return
     allowed, note = _approvals_allowed()
     st.caption(note)
-    from events.explain import explanation_for  # cached You.com Research answer, if any
-
-    why = explanation_for(day)
-    if why:
-        with st.expander("Why did the forecast miss? (after the fact, You.com Research)"):
-            st.markdown(why["primary_cause"])
-            for e in why["evidence"][:4]:
-                st.markdown(f"- [{e['claim']}]({e['url']})")
-            st.caption(why["label"])
     for o, d in todo:
         with st.container(border=True):
             st.markdown(f"**{data.ACTIONS[o['direction']]}, {int(o['hour']):02d}:00, {o['mw']:.0f} MW** "
@@ -241,6 +248,8 @@ def main() -> None:
         st.subheader("Power use: our forecast vs the grid operator's")
         reveal = st.toggle("Show what actually happened", value=True)
         st.plotly_chart(forecast_chart(t.replay["forecasts"], day, reveal), width="stretch")
+        if reveal:
+            miss_explanation(day)
     with right:
         st.subheader("Earned authority")
         st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch")

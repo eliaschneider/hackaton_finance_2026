@@ -1,0 +1,51 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Prince William County Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "pwcs.edu"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:25+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.pwcs.edu/news/2026/01/weather_monitoring_and_student_safety",
+     "title": "Weather Monitoring and Our Commitment to Student Safety - Prince ...",
+     "description": "Dear PWCS Families and Community Members, · The safety of our students, staff, and families is always our top priority. As weather conditions across our region continue to develop, I want to assure you that Prince William County Public Schools is actively monitoring the situation and working ...",
+     "thumbnail_url": "https://www.pwcs.edu/userfiles/servers/server_340140/image/news/2025-26/20260123-mcdade-letter-snowplow.webp",
+     "original_thumbnail_url": "https://www.pwcs.edu/userfiles/servers/server_340140/image/news/2025-26/20260123-mcdade-letter-snowplow.webp",
+     "page_age": "2026-01-23T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pwcs.edu&size=128",
+     "snippets": [
+      "Together, we evaluate conditions across our large and diverse county to determine the safest course of action. As of Thursday, January 22, the Governor of Virginia has announced a State of Emergency, and Prince William County is under a Winter Storm Warning starting Saturday night.",
+      "The safety of our students, staff, and families is always our top priority. As weather conditions across our region continue to develop, I want to assure you that Prince William County Public Schools is actively monitoring the situation and working closely with our state and local partners to make informed decisions.",
+      "Sincerely, LaTanya D. McDade, Ed.D. Superintendent Prince William County Public Schools"
+     ]
+    },
+    {
+     "url": "https://www.pwcs.edu/events/2026/01/last_day_of_second_marking_period",
+     "title": "Last Day of Second Marking Period - Prince William County Public ...",
+     "description": "Skip navigation · Prince William County Public Schools · Auto Translate · Schools · Translations · Last Day of Second Marking Period · View the 2025-26 school calendar · Details · January 22, 2026",
+     "thumbnail_url": "https://www.pwcs.edu/events/2026/01/last_day_of_second_marking_period",
+     "original_thumbnail_url": "https://www.pwcs.edu/events/2026/01/last_day_of_second_marking_period",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pwcs.edu&size=128",
+     "snippets": [
+      "View the 2025-26 school calendar · January 22, 2026 · Academic · Add to Google Add to Outlook Add to Yahoo Download as iCal · Back to Events ·"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Prince William County Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "e8eb90b9-34bc-4689-801e-98d97e9ea5bf",
+   "latency": 0.3241133429692127
+  }
+ }
+}

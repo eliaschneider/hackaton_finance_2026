@@ -1,0 +1,74 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Chicago Public Schools closed Friday January 23 2026 winter storm",
+  "freshness": "2026-01-19to2026-01-24",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "cps.edu"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:13+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.cps.edu/media/community-updates/2026/january/classes-canceled-january-23/",
+     "title": "Classes and After-School Activities Canceled on Friday, January ...",
+     "description": "In a letter to families, CPS announces that classes and after-school programming will be canceled on Friday, January 23, 2026.",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.cps.edu&size=128",
+     "snippets": [
+      "There will be no remote learning for students tomorrow — Friday, January 23. We expect that classes will resume for all students on Monday, January 26. Here are some tips to help everyone stay warm during these very cold days: ... All Chicago Park District buildings and Chicago Public Library locations will be open during their normal business hours on Friday, January 23 as options for taking shelter from the cold.",
+      "The We Got You Illinois website, which includes a comprehensive list of food pantries, meal programs, and food distribution partners throughout Chicago and Cook County. Again, classes and after-school activities are canceled for all CPS students on Friday, January 23.",
+      "Todos los edificios del Distrito de Parques de Chicago y sucursales de la Biblioteca Pública de Chicago estarán abiertos y operando durante sus horarios regulares el viernes, 23 de enero, y son opciones para refugiarse del frío. Chicago también está operando varios centros de calefacción que pueden ser accesados durante los meses de invierno.",
+      "El sitio web de We Got You Illinois, que ofrece una lista detallada de despensas de alimentos, programas de alimento y organizaciones colaboradoras en Chicago y Cook County que distribuyen comida. Repetimos: las clases han sido canceladas para todos los estudiantes de CPS el viernes, 23 de enero."
+     ]
+    },
+    {
+     "url": "https://www.cps.edu/press-releases/2026/january/chicago-public-schools-cps-closed-tomorrow-friday-123-due-to-severe-weather/",
+     "title": "Chicago Public Schools (CPS) Closed Tomorrow, Friday, 1/23, Due ...",
+     "description": "All Chicago Public Schools (CPS) will be closed on Friday January 23, 2026 due to severe weather.",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.cps.edu&size=128",
+     "snippets": [
+      "CPS expects that classes will resume for all students on Monday, January 26 and any missed athletic competitions will be rescheduled. OEMC and the National Weather service is advising the public to remain inside and limit unnecessary trips outdoors. Chicago is also operating several warming centers that can be accessed throughout the winter months."
+     ]
+    },
+    {
+     "url": "https://www.cps.edu/media/community-updates/2026/january/community-letter-01-23-26/",
+     "title": "End of Week Message: Updates for a Frigid Friday | Chicago Public ...",
+     "description": "In a letter to families and staff, Interim Superintendent/CEO Dr. Macquline King shares up-to-date information from across CPS.",
+     "page_age": "2026-01-23T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.cps.edu&size=128",
+     "snippets": [
+      "You can share your feedback by completing this very brief survey by the deadline of Tuesday, January 27, 2026, at noon. The survey provides three options for the 2026–27 calendar and asks you to choose the one you prefer most.",
+      "CPS high school students are encouraged to unlock their potential with real-world experience through an internship this summer! This opportunity is open to all students ages 16 and older, including soon-to-be graduates from the Class of 2026.",
+      "Winter programs are happening (Spots still remain). Find something to get you out and active over winter! There is something for every age group throughout the city, and classes are very affordable. Most programs run January 5 through March 15, 2026.",
+      "The Chicago Board of Education is currently considering what CPS’ academic calendars should look like for the next two school years (SY 2026–27 and SY 2027–28), and they need your feedback!"
+     ]
+    },
+    {
+     "url": "https://www.cps.edu/media/community-updates/2026/january/academic-calendar/",
+     "title": "Help Shape Next Year’s Academic Calendar | Chicago Public Schools",
+     "description": "In a letter to families, staff, and students, CPS shares a survey about its academic calendar.",
+     "page_age": "2026-01-21T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.cps.edu&size=128",
+     "snippets": [
+      "You can share your feedback by completing this very brief survey by Tuesday, January 27, 2026, at noon. The survey provides three options for the 2026–27 calendar and asks you to choose the one you prefer most.",
+      "Pueden compartir sus opiniones completando esta brevísima encuesta antes del mediodía del martes, 27 de enero. La encuesta ofrece tres opciones para el calendario 2026-27 y les pide que elijan cuál prefieren.",
+      "As you may be aware, the Chicago Board of Education is currently considering what CPS’ academic calendars should look like for the next two school years (SY 2026–27 and SY 2027–28).",
+      "Como quizás sepan, la Junta de Educación de Chicago actualmente está considerando cómo deben verse los calendarios académicos de CPS para los próximos dos años escolares (2026-27 y 2027-28)."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Chicago Public Schools closed Friday January 23 2026 winter storm",
+   "search_uuid": "5e28e136-7071-421e-8776-19a49f138519",
+   "latency": 0.3059617339167744
+  }
+ }
+}

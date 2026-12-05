@@ -1,0 +1,40 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Columbus City Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "ccsoh.us"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:17+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.ccsoh.us/p/~board/columbus-city-schools-news/post/ccs-announces-restart-refocus-raise-your-attendance-challenge-winners",
+     "title": "CCS Announces “Restart, Refocus, Raise Your Attendance!” ...",
+     "description": "CCS recognizes the district's most improved elementary, middle and high schools in the Restart, Refocus, Raise Your Attendance! Challenge ​​​​​​​held December 15, 2025-January 9, 2026.",
+     "thumbnail_url": "https://resources.finalsite.net/images/v1769200846/ccsohus/wiocp2abakmpt6ubvikw/RestartRefocusRaiseYourAttendanceChallengeWinnersThumbnail.png",
+     "original_thumbnail_url": "https://resources.finalsite.net/images/v1769200846/ccsohus/wiocp2abakmpt6ubvikw/RestartRefocusRaiseYourAttendanceChallengeWinnersThumbnail.png",
+     "page_age": "2026-01-23T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.ccsoh.us&size=128",
+     "snippets": [
+      "January 23, 2026 -- Columbus City Schools (CCS) proudly celebrates the winners of the Restart, Refocus, Raise Your Attendance!",
+      "Columbus Africentric Middle School’s attendance gains were driven by a clear focus on school culture, goal setting, and consistency, especially during the weeks surrounding winter break.",
+      "Columbus Scioto High School’s improvement reflects the power of intentional relationships, targeted supports, and consistent communication with students and families.",
+      "Columbus Africentric Middle School – Middle School Division Winner"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Columbus City Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "b69a4f16-b904-492a-babd-84c09ef57c3c",
+   "latency": 0.3366702030180022
+  }
+ }
+}

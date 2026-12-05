@@ -1,0 +1,91 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Columbus City Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:18+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.dispatch.com/story/news/local/2026/01/25/columbus-schools-closings-jan-26-snow-storm/88267775007/",
+     "title": "Columbus area school closings for Jan. 26 after Winter Storm Fern",
+     "description": "Some central Ohio schools have closed Jan. 26 due to an avalanche of snow and bitter cold winds across the area.",
+     "thumbnail_url": "https://www.gannett-cdn.com/authoring/authoring-images/2026/01/25/NCOD/88350326007-winter-storm-fern-ac-21.JPG?auto=webp&crop=4499,2531,x0,y234&format=pjpg&width=1200",
+     "original_thumbnail_url": "https://www.gannett-cdn.com/authoring/authoring-images/2026/01/25/NCOD/88350326007-winter-storm-fern-ac-21.JPG?auto=webp&crop=4499,2531,x0,y234&format=pjpg&width=1200",
+     "page_age": "2026-01-26T11:39:33",
+     "favicon_url": "https://you.com/favicon?domain=www.dispatch.com&size=128",
+     "snippets": [
+      "Update: All classes and activities at all Columbus State locations are canceled on Monday, Jan. 26, and Tuesday, Jan. 27, due to ongoing weather conditions. All non-essential employees scheduled to work Monday and Tuesday should do so remotely. pic.twitter.com/CqB2kVgqeT— Columbus State (@cscc_edu) January 25, 2026"
+     ]
+    },
+    {
+     "url": "https://www.yahoo.com/news/articles/see-central-ohio-schools-canceled-180230533.html",
+     "title": "See which central Ohio schools canceled class Jan. 26 due to snow",
+     "description": "Some central Ohio schools have closed Jan. 26 due to an avalanche of snow and bitter cold winds across the area.",
+     "thumbnail_url": "https://s.yimg.com/ny/api/res/1.2/FkJTujVgIOzg7nKJZXw1eQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD04MDA7Y2Y9d2VicA--/https://media.zenfs.com/en/the-columbus-dispatch/a504ca4bd620cd4f94dc316a83201fda",
+     "original_thumbnail_url": "https://s.yimg.com/ny/api/res/1.2/FkJTujVgIOzg7nKJZXw1eQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD04MDA7Y2Y9d2VicA--/https://media.zenfs.com/en/the-columbus-dispatch/a504ca4bd620cd4f94dc316a83201fda",
+     "page_age": "2026-01-25T18:02:30",
+     "favicon_url": "https://you.com/favicon?domain=www.yahoo.com&size=128",
+     "snippets": [
+      "A cross country skier glides through the Scioto Mile as Winter Storm Fern continues to dump snow on the Columbus area on Jan. 25, 2026.",
+      "Some central Ohio schools have closed Jan. 26 due to the snow and cold winds from a severe winter storm that dumped several inches of snow across central Ohio. By mid-day Jan. 25, roughly 8 inches of snow had fallen in Columbus and various suburbs in Franklin County.",
+      "This article originally appeared on The Columbus Dispatch: Columbus area school closings for Jan. 26 after Winter Storm Fern",
+      "All Columbus City Schools classes and extracurricular activities are canceled for Jan."
+     ]
+    },
+    {
+     "url": "https://www.nbc4i.com/news/local-news/central-ohio-news/is-there-school-on-monday-columbus-area-closings-for-jan-26-2026/",
+     "title": "Is there school on Monday? Columbus area closings for Jan. 26, ...",
+     "description": "COLUMBUS, Ohio (WCMH) – A massive weekend winter storm that shut down central Ohio is leading to schools being closed on Monday. The storm was expected to leave about a foot of snow on the ground, with temperatures remaining so cold in the upcoming week that it will have no immediate chance ...",
+     "thumbnail_url": "https://www.nbc4i.com/wp-content/uploads/sites/18/2019/09/school-bus-in-snow.jpg?w=1280",
+     "original_thumbnail_url": "https://www.nbc4i.com/wp-content/uploads/sites/18/2019/09/school-bus-in-snow.jpg?w=1280",
+     "page_age": "2026-01-26T09:25:28",
+     "favicon_url": "https://you.com/favicon?domain=www.nbc4i.com&size=128",
+     "snippets": [
+      "COLUMBUS, Ohio (WCMH) – A massive weekend winter storm that shut down central Ohio is leading to schools being closed on Monday. The storm was expected to leave about a foot of snow on the ground, with temperatures remaining so cold in the upcoming week that it will have no immediate chance to melt.",
+      "COLUMBUS, Ohio (WCMH) – A massive weekend winter storm that shut down central Ohio is leading to schools being closed on Monday. The storm was expected to leave about a foot of snow on the ground, …",
+      "For the latest weather conditions, you can use the Storm Team 4 weather app or check out our radar, alerts and traffic pages."
+     ]
+    },
+    {
+     "url": "https://www.usatoday.com/story/news/nation/2026/01/25/snowstorm-canceled-classes-from-nyc-ohio-tennessee/88351910007/",
+     "title": "Schools close due to massive winter storm in NYC, Ohio, Georgia, more",
+     "description": "The massive snowstorm that has blanketed large swaths of the country has caused shools to cancel classes. See where.",
+     "thumbnail_url": "https://www.usatoday.com/gcdn/authoring/authoring-images/2026/01/25/USAT/88352686007-usatsi-27889043.jpg?crop=4560,2566,x0,y237&width=3200&height=1801&format=pjpg&auto=webp",
+     "original_thumbnail_url": "https://www.usatoday.com/gcdn/authoring/authoring-images/2026/01/25/USAT/88352686007-usatsi-27889043.jpg?crop=4560,2566,x0,y237&width=3200&height=1801&format=pjpg&auto=webp",
+     "page_age": "2026-01-25T22:12:30",
+     "favicon_url": "https://you.com/favicon?domain=www.usatoday.com&size=128",
+     "snippets": [
+      "Updated Jan. 25, 2026, 5:12 p.m. ET ... The massive winter storm that has blanketed a wide swath of the country has caused school districts to cancel classes for at least Monday, Jan. 26.",
+      "Other area districts that will be closed Jan. 26 include Northwest Local School District, Sycamore Community Schools and North College Hill City Schools. Cincinnati closures: Districts closed Monday due to snowstorm · All Columbus City Schools classes and extracurricular activities are canceled for Jan.",
+      "The campus will be open with limited services available. All classes will take place virtually instead of on campus for Jan. 26 and Jan. 27, according to the university. Columbus closures: See which central Ohio schools canceled class Jan.",
+      "26, but faculty may still hold classes remotely, according to the school. Essential campus personnel in facilities, dining services and public safety are all still asked to report to campus if possible, according to the university. This is a developing story that will be updated as more closures are announced. Contributing: Rachel Wegner, Nashville Tennessean; Aaron Valdez, Cincinnati Enquirer; The Columbus Dispatch"
+     ]
+    },
+    {
+     "url": "https://www.aol.com/articles/snowstorm-causes-schools-close-see-212453446.html",
+     "title": "Aol",
+     "description": "Baltimore City Public Schools will be closed on Jan. 26, the district said. ... Jose Castillo of Tarrytown, NY. walks through snow along Route 9 in Tarrytown during the early hours of the winter storm Jan. 25, 2026. The storm was predicted to drop up to a foot of snow on the lower Hudson Valley.",
+     "page_age": "2026-01-25T22:12:30",
+     "favicon_url": "https://you.com/favicon?domain=www.aol.com&size=128",
+     "snippets": [
+      "Other area districts that will be closed Jan. 26 include Northwest Local School District, Sycamore Community Schools and North College Hill City Schools. Cincinnati closures: Districts closed Monday due to snowstorm · All Columbus City Schools classes and extracurricular activities are canceled for Jan.",
+      "The campus will be open with limited services available. All classes will take place virtually instead of on campus for Jan. 26 and Jan. 27, according to the university. Columbus closures: See which central Ohio schools canceled class Jan.",
+      "26, but faculty may still hold classes remotely, according to the school. Essential campus personnel in facilities, dining services and public safety are all still asked to report to campus if possible, according to the university. This is a developing story that will be updated as more closures are announced. Contributing: Rachel Wegner, Nashville Tennessean; Aaron Valdez, Cincinnati Enquirer; The Columbus Dispatch",
+      "The massive winter storm that has blanketed a wide swath of the country has caused school districts to cancel classes for at least Monday, Jan. 26."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Columbus City Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "f70d6f09-8f6d-4f7e-90ed-9a0f11f3319b",
+   "latency": 0.4577419349225238
+  }
+ }
+}

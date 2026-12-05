@@ -1,0 +1,34 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Baltimore County Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "bcps.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:14+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.bcps.org/calendars/elementary_calendar",
+     "title": "Elementary Calendar - Baltimore County Public Schools",
+     "description": "Texto original · Valora esta traducción · Tu opinión servirá para ayudar a mejorar el Traductor de Google",
+     "favicon_url": "https://you.com/favicon?domain=www.bcps.org&size=128",
+     "snippets": [
+      "Website by SchoolMessenger Presence. © 2026 SchoolMessenger Corporation."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Baltimore County Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "e099231a-f266-41e5-96ee-94c3b2397b9f",
+   "latency": 0.32076183205936104
+  }
+ }
+}

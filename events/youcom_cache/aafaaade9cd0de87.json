@@ -1,0 +1,79 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Maryland state government offices delayed opening Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "dbm.maryland.gov",
+   "governor.maryland.gov",
+   "maryland.gov"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:30+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.mta.maryland.gov/mobility-winter-weather",
+     "title": "Winter Storm – January 2026 | Maryland Transit Administration",
+     "description": "Mobility may begin reducing or narrowing service based on safety factors such as: · Service restoration is based on road conditions, facility access, and the ability to safely complete both outbound and return trips",
+     "page_age": "2026-01-27T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.mta.maryland.gov&size=128",
+     "snippets": [
+      "The Maryland General Assembly’s Office of Legislative Audits operates a toll-free fraud hotline to receive allegations of fraud and/or abuse of State government resources. Information reported to the hotline in the past has helped to eliminate certain fraudulent activities and protect State resources."
+     ]
+    },
+    {
+     "url": "https://governor.maryland.gov/Lists/ExecutiveOrders/Attachments/105/EO%2001.01.2026.02%20Declaration%20of%20a%20State%20of%20Emergency%20-%20Winter%20Storm_Accessible.pdf",
+     "title": "EO 01.01.2026.02 Declaration of a State of Emergency",
+     "description": "Declaration of a State of Emergency - Winter Storm · The State of Maryland is subject to a variety of hazards and disasters,",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=governor.maryland.gov&size=128",
+     "snippets": [
+      "Emergency Management that, as a result of a significant winter storm · expected to impact the State beginning Saturday afternoon, January 24, 2026, and continuing through Monday, January 26, 2026, including the risk · of heavy snow, icing, hazardous road conditions, power outages and ·",
+      "the winter storm. B. All other appropriate State authorities are hereby authorized to activate · their emergency preparedness plans and engage, deploy, use, and · coordinate available resources in furtherance of those plans. C. The Maryland National Guard is hereby called into State service. GIVEN Under My Hand and the Great Seal of the State of Maryland, in the City · of Annapolis, this 23rd Day of January 2026."
+     ]
+    },
+    {
+     "url": "https://governor.maryland.gov/news/press/pages/Governor-Moore-Urges-Marylanders-to-Stay-Vigilant-Ahead-of-Dangerous-Winter-Storm.aspx",
+     "title": "Governor Moore Urges Marylanders to Stay Vigilant Ahead of Dangerous ...",
+     "description": "Published: 1/24/2026 · ANNAPOLIS, MD — Governor Wes Moore this evening reinforced calls for Marylanders to stay vigilant amid the State of Emergency due to the major winter storm and dangerously cold temperatures expected to impact Maryland. The storm will bring hazards including heavy snow, ...",
+     "thumbnail_url": "https://governor.maryland.gov:443/Style%20Library/MD.SharePoint.ToolKit/img/logo.png",
+     "original_thumbnail_url": "https://governor.maryland.gov:443/Style%20Library/MD.SharePoint.ToolKit/img/logo.png",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=governor.maryland.gov&size=128",
+     "snippets": [
+      "Travel may be hazardous to near impossible—and at times potentially life-threatening—throughout the weekend. Marylanders are urged to avoid travel, to follow local forecasts, and to make preparations ahead of the storm’s impact.",
+      "The storm will bring hazards including heavy snow, ice, and wind chills near or below zero across the entire State."
+     ]
+    },
+    {
+     "url": "https://mgaleg.maryland.gov/mgawebsite/Meetings/Day/01272026?cmte=fin",
+     "title": "Meetings - Day(s)",
+     "description": "As of: 1/30/2026 5:06:47 PM · Tuesday, January 27, 2026 · Senate · Finance Committee · Created: 1/16/2026 3:12 PM · Finance Committee - Briefing · 1:00 PM - East Miller Senate Building, Room 3, Annapolis, MD · Cannabis Industry Briefings Agenda ATCC Presentation MCA Presentation OSE ...",
+     "page_age": "2026-01-27T10:35:18",
+     "favicon_url": "https://you.com/favicon?domain=mgaleg.maryland.gov&size=128",
+     "snippets": [
+      "As of: 1/30/2026 5:06:47 PM · Tuesday, January 27, 2026 · Senate · Finance Committee · Created: 1/16/2026 3:12 PM · Finance Committee - Briefing · 1:00 PM - East Miller Senate Building, Room 3, Annapolis, MD · Cannabis Industry Briefings Agenda ATCC Presentation MCA Presentation OSE Presentation ·"
+     ]
+    },
+    {
+     "url": "https://mgaleg.maryland.gov/mgawebsite/Meetings/Day/01282026?cmte=other",
+     "title": "Meetings - Day(s) - Maryland.gov",
+     "description": "CSV and JSON files are common file formats, widely supported by consumer and business applications and is used to move data between programs. The file you download can be imported into Excel, a text editor, browser, or any other application that supports the CSV and JSON formats.",
+     "page_age": "2026-01-28T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=mgaleg.maryland.gov&size=128",
+     "snippets": []
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Maryland state government offices delayed opening Tuesday January 27 2026 winter storm",
+   "search_uuid": "149874fc-24f8-440a-a4d1-f4ddf26a643c",
+   "latency": 0.3590861260308884
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Cincinnati Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "cps-k12.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:16+00:00",
+ "response": {
+  "results": {},
+  "metadata": {
+   "query": "Cincinnati Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "12489081-6ec3-4a71-90ee-4e2c5c7cd8ca",
+   "latency": 0.28255635098321363
+  }
+ }
+}

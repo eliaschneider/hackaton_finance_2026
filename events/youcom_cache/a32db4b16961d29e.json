@@ -1,0 +1,92 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Prince George's County Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:25+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.yahoo.com/news/articles/prince-george-county-schools-closed-205508427.html",
+     "title": "Prince George’s County public schools closed through Thursday ...",
+     "description": "One of the DMV region's largest school districts is set to stay closed through Thursday, after a storm dumped snow and ice across the area over the weekend.",
+     "thumbnail_url": "https://s.yimg.com/lo/mysterio/api/779b1574209632acd177a2aa8ca16f4f413a542efa1ed8a4758a34f0b9a77cea/lightyear_networkapi/resizefill_w900_h600%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwdvm_articles_310%2Feada65f0497fbbcfbbbf67e6a99a5a79",
+     "original_thumbnail_url": "https://s.yimg.com/lo/mysterio/api/779b1574209632acd177a2aa8ca16f4f413a542efa1ed8a4758a34f0b9a77cea/lightyear_networkapi/resizefill_w900_h600%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwdvm_articles_310%2Feada65f0497fbbcfbbbf67e6a99a5a79",
+     "page_age": "2026-01-26T20:55:08",
+     "favicon_url": "https://you.com/favicon?domain=www.yahoo.com&size=128",
+     "snippets": [
+      "28 at five school sites – Drew-Freeman MS, Fairmont Heights HS, Greenbelt MS, Laurel HS, and Surrattsville HS,\" PGCPS said in a news release Monday. Prince George's County Executive Aisha Braveboy said crews are moving into neighborhoods to start plowing streets in residential areas and will continue to make passes along roads through the week. Copyright 2026 Nexstar Media, Inc.",
+      "PRINCE GEORGE'S COUNTY, Md. (DC News Now) — One of the DMV's largest school districts said it would remain closed through Thursday, after a storm dumped snow and ice across the area."
+     ]
+    },
+    {
+     "url": "https://patch.com/maryland/bowie/prince-georges-schools-make-schedule-decision-jan-26",
+     "title": "Prince George's Co. Schools Make Schedule Decision For Jan. 26 ...",
+     "description": "The winter storm has forced Prince George's County Schools to make a schedule change for Monday.",
+     "thumbnail_url": "https://patch.com/img/cdn20/shutterstock/23352305/20260125/093723/styles/patch_image/public/shutterstock-16828438___25213605386.jpg",
+     "original_thumbnail_url": "https://patch.com/img/cdn20/shutterstock/23352305/20260125/093723/styles/patch_image/public/shutterstock-16828438___25213605386.jpg",
+     "page_age": "2026-01-26T03:14:04",
+     "favicon_url": "https://you.com/favicon?domain=patch.com&size=128",
+     "snippets": [
+      "PRINCE GEORGE'S COUNTY, MD — All schools and offices with Prince George's County Public Schools are closed for Monday, officials announced Sunday late afternoon.",
+      "\"The decision to delay or close schools is not taken lightly. Information about the weather is gathered from many sources, including the National Weather Service, county agencies and neighboring school districts. PGCPS transportation supervisors survey roads, school driveways and sidewalks throughout the county."
+     ]
+    },
+    {
+     "url": "https://www.dcnewsnow.com/news/local-news/maryland/prince-georges-county/prince-georges-county-schools-closed-through-thursday-after-snowstorm/",
+     "title": "Prince George’s County public schools closed through Thursday ...",
+     "description": "One of the DMV region's largest school districts is set to stay closed through Thursday, after a storm dumped snow and ice across the area over the weekend.",
+     "thumbnail_url": "https://www.dcnewsnow.com/wp-content/uploads/sites/14/2025/02/GettyImages-1186995494.jpg?w=1280",
+     "original_thumbnail_url": "https://www.dcnewsnow.com/wp-content/uploads/sites/14/2025/02/GettyImages-1186995494.jpg?w=1280",
+     "page_age": "2026-01-26T22:19:07",
+     "favicon_url": "https://you.com/favicon?domain=www.dcnewsnow.com&size=128",
+     "snippets": [
+      "One of the DMV region’s largest school districts is set to stay closed through Thursday, after a storm dumped snow and ice across the area over the weekend.",
+      "Updated: Jan 26, 2026 / 05:19 PM EST · SHARE · PRINCE GEORGE’S COUNTY, Md. (DC News Now) — One of the DMV’s largest school districts said it would remain closed through Thursday, after a storm dumped snow and ice across the area. Prince George’s County Public Schools (PGCPS) announced its schools will be closed for at least three more days, through Thursday, Jan.",
+      "“The school district will implement emergency meal services on Wednesday, Jan. 28 at five school sites – Drew-Freeman MS, Fairmont Heights HS, Greenbelt MS, Laurel HS, and Surrattsville HS,” PGCPS said in a news release Monday."
+     ]
+    },
+    {
+     "url": "https://patch.com/maryland/bowie/trash-collection-schedule-changed-county-buildings-closed-due-winter-storm",
+     "title": "Trash Collection Schedule Changed, County Buildings Closed Due ...",
+     "description": "The county's trash collection schedule has been changed for Monday due to the winter storm, and county buildings also are closed Monday.",
+     "thumbnail_url": "https://patch.com/img/cdn20/users/23352305/20260125/113432/styles/patch_image/public/patch-stock-nor-easter-snow-trash-cans-nunes___25233404826.jpg",
+     "original_thumbnail_url": "https://patch.com/img/cdn20/users/23352305/20260125/113432/styles/patch_image/public/patch-stock-nor-easter-snow-trash-cans-nunes___25233404826.jpg",
+     "page_age": "2026-01-26T07:14:26",
+     "favicon_url": "https://you.com/favicon?domain=patch.com&size=128",
+     "snippets": [
+      "Prince George's Co. Schools Make Schedule Decision For Jan. 26",
+      "PRINCE GEORGE'S COUNTY, MD — County government buildings and the court system are closed Monday due to the winter storm blanketing the state.",
+      "All schools and offices with Prince George's County Public Schools are closed for Monday, officials announced Sunday late afternoon.",
+      "Prince George's County Organics Composting Facility (Upper Marlboro)"
+     ]
+    },
+    {
+     "url": "https://archive.is/v1Vr2",
+     "title": "D.C.-area school and federal government closures for Jan. 26, 2026 ...",
+     "description": "A snow day is close to a lock Monday given the anticipated severity of this winter storm. We think there’s greater than a 90 percent chance all major school systems in the region shut down. ... Note: D.C. Public, Prince William County, Howard County, Carroll County, Charles County and Montgomery ...",
+     "thumbnail_url": "https://archive.is/v1Vr2/5db46cb22714e60adac3dbdbdbee5c6417c2df31/scr.png",
+     "original_thumbnail_url": "https://archive.is/v1Vr2/5db46cb22714e60adac3dbdbdbee5c6417c2df31/scr.png",
+     "page_age": "2026-01-26T16:31:33",
+     "favicon_url": "https://you.com/favicon?domain=archive.is&size=128",
+     "snippets": [
+      "A snow day is close to a lock Monday given the anticipated severity of this winter storm. We think there’s greater than a 90 percent chance all major school systems in the region shut down. ... Note: D.C. Public, Prince William County, Howard County, Carroll County, Charles County and Montgomery County schools are closed for students because of previously scheduled planning days and/or the end of the semester, but will probably decide to close for teachers as well.",
+      "Prince William County Public Schools: Closed; code red for employees · Spotsylvania County Public Schools: Closed; essential personnel report to perform emergency services as necessary ... More than 5 inches of snow and ice is anticipated between Saturday night and Sunday night in the D.C. area at the same time that bitterly cold Arctic air is entrenched. The dangerous winter storm will lead to treacherous roads and sidewalks.",
+      "The Capital Weather Gang predicted the winter storm would likely lead to widespread school closures Monday that may extend deeper into the week. At least two districts — those in Montgomery and Culpeper counties — have announced schools will also be closed Tuesday.",
+      "Howard County Public Schools: Schools and office buildings are closed; virtual workday for staff ... Prince George’s County Public Schools: Closed, with a virtual, professional day for educators."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Prince George's County Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "e507234a-ab00-45ce-b1c4-38f20b2fa711",
+   "latency": 0.4347068219940411
+  }
+ }
+}

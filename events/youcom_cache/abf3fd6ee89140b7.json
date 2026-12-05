@@ -1,0 +1,80 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Loudoun County Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "lcps.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:21+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.lcps.org/article/2652118",
+     "title": "LCPS Middle Schools Inspire Future Innovators on ...",
+     "description": "JavaScript is disabled in your browser · Please enable JavaScript to proceed · A required part of this site couldn’t load. This may be due to a browser extension, network issues, or browser settings. Please check your connection, disable any ad blockers, or try using a different browser",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.lcps.org&size=128",
+     "snippets": []
+    },
+    {
+     "url": "https://www.lcps.org/article/2652420",
+     "title": "School Board Agenda Information January 28, 2026 ...",
+     "description": "JavaScript is disabled in your browser · Please enable JavaScript to proceed · A required part of this site couldn’t load. This may be due to a browser extension, network issues, or browser settings. Please check your connection, disable any ad blockers, or try using a different browser",
+     "page_age": "2026-01-24T10:35:27",
+     "favicon_url": "https://you.com/favicon?domain=www.lcps.org&size=128",
+     "snippets": []
+    },
+    {
+     "url": "https://www.lcps.org/o/hr/page/school-calendar/",
+     "title": "School Calendar | Human Resources and Talent Development",
+     "description": "The first day of school in the fall of 2026 for students will be Monday, August 17 and the last day of school for students will fall on Friday, June 11, 2027. The calendar as adopted follows LCSB Policy 7040 for holidays and provides 14 professional development days for teachers. Following the adoption of a school calendar, Loudoun ...",
+     "thumbnail_url": "https://cmsv2-assets.apptegy.net/uploads/23850/logo/26663/Loudoun_County_logo.png",
+     "original_thumbnail_url": "https://cmsv2-assets.apptegy.net/uploads/23850/logo/26663/Loudoun_County_logo.png",
+     "favicon_url": "https://you.com/favicon?domain=www.lcps.org&size=128",
+     "snippets": [
+      "The first day of school in the fall of 2026 for students will be Monday, August 17 and the last day of school for students will fall on Friday, June 11, 2027. The calendar as adopted follows LCSB Policy 7040 for holidays and provides 14 professional development days for teachers. Following the adoption of a school calendar, Loudoun County Public Schools (LCPS) aligns more than 25 additional staff calendars for employees on various contract lengths.",
+      "These extended calendars will be available after the 2027 budget is approved in 2026 and will depend upon budget decisions made for that school year. Learn more about LCPS calendar development and the requirements and policies that guide the process. A Days August | 17, 19, 21, 25, 27, 31 September | 2, 8, 10, 14, 16, 18, 23, 25, 29 October | 1, 5, 7, 9, 14, 16, 20, 22, 26, 28 November | 5, 10, 12, 16, 18, 20, 24 December | 1, 3, 7, 9, 11, 15, 17 January | 4, 6, 8, 12, 14, 19, 21, 26, 28 February | 1, 3, 8, 10, 12, 17, 19, 23, 25 March | 1, 3, 5, 11, 15, 17, 19, 30 April | 1, 5, 7, 9, 14, 16, 20, 22, 26, 28, 30 May | 4, 6, 10, 12, 14, 18, 20, 24, 26, 28 June | 2, 4, 8, 10",
+      "B Days August | 18, 20, 24, 26, 28 September | 1, 3, 9, 11, 15, 17, 22, 24, 28, 30 October | 2, 6, 8, 13, 15, 19, 21, 23, 27 November | 4, 6, 11, 13, 17, 19, 23, 30 December | 2, 4, 8, 10, 14, 16, 18 January | 5, 7, 11, 13, 15, 20, 22, 27, 29 February | 2, 4, 9, 11, 16, 18, 22, 24, 26 March | 2, 4, 10, 12, 16, 18, 29, 31 April | 2, 6, 8, 13, 15, 19, 21, 23, 27, 29 May | 3, 5, 7, 11, 13, 17, 19, 21, 25, 27 June | 1, 3, 7, 9, 11",
+      "A Weeks Aug. 17-21 Aug. 31-Sept. 3 Sept. 14-18 Sept. 28-Oct. 2 Oct. 13-16 Oct. 26-28 Nov. 10-13 Nov. 23-24 Dec. 7-11 Jan. 4-8 Jan. 19-22 Feb. 1-4 Feb. 16-19 Mar. 1-5 Mar. 15-19 Apr. 5-9 Apr."
+     ]
+    },
+    {
+     "url": "https://www.lcps.org/?trk=public_post_reshare-text",
+     "title": "Home | Loudoun County Public Schools",
+     "description": "12:00 PM — 1:00 PM | Community EventsCommunity Events · 4:00 PM — 5:00 PM | Division EventsDivision Events",
+     "thumbnail_url": "https://cmsv2-assets.apptegy.net/uploads/20277/logo/23179/loudoun_co_logo_fullname_1.png",
+     "original_thumbnail_url": "https://cmsv2-assets.apptegy.net/uploads/20277/logo/23179/loudoun_co_logo_fullname_1.png",
+     "favicon_url": "https://you.com/favicon?domain=www.lcps.org&size=128",
+     "snippets": [
+      "On Monday, August 17, Loudoun County Public Schools (LCPS) welcomes approximately 80,000 students back to more than 100 campuses to meet their teachers. Loudoun County Public Schools Starts 2026-27 School Year Monday, August 17",
+      "The Loudoun County School Board will hold a meeting at 4:30 p.m. Tuesday, September 22, in the School Board Meeting Room at the Loudoun County Public Schools (LCPS) Administrative ... ... LCPS Letter - Sept. 17, 2026",
+      "Dec 21, 2026 — Jan 1, 2027Winter Break (Schools Closed - Dec. 21 - Jan. 1) Dec 21, 2026 — Jan 1, 2027 ... Loudoun County Public Schools (LCPS) welcomes you and is glad you will be joining our school division!",
+      "Nov 25, 2026 — Nov 27, 2026Holiday - Thanksgiving Break (Schools and Administrative Offices Closed) Nov 25, 2026 — Nov 27, 2026"
+     ]
+    },
+    {
+     "url": "https://www.lcps.org/events?id=46581985",
+     "title": "Events | Loudoun County Public Schools",
+     "description": "Superintendent Aaron Spence, Ed.D.21000 Education CourtAshburn, VA 20148(571) 252-1000 · Empowering all students to make meaningful contributions to the world",
+     "thumbnail_url": "https://cmsv2-assets.apptegy.net/uploads/20277/logo/23179/loudoun_co_logo_fullname_1.png",
+     "original_thumbnail_url": "https://cmsv2-assets.apptegy.net/uploads/20277/logo/23179/loudoun_co_logo_fullname_1.png",
+     "favicon_url": "https://you.com/favicon?domain=www.lcps.org&size=128",
+     "snippets": [
+      "2026 · 2027 · 2028 · 2029 · 2030 · List View · Calendar View · Upcoming eventsBy month · JanFebMarAprMayJunJulAugSepOctNovDec · Select month, October 2025 · S · M · T · W · T · F · S · 28 · 29 · 30 · 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 11 · 12 · 13 · 14 · 15 · 16 · 17 · 18 · 19 · 20 · 21 · 22 · 23 · 24 · 25 · 26 ·"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Loudoun County Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "4cbe0d41-38ec-49a4-9425-5979c2e26be9",
+   "latency": 0.3354771710000932
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "OPM federal offices Washington DC area operating status unscheduled telework Friday January 30 2026 winter storm",
+  "freshness": "2026-01-26to2026-01-31",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "opm.gov"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:36+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.opm.gov/news/secrets-of-opm/making-the-call/",
+     "title": "Making the Call",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "page_age": "2026-01-27T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "When severe weather or other emergencies threaten the National Capital Region, one of the most common questions federal employees and their families ask is simple: Who decides the operating status—and how? Now, this most recent storm we probably all saw coming. But the decision to close the government (with maximum telework, of course) is not made lightly.",
+      "By Scott Kupor, Director, U.S. Office of Personnel Management January 27, 2026",
+      "Even during major events, emergency personnel continue reporting in person, and many other employees shift to telework to ensure critical services continue without interruption.",
+      "Welcome to opm.gov"
+     ]
+    },
+    {
+     "url": "https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/status-archives/11/1/31/Open-with-option-for-Unscheduled-Leave-or-Unscheduled-Telework_338/",
+     "title": "US OPM - DC area Federal Government Operating Status : Open with ...",
+     "description": "Federal agencies in the Washington, DC, area are OPEN and employees have the OPTION for UNSCHEDULED LEAVE OR UNSCHEDULED TELEWORK. A storm system approaching the National Capital Region later this evening is not expected to affect evening commutes, but will continue through Wednesday.",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "As permitted by their agency's policies, procedures, and collective bargaining agreements, telework from home on a non-telework day, if the employee has a telework agreement in place that is approved for unscheduled telework.",
+      "Conditions will be highly variable and may include ice, sleet, and freezing rain. To protect the safety of Federal workers and our community, maintain continuity of operations and assist employees in planning accordingly, we are announcing for Tuesday, February 1 the option for unscheduled leave/telework.",
+      "Non-emergency employees must notify their supervisor of their intent to use unscheduled leave or unscheduled telework.",
+      "Employees scheduled to telework on the day of the announcement are expected to begin telework on time or request unscheduled leave."
+     ]
+    },
+    {
+     "url": "https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/status-archives/14/3/3/Open---2-hours-Delayed-Arrival---With-Option-for-Unscheduled-Leave-or-Unscheduled-Telework_608/",
+     "title": "US OPM - DC area Federal Government Operating Status : Open - 2 ...",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "Federal agencies in the Washington, DC area are OPEN under 2 hours DELAYED ARRIVAL and employees have the OPTION FOR UNSCHEDULED LEAVE OR UNSCHEDULED TELEWORK.",
+      "Telework-Ready Employees who are regularly scheduled to perform telework or who notify their supervisor of their intention to perform unscheduled telework must be prepared to telework for the entire workday, or take unscheduled leave, or a combination of both, for the entire workday in accordance with their agency's policies and procedures, subject to any applicable collective bargaining requirements.",
+      "Welcome to opm.gov"
+     ]
+    },
+    {
+     "url": "https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/status-archives/10/2/15/Delayed-ArrivalUnscheduled-Leave_293/",
+     "title": "US OPM - DC area Federal Government Operating Status : Delayed ...",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "Employees who cannot report for work may request unscheduled leave for their entire scheduled workday. Telework employees are expected to report for work on time.",
+      "Federal agencies in the Washington, DC, area are OPEN under a DELAYED ARRIVAL/UNSCHEDULED LEAVE policy.",
+      "Welcome to opm.gov"
+     ]
+    },
+    {
+     "url": "https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/status-archives/24/2/12/Open-With-Option-for-Unscheduled-Leave-or-Unscheduled-Telework_3084/",
+     "title": "US OPM - DC area Federal Government Operating Status : Open With ...",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "Federal agencies in the Washington, DC area are Open and employees have the Option for Unscheduled Leave or Unscheduled Telework.",
+      "Employees who request unscheduled telework must be prepared to telework, take unscheduled leave or other paid time off, or a combination-thereby accounting for the entire workday. Remote Workers and Telework Employees Scheduled to Telework are expected to begin their workday on time unless requesting unscheduled leave.",
+      "Non-Telework Employees must report to the office on time or notify their supervisor of their intent to use unscheduled leave.",
+      "Welcome to opm.gov"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "OPM federal offices Washington DC area operating status unscheduled telework Friday January 30 2026 winter storm",
+   "search_uuid": "d0133704-9d45-48ac-aa9a-4fbd3c37fd5c",
+   "latency": 0.36095615598605946
+  }
+ }
+}

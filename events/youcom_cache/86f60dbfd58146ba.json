@@ -1,0 +1,90 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Maryland state government offices closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:22+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.somdnews.com/news/local/winter-storm-hits-region-schools-closures-continue-tuesday/article_c1375f52-b696-4aa4-85de-ce43a789dcfd.html",
+     "title": "Winter storm hits region; some school closures continue Thursday ...",
+     "description": "Schools and most county government services in Charles, St. Mary's and Calvert counties were closed on Monday and Tuesday, Jan. 26 and 27, with more closings Wednesday and Thursday, due",
+     "thumbnail_url": "https://bloximages.chicago2.vip.townnews.com/somdnews.com/content/tncms/assets/v3/editorial/4/01/40159a7a-2a0e-478b-9f3c-637aa9911165/6976655c6b3c9.image.jpg?crop=1775%2C932%2C0%2C118&amp;resize=1200%2C630&amp;order=crop%2Cresize",
+     "original_thumbnail_url": "https://bloximages.chicago2.vip.townnews.com/somdnews.com/content/tncms/assets/v3/editorial/4/01/40159a7a-2a0e-478b-9f3c-637aa9911165/6976655c6b3c9.image.jpg?crop=1775%2C932%2C0%2C118&amp;resize=1200%2C630&amp;order=crop%2Cresize",
+     "page_age": "2026-01-26T02:31:20",
+     "favicon_url": "https://you.com/favicon?domain=www.somdnews.com&size=128",
+     "snippets": [
+      "Schools and most county government services in Charles, St. Mary's and Calvert counties were closed on Monday and Tuesday, Jan. 26 and 27, with more closings Wednesday and Thursday, due to the weekend's snowstorm.",
+      "The Maryland State Highway Administration cameras show hazardous conditions remained Monday morning due to cold temperatures that followed this weekend’s snow, sleet and freezing rain. \"Stay off the roads to give our crews the time and space they need to work safely,\" the state roads agency posted. St. Mary's County is under a winter storm watch from Saturday, Jan. 24, to Monday, Jan. 26, according to a press release from the county government.",
+      "Motorists are encouraged to continue exercising caution while driving, as road conditions may vary throughout Calvert County and change rapidly. Motorists can view current road conditions before traveling by visiting chart.maryland.gov. Calvert County government offices will be closed Monday, Jan. 26, and Tuesday, Jan.",
+      "26, according to a press release. The Department of Recreation and Parks programs, facilities, museums and golf course will close at 5 p.m. on Saturday. They will also be closed on Sunday, along with the Convenience Center and St. Andrews Landfill, St. Mary’s Transit System, St. Mary’s County Animal Adoption and Resources Centers and the three libraries. St. Mary’s College of Maryland also announced that the campus will be closing at 5 p.m."
+     ]
+    },
+    {
+     "url": "https://www.somdnews.com/news/local/winter-storm-hits-region-some-school-closures-continue-wednesday/article_c1375f52-b696-4aa4-85de-ce43a789dcfd.html",
+     "title": "Winter storm hits region; school closures continue Wednesday | ...",
+     "description": "Schools and most county government services in Charles, St. Mary's and Calvert counties were closed on Monday and Tuesday, Jan. 26 and 27, with more potential closings anticipated Wednesday, due",
+     "thumbnail_url": "https://bloximages.chicago2.vip.townnews.com/somdnews.com/content/tncms/assets/v3/editorial/4/01/40159a7a-2a0e-478b-9f3c-637aa9911165/6976655c6b3c9.image.jpg?crop=1775%2C932%2C0%2C118&amp;resize=1200%2C630&amp;order=crop%2Cresize",
+     "original_thumbnail_url": "https://bloximages.chicago2.vip.townnews.com/somdnews.com/content/tncms/assets/v3/editorial/4/01/40159a7a-2a0e-478b-9f3c-637aa9911165/6976655c6b3c9.image.jpg?crop=1775%2C932%2C0%2C118&amp;resize=1200%2C630&amp;order=crop%2Cresize",
+     "page_age": "2026-01-26T23:40:03",
+     "favicon_url": "https://you.com/favicon?domain=www.somdnews.com&size=128",
+     "snippets": [
+      "The Maryland State Highway Administration cameras show hazardous conditions remained Monday morning due to cold temperatures that followed this weekend’s snow, sleet and freezing rain. \"Stay off the roads to give our crews the time and space they need to work safely,\" the state roads agency posted. St. Mary's County is under a winter storm watch from Saturday, Jan. 24, to Monday, Jan. 26, according to a press release from the county government.",
+      "Motorists are encouraged to continue exercising caution while driving, as road conditions may vary throughout Calvert County and change rapidly. Motorists can view current road conditions before traveling by visiting chart.maryland.gov. Calvert County government offices will be closed Monday, Jan. 26, and Tuesday, Jan.",
+      "26 and 27, with more potential closings anticipated Wednesday, due to the weekend's snowstorm. Charles, St. Mary's and Calvert public schools announced Monday afternoon that schools would again be closed on Tuesday. Calvert, St. Mary's and Charles public schools will be closed Wednesday. The National Weather Service shows that Southern Maryland will see snow coming in from the south around late Saturday night into Sunday morning.",
+      "26, according to a press release. The Department of Recreation and Parks programs, facilities, museums and golf course will close at 5 p.m. on Saturday. They will also be closed on Sunday, along with the Convenience Center and St. Andrews Landfill, St. Mary’s Transit System, St. Mary’s County Animal Adoption and Resources Centers and the three libraries. St. Mary’s College of Maryland also announced that the campus will be closing at 5 p.m."
+     ]
+    },
+    {
+     "url": "https://www.thebanner.com/community/climate-environment/weather/winter-storm-closures-monday-EAFRWQGIUVBHPF6IVDJGT53K2Y/",
+     "title": "Closed Monday: Maryland courts, government offices, libraries - ...",
+     "description": "Here is a list of office, court and park closures for Monday and beyond, after Maryland’s big snow Sunday and with frigid temps all week.",
+     "thumbnail_url": "https://www.thebanner.com/resizer/v2/3S3BR32SNFBMRDK4D5EX7DLHF4.JPG?auth=eac279ecf371f15b64c5b7e6be5bd16d59d4e48d10a54541c9408667ea28572c&amp;width=900&amp;focal=2233,1716&amp;quality=85",
+     "original_thumbnail_url": "https://www.thebanner.com/resizer/v2/3S3BR32SNFBMRDK4D5EX7DLHF4.JPG?auth=eac279ecf371f15b64c5b7e6be5bd16d59d4e48d10a54541c9408667ea28572c&amp;width=900&amp;focal=2233,1716&amp;quality=85",
+     "page_age": "2026-01-26T14:11:22",
+     "favicon_url": "https://you.com/favicon?domain=www.thebanner.com&size=128",
+     "snippets": [
+      "Hayes Gardner1/25/2026 5:32 p.m. EST, Updated 1/26/2026 8:43 a.m. ESTchat_bubble · All this snow isn’t going anywhere anytime soon. With temperatures expected to remain below freezing all week, the next several days could see wintry sludge, icy roads and crews making continuous efforts to clear thoroughfares. [Live updates: Winter Storm Fern’s icy aftermath]",
+      "The county has a storm assistance and information website that residents can check for updates, Turner said.",
+      "“The worst of the storm might still be yet to come,” Gov. Wes Moore said in a video posted to social media.",
+      "“As the storm progresses, riders are urged to avoid non-essential travel,” the administration said in a news release."
+     ]
+    },
+    {
+     "url": "https://www.mta.maryland.gov/mobility-winter-weather",
+     "title": "Winter Storm – January 2026 | Maryland Transit Administration",
+     "description": "Mobility may begin reducing or narrowing service based on safety factors such as: · Service restoration is based on road conditions, facility access, and the ability to safely complete both outbound and return trips",
+     "page_age": "2026-01-27T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.mta.maryland.gov&size=128",
+     "snippets": [
+      "The Maryland General Assembly’s Office of Legislative Audits operates a toll-free fraud hotline to receive allegations of fraud and/or abuse of State government resources. Information reported to the hotline in the past has helped to eliminate certain fraudulent activities and protect State resources."
+     ]
+    },
+    {
+     "url": "https://www.annapolis.gov/m/newsflash/Home/Detail/2077",
+     "title": "Press Release: Update #5: Annapolis Cleans Up After Winter Storm ...",
+     "description": "PRESS RELEASECity of AnnapolisPublic Information Office160 Duke of Gloucester StreetAnnapolis, Maryland 21401FOR IMMEDIATE RELEASE: Media Contact: Mitchelle Stephenson, 410-",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.annapolis.gov&size=128",
+     "snippets": [
+      "ANNAPOLIS, MD (Jan. 26, 2026) - The City of Annapolis is in the process of cleaning up from the winter storm that dropped more than 8 inches of winter precipitation in Annapolis.",
+      "Anne Arundel Dept. of Aging Senior Centers are closed for Monday, Jan. 26; and · The Maryland General Assembly is closed for Monday, Jan.",
+      "GOVERNMENT OPERATING STATUS: City of Annapolis offices are closed on Monday, January 26, with the exception of essential services, including police, fire, emergency management, central services, and public works. Essential employees should report for duty on time.",
+      "RECREATION & PARKS: The Roger “Pip” Moyer Recreation Center and the Stanton Center are both closed on Monday, Jan. 26. Operating status for Tuesday will be determined late on Monday."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Maryland state government offices closed Monday January 26 2026 winter storm",
+   "search_uuid": "40a37cd8-6217-459b-af2e-22fa1de3bf20",
+   "latency": 0.4144097209791653
+  }
+ }
+}

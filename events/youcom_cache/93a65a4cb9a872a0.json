@@ -1,0 +1,94 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "OPM federal offices Washington DC area operating status delayed opening Wednesday January 28 2026 winter storm",
+  "freshness": "2026-01-24to2026-01-29",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:34+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://federalnewsnetwork.com/workforce/2026/01/opm-to-delay-dc-federal-offices-opening-by-1-hour-for-wednesday/",
+     "title": "OPM to delay DC federal offices opening by 1 hour for Wednesday ...",
+     "description": "The Office of Personnel Management determined federal offices would open with employees having the option to take unscheduled leave or unscheduled telework.",
+     "thumbnail_url": "https://federalnewsnetwork.com/wp-content/uploads/2025/01/Winter_Blasts_Washington_66840-scaled.jpg",
+     "original_thumbnail_url": "https://federalnewsnetwork.com/wp-content/uploads/2025/01/Winter_Blasts_Washington_66840-scaled.jpg",
+     "page_age": "2026-01-28T01:05:30",
+     "favicon_url": "https://you.com/favicon?domain=federalnewsnetwork.com&size=128",
+     "snippets": [
+      "Federal employees in the Washington, D.C. area are expected to return to the office Wednesday, albeit with a one-hour delayed opening. The Office of Personnel Management determined federal offices would open with employees having the option to take unscheduled leave or unscheduled telework. OPM Director Scott Kupor signaled earlier in the day that federal offices in the DC area would likely open on Jan. 28, before making the official decision this evening.",
+      "For federal employees outside of the D.C. metro area affected by the winter storm, each agency will make their operating status decision, according to the governmentwide dismissal and closure policy, which OPM updated in December. “Federal field office heads generally make workforce status decisions for their agencies’ employees and report those workforce status decisions to their agencies’ headquarters,” the guidance stated. “Agencies located outside the ‘Washington capital beltway’ should consider governmentwide operating status announcements when developing local operating status announcements.",
+      "If a change appears likely, OPM convenes with the Metropolitan Washington Council of Governments regional group that includes more than 200 partners, such as the National Weather Service, WMATA, regional transportation and public works agencies, school districts, and local law enforcement.",
+      "Federal Executive Forum Secure Cloud Computing Strategies in Government Progress and Best Practices 2026"
+     ]
+    },
+    {
+     "url": "https://www.fedsmith.com/2026/01/26/dc-area-offices-closed-again-on-tuesday/",
+     "title": "DC Area Offices Closed Again On Tuesday | FedSmith.com",
+     "description": "The winter storm that swept across much of the country over the weekend has forced a second day of office closures.",
+     "thumbnail_url": "https://vercel-og-fedsmith-5c3ds13k0-jet4708.vercel.app/api/fedsmith?title=DC+Area+Offices+Closed+Again+on+Tuesday&summary=The+winter+storm+that+swept+across+much+of+the+country+over+the+weekend+has+forced+a+second+day+of+office+closures.+",
+     "original_thumbnail_url": "https://vercel-og-fedsmith-5c3ds13k0-jet4708.vercel.app/api/fedsmith?title=DC+Area+Offices+Closed+Again+on+Tuesday&summary=The+winter+storm+that+swept+across+much+of+the+country+over+the+weekend+has+forced+a+second+day+of+office+closures.+",
+     "page_age": "2026-01-28T14:20:35",
+     "favicon_url": "https://you.com/favicon?domain=www.fedsmith.com&size=128",
+     "snippets": [
+      "The winter storm that swept across much of the country over the weekend has forced a second day of office closures. By Ian SmithJan 26, 2026 7:21 PM | Updated: Jan 28, 2026 9:20 AM Categories Federal Workforce News Leave a comment · Update: DC area offices reopened on Wednesday, January 28, albeit with a delayed arrival. OPM’s notice for Wednesday states:",
+      "Federal agency offices will be closed again on Tuesday, January 27, 2026 according to an announcement from the Office of Personnel Management.",
+      "AFGE Annuity Backlog Bargaining Budget COLA COVID CSRS Data Breach Donald Trump Election Employee Relations Executive Order FedSmith Polls FEGLI FEHB FERS FLRA FRTIB GAO General Schedule Government Shutdown Hatch Act Hiring Holidays Inflation Insurance IRA IRS Labor Relations Locality Pay Medicare MSPB Official Time OPM Pay Raise Postal Service Proposed Legislation Roth Social Security Taxes Telework Travel TSP Unions VA Vaccinations"
+     ]
+    },
+    {
+     "url": "https://www.popville.com/2026/01/federal-offices-opm-winter-calls-cont/",
+     "title": "JUST IN: OPM Makes the Call for Wed. “Status: Open – 1 hour ...",
+     "description": "photo by Adam Fagen From OPM: \"Washington, DC Area Applies to: Wednesday, January 28, 2026 Status: Open - 1 hour Delayed Arrival - With Option for Unscheduled Leave or Unscheduled Telework Federal agencies in the Washington, DC area are Open under a 1 hour Delayed Arrival and employees have ...",
+     "thumbnail_url": "https://www.popville.com/wp-content/uploads/2026/01/opm-feds-call-popville.jpg",
+     "original_thumbnail_url": "https://www.popville.com/wp-content/uploads/2026/01/opm-feds-call-popville.jpg",
+     "page_age": "2026-01-28T00:25:46",
+     "favicon_url": "https://you.com/favicon?domain=www.popville.com&size=128",
+     "snippets": [
+      "photo by Adam Fagen From OPM: \"Washington, DC Area Applies to: Wednesday, January 28, 2026 Status: Open - 1 hour Delayed Arrival - With Option for Unscheduled Leave or Unscheduled Telework Federal agencies in the Washington, DC area are Open under a 1 hour Delayed Arrival and employees have the Option for Unscheduled Leave or",
+      "Applies to: Wednesday, January 28, 2026 Status: Open – 1 hour Delayed Arrival – With Option for Unscheduled Leave or Unscheduled Telework · Federal agencies in the Washington, DC area are Open under a 1 hour Delayed Arrival and employees have the Option for Unscheduled Leave or Unscheduled Telework."
+     ]
+    },
+    {
+     "url": "https://111things.com/local-headlines/washington-dc-january-28-2026-local-news-update/",
+     "title": "Washington, DC — January 28, 2026 — Local News Update | ...",
+     "description": "Washington, DC — January 28, 2026 — A major winter storm has led to school closures, a snow emergency, and health advisories in the District.",
+     "thumbnail_url": "https://111things.com/wp-content/uploads/2026/06/abstract-background-of-defocused-building-lights-of-illuminated-modern-city-at-dark-night-4139143-scaled.jpg",
+     "original_thumbnail_url": "https://111things.com/wp-content/uploads/2026/06/abstract-background-of-defocused-building-lights-of-illuminated-modern-city-at-dark-night-4139143-scaled.jpg",
+     "page_age": "2026-01-29T11:05:53",
+     "favicon_url": "https://you.com/favicon?domain=111things.com&size=128",
+     "snippets": [
+      "These developments are crucial for residents to stay informed about safety measures, service disruptions, and available resources during the ongoing winter storm. OPM Delays DC Federal Office Opening by 1 Hour on Wednesday",
+      "Additionally, the Office of Personnel Management (OPM) has announced a one-hour delayed opening for federal offices in the DC area, with employees given the option to take unscheduled leave or engage in unscheduled telework. This decision reflects a collaborative effort to ensure employee safety amidst the storm.",
+      "The Department of Public Works (DPW) has suspended all household trash, recycling, and food waste collection for Wednesday, January 28. Residents should anticipate delays in collection for the remainder of the week as crews prioritize clearing primary and secondary roadways.",
+      "For those experiencing utility issues, DC Water recommends dripping faucets to prevent pipes from freezing and opening under-sink cabinets to allow warm air circulation. ([washingtondc.news](https://washingtondc.news/public-notice-winter-weather-service-adjustments-and-city-council-hearings?utm_source=openai))"
+     ]
+    },
+    {
+     "url": "https://latest-headlines.com/article/17607/federal-government-in-dc-status-update-amid-winter-storm",
+     "title": "Federal Government in DC: Status Update Amid Winter Storm | Headlines",
+     "description": "As of Monday, January 27, 2026, federal offices in the Washington, DC, area are closed due to an impending winter storm that is expected to bring significant…",
+     "thumbnail_url": "https://latest-headlines.com/images/articles/2026/01/opm-status-dcopm-operating-statusfederal-government-status.jpg",
+     "original_thumbnail_url": "https://latest-headlines.com/images/articles/2026/01/opm-status-dcopm-operating-statusfederal-government-status.jpg",
+     "page_age": "2026-01-27T00:14:22",
+     "favicon_url": "https://you.com/favicon?domain=latest-headlines.com&size=128",
+     "snippets": [
+      "As of Monday, January 27, 2026, federal offices in the Washington, DC, area are closed due to an impending winter storm that is expected to bring significant snowfall and freezing rain. The Office of Personnel Management (OPM) announced the closure on Friday night, implementing a maximum telework policy for the day.",
+      "A super El Niño is looming, and the National Oceanic and Atmospheric Administration (NOAA) has just released its latest 2026 winter snow forecast —…",
+      "As the first snowflakes begin to fall, skiers and snowboarders are excitedly looking ahead to the 2026-27 winter season, hoping for a heavy snowfall…",
+      "For those who rely on the OPM DC Status app for real-time updates, it is important to note that the app may not send push notifications for changes in operating status. Employees are advised to check the app periodically or visit the OPM's official page for the latest information."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "OPM federal offices Washington DC area operating status delayed opening Wednesday January 28 2026 winter storm",
+   "search_uuid": "2c861e0c-3a12-4ed2-9ea6-5501da823682",
+   "latency": 0.44777715699456166
+  }
+ }
+}

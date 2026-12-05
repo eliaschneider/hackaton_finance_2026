@@ -1,0 +1,84 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Prince George's County Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "pgcps.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:24+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.pgcps.org/inside-scoop-blog/2025-2026/architecting-whats-next-2026-state-of-the-schools",
+     "title": "Architecting What’s Next: 2026 State of the Schools",
+     "description": "As the largest employer in Prince George’s County, PGCPS recognizes its 22,000 professionals as the engine of acceleration. The FY27 budget includes $102 million to honor negotiated commitments. With a starting salary over $60,000 and faster hiring through the “Fast Lane” initiative, PGCPS has successfully reduced teacher vacancies by 52% and brought driver vacancies to historic lows. ... The presentation of the 2026 ...",
+     "thumbnail_url": "https://www.pgcps.org/globalassets/featured-pages/inside-scoop-blog/images/25-26/state-of-schools-group-photo.jpg",
+     "original_thumbnail_url": "https://www.pgcps.org/globalassets/featured-pages/inside-scoop-blog/images/25-26/state-of-schools-group-photo.jpg",
+     "page_age": "2026-01-23T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pgcps.org&size=128",
+     "snippets": [
+      "As the largest employer in Prince George’s County, PGCPS recognizes its 22,000 professionals as the engine of acceleration. The FY27 budget includes $102 million to honor negotiated commitments. With a starting salary over $60,000 and faster hiring through the “Fast Lane” initiative, PGCPS has successfully reduced teacher vacancies by 52% and brought driver vacancies to historic lows. ... The presentation of the 2026 State of the Schools Address was made possible through the generous support of partners including the Excellence in Education Foundation for PGCPS, Kaiser Permanente, Educational Systems Federal Credit Union, and Walden University.",
+      "“In Prince George’s County, we do not wait for hope—we create it. We do not watch change—we lead it. And we do not walk alone—we rise together.” · The delivery of the 2026 State of the Schools Address by the Joseph administration proved to be the fulfillment of that promise.",
+      "Eight months ago, Prince George’s County Public Schools (PGCPS) Interim Superintendent Dr. Shawn Joseph presented a 100-Day Entry Plan that laid the foundation for transformative action across the district.",
+      "“For more than 70 years, Educational Systems Federal Credit Union has believed in the power of education to transform lives,” added Candace Thompson, Business Development Officer for Educational Systems FCU. “We proudly invest in the students, educators, and classrooms of PGCPS because supporting our schools today builds a brighter future for Prince George’s County.”"
+     ]
+    },
+    {
+     "url": "https://www.pgcps.org/offices/compensation-and-classification/positions/position-auxiliary-bus-driver",
+     "title": "Position: Auxiliary Bus Driver",
+     "description": "In the absence (sick, bus breakdown, accident, etc.,) of the regular route driver, the Auxiliary Bus Driver operates the school bus transporting pupils and authorized personnel to and from schools. Upon assignment, an employee in this class assumes all the duties and responsibilities of the ...",
+     "thumbnail_url": "https://www.pgcps.org//static/dist/contentimages/featured-page-default.png",
+     "original_thumbnail_url": "https://www.pgcps.org//static/dist/contentimages/featured-page-default.png",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pgcps.org&size=128",
+     "snippets": [
+      "Possession of Commercial Driver's License (CDL), Class A or B with passenger endorsement or Class B Learners Permit with passenger (P) and school bus (S) endorsements; and the ability to meet special training and qualifications as set forth by Prince George's County Public Schools.",
+      "Ability to understand and carry out oral and written instructions, ability to deal courteously and effectively with school principals and parents;"
+     ]
+    },
+    {
+     "url": "https://www.pgcps.org/search?q=a+day+calendar",
+     "title": "Search Results",
+     "description": "ENGAGE PGCPS: School Calendar Updates ... (02/09/26) Top Stories School Calendar & Virtual Education Day Plan Following a winter storm that caused seven lost instructional days, the ... https://www.pgcps.org/inside-scoop-blog/2026-2027/a-new-day-our-public-promise-to-the-children-of-prince-georges-co...",
+     "thumbnail_url": "https://www.pgcps.org//static/dist/contentimages/featured-page-default.png",
+     "original_thumbnail_url": "https://www.pgcps.org//static/dist/contentimages/featured-page-default.png",
+     "favicon_url": "https://you.com/favicon?domain=www.pgcps.org&size=128",
+     "snippets": [
+      "ENGAGE PGCPS: School Calendar Updates & Virtual Day Plan (02/09/26) Top Stories School Calendar & Virtual Education Day Plan Following a winter storm that caused seven lost instructional days, the ... https://www.pgcps.org/inside-scoop-blog/2026-2027/a-new-day-our-public-promise-to-the-children-of-prince-georges-county",
+      "More Posts publish col-4 col-lg-6 col-md-12 ppv Author: Superintendent Millard House II December 19, 2023 Dear Prince George's County Public Schools Community, As we count down to a well-deserved ... https://www.pgcps.org/inside-scoop-blog/2025-2026/important-update-school-calendar--virtual-education-day-plan"
+     ]
+    },
+    {
+     "url": "https://www.pgcps.org/globalassets/featured-pages/about-pgcps/docs---about-pgcps/calendars/2026-2027-school-year-calendar.pdf",
+     "title": "Prince George’s County Public Schools 2026-2027 School Calendar ...",
+     "description": "Prince George’s County Public Schools 2026-2027 School Calendar | APPROVED* JANUARY 22, 2026 · UPDATED* JULY 16, 2026",
+     "favicon_url": "https://you.com/favicon?domain=www.pgcps.org&size=128",
+     "snippets": [
+      "*APPROVED AND UPDATED: The Board of Education approved the 2026 -2027 calendar on January 22, 2026. Following that time, PGCPS experienced unprecedented severe weather and adopted a Virtual Day plan. On March 26, 2026, with the Virtual Day Plan in place, the Board of Education finalized the modification of this school calendar – reducing the total number of designated make-up days to three (3) and making a technical adjustment of a professional day."
+     ]
+    },
+    {
+     "url": "https://www.pgcps.org/globalassets/featured-pages/about-pgcps/docs---about-pgcps/calendars/2027-2028-school-year-calendar.pdf",
+     "title": "Prince George’s County Public Schools 2027-2028 School Calendar ...",
+     "description": "Prince George’s County Public Schools 2027-2028 School Calendar | APPROVED* OCTOBER 22, 2026 · July 5 | Schools and Offices Closed (In Observance of Independence Day)",
+     "favicon_url": "https://you.com/favicon?domain=www.pgcps.org&size=128",
+     "snippets": [
+      "Prince George’s County Public Schools 2027-2028 School Calendar | APPROVED* OCTOBER 22, 2026 ... December 31 | NO SCHOOL - (New Year's Observed) (Admin. Offices and School Offices Closed) ... January 17 | Schools and Offices Closed (Martin Luther King Jr.",
+      "*APPROVED ( AND UPDATED): The Board of Education approved the 2027-2028 calendar on October 22, 2026. The Board reserves the right to monitor the dates and plans here for technical adjustments, most often dictated by operational need or mandate by the State. IMPORTANT CALENDAR NOTES – There are 180 student days and 192 teacher days (195 for new teachers)."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Prince George's County Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "676880c8-c347-4641-a779-5fa2f0cba6b0",
+   "latency": 0.32064826803980395
+  }
+ }
+}

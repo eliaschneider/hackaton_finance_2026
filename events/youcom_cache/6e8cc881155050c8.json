@@ -1,0 +1,59 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Prince William County Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "pwcs.edu"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:32+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.pwcs.edu/news/2026/01/weather_message",
+     "title": "Important Weather Update: Code Green for January 29 | Prince William ...",
+     "description": "Dear PWCS Families, Employees, and Community, · Our primary concern is always the safety of our students and staff. School systems are called upon to provide far more than academics. Our schools, teachers, and staff offer critical support, resources, and care that many of our children depend ...",
+     "page_age": "2026-01-28T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pwcs.edu&size=128",
+     "snippets": [
+      "With an immense amount of gratitude, I wish to recognize our dedicated employees who work tirelessly to prepare our schools for reopening after weather-related events and extend my heartfelt gratitude for their dedication to our students. Thank you to our facilities, custodial, maintenance, and transportation staff for your work during the first significant winter storm of the season."
+     ]
+    },
+    {
+     "url": "https://www.pwcs.edu/news/2026/01/weather_monitoring_and_student_safety",
+     "title": "Weather Monitoring and Our Commitment to Student Safety - Prince ...",
+     "description": "Dear PWCS Families and Community Members, · The safety of our students, staff, and families is always our top priority. As weather conditions across our region continue to develop, I want to assure you that Prince William County Public Schools is actively monitoring the situation and working ...",
+     "thumbnail_url": "https://www.pwcs.edu/userfiles/servers/server_340140/image/news/2025-26/20260123-mcdade-letter-snowplow.webp",
+     "original_thumbnail_url": "https://www.pwcs.edu/userfiles/servers/server_340140/image/news/2025-26/20260123-mcdade-letter-snowplow.webp",
+     "page_age": "2026-01-23T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pwcs.edu&size=128",
+     "snippets": [
+      "Together, we evaluate conditions across our large and diverse county to determine the safest course of action. As of Thursday, January 22, the Governor of Virginia has announced a State of Emergency, and Prince William County is under a Winter Storm Warning starting Saturday night.",
+      "The safety of our students, staff, and families is always our top priority. As weather conditions across our region continue to develop, I want to assure you that Prince William County Public Schools is actively monitoring the situation and working closely with our state and local partners to make informed decisions.",
+      "Sincerely, LaTanya D. McDade, Ed.D. Superintendent Prince William County Public Schools"
+     ]
+    },
+    {
+     "url": "https://www.pwcs.edu/news/2025/12/2026-27_school_calendar_approved",
+     "title": "PWCS approves 2026-27 school calendar | Prince William County Public ...",
+     "description": "The Prince William County School Board has adopted the 2026-27 instructional calendar, designed with input from families and staff. The calendar includes a three-day Thanksgiving break, two weeks for winter break, and a teacher workday following spring break · The instructional calendar was ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pwcs.edu&size=128",
+     "snippets": [
+      "The Prince William County School Board has adopted the 2026-27 instructional calendar, designed with input from families and staff. The calendar includes a three-day Thanksgiving break, two weeks for winter break, and a teacher workday following spring break.",
+      "View the 2026-27 instructional calendar."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Prince William County Public Schools closed Tuesday January 27 2026 winter storm",
+   "search_uuid": "40a63aae-ddfc-4caa-b6ff-37c455b2ddfe",
+   "latency": 0.3202182659879327
+  }
+ }
+}

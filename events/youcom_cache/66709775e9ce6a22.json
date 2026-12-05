@@ -1,0 +1,89 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Fairfax County Public Schools closed Wednesday January 28 2026 winter storm",
+  "freshness": "2026-01-24to2026-01-29",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "fcps.edu"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:32+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.fcps.edu/news/fcps-week-january-28-2026",
+     "title": "FCPS This Week - January 28, 2026 | Fairfax County Public Schools",
+     "description": "In this issue, read about meal kits available for students this week, and budget and boundary updates.",
+     "thumbnail_url": "https://www.fcps.edu/sites/default/files/2023-03/logo.png",
+     "original_thumbnail_url": "https://www.fcps.edu/sites/default/files/2023-03/logo.png",
+     "page_age": "2026-01-28T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.fcps.edu&size=128",
+     "snippets": [
+      "In an effort to support students who may be experiencing food insecurity while our schools are closed during planned student holidays, Fairfax County Public Schools Food and Nutrition Services (FNS) is providing meal kits at specific schools for students. Meal kits will be available from 11 a.m.",
+      "An independent outside investigation of allegations surrounding student athlete transfers and eligibility practices at Fairfax High School and Hayfield Secondary School has determined there were violations of Virginia High School League (VHSL) rules in 2024. The findings and recommendations have been provided to the School Board and Superintendent who implemented numerous corrective measures in 2025 to close the identified gaps in division systems and processes to ensure future compliance with VHSL standards and rules.",
+      "The School Board approved the recommended boundary changes, as part of FCPS’ comprehensive boundary review, at its meeting last Thursday. The adopted boundary adjustments currently affect nearly 1,700 students at 46 schools. These changes will be implemented starting in the 2026-27 school year.",
+      "In this issue, read about FY 2026 Proposed Budget, Kindergarten Registration, and First-Class Awards Nominations."
+     ]
+    },
+    {
+     "url": "https://www.fcps.edu/news/fcps-cares-december-2025january-2026",
+     "title": "FCPS CARES - December 2025/January 2026 | Fairfax County Public ...",
+     "description": "FCPS CARES submissions for the months of December 2025 and January 2026.",
+     "thumbnail_url": "https://www.fcps.edu/sites/default/files/styles/social_image/public/2025-12/fcps-cares-logo-1.png?h=58531fa9&amp;itok=ZzyU13pv",
+     "original_thumbnail_url": "https://www.fcps.edu/sites/default/files/styles/social_image/public/2025-12/fcps-cares-logo-1.png?h=58531fa9&amp;itok=ZzyU13pv",
+     "page_age": "2026-01-29T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.fcps.edu&size=128",
+     "snippets": [
+      "\"When snow day called for Fairfax County Public Schools to close, Annandale Terrace Elementary School’s news team didn’t stop. Monday, January 26, 2026, FCPS closed all buildings but the ATTV (Annandale Terrace TV) morning news media team consisting of Ashley Ireland, Jamiah Harrison and Maria Pezzuti, created a morning news content and the YouTube vide link was shared with the community so the students and families can still feel connected while at home.",
+      "He is always willing to step in wherever help is needed: assisting in the office, covering classes, supporting lunch duty in the cafeteria, or even stepping into an administrative role during a crisis when needed. Dennis is consistently helpful and flexible for all events held in the gym, especially Bingo Night and Promotion. He and Lautaro set up the gym each Wednesday morning for the All-School Morning Meeting, ensuring everything is ready for students and staff.",
+      "Their work ensures that students are supported academically, socially, and emotionally, and that no student falls through the cracks. This year, they secured a grant from Educate Fairfax to address chronic absenteeism by providing incentives and engaging students in meaningful conversations about the critical role attendance plays—both in school and in life.",
+      "By bringing the training to our building, she saves staff from traveling to off-site locations, preserving planning time. Lisa is a powerhouse when it comes to securing resources and engaging the community. Educate Fairfax Grants: For two consecutive years, she has successfully won grants on behalf of our school."
+     ]
+    },
+    {
+     "url": "https://www.fcps.edu/news/superintendents-weekly-reflections-171",
+     "title": "Superintendent's Weekly Reflections | Fairfax County Public Schools",
+     "description": "Dr. Reid writes about all the great things happening in Fairfax County Public Schools. This week, she held a meeting of the Family Vision Group, attended several school musical performances and the Special Olympics Polar Plunge, presented her Proposed FY 27 Budget, and more!",
+     "thumbnail_url": "https://www.fcps.edu/sites/default/files/2023-03/logo.png",
+     "original_thumbnail_url": "https://www.fcps.edu/sites/default/files/2023-03/logo.png",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.fcps.edu&size=128",
+     "snippets": [
+      "As a reminder, we have Weather Resources on the FCPS website with details about community resources during winter storms, where to get the latest snow information from Fairfax County and VDOT, emergency contact information for law enforcement, and how to track power outages in your area. Additional updates will be available on the FCPS website and the FCPS Mobile App. Stay warm and safe! Congratulations to Thomas Jefferson High School for Science and Technology (TJHSST) student Aashritha Penumudi, who was named a finalist in the 2026 Regeneron Science Talent Search, the nation’s most prestigious pre-college science competition!",
+      "On Monday, our community came together in meaningful service during Volunteer Fairfax’s 2026 Martin Luther King Jr. Day of Service. Rooted in Dr. King’s call to action, nearly 800 volunteers supported local nonprofits across Fairfax County, including Educate Fairfax.",
+      "The FY 2027 Proposed Budget totals $4.1 billion, a net increase of $197.0 million or 5.0% over the FY 2026 Approved Budget. I am requesting an additional $138.4 million, or 5.1% over the FY 2026 transfer from the Fairfax County Board of Supervisors.",
+      "I am also grateful to the incredibly dedicated Superintendent’s Boundary Review Advisory Committee which was instrumental in informing the draft boundary scenarios and my recommendation to the School Board. These changes will be implemented for the 2026-27 school year."
+     ]
+    },
+    {
+     "url": "https://www.fcps.edu/system/files/forms/2024-02/2025-2026-standard-school-year-calendar.pdf",
+     "title": "FCPS 2025-2026 Standard School Year Calendar",
+     "description": "Fairfax County Public Schools 2025-2026 Standard School Year Calendar · S | M | T | W | T | F | S",
+     "favicon_url": "https://you.com/favicon?domain=www.fcps.edu&size=128",
+     "snippets": [
+      "Fairfax County Public Schools 2025-2026 Standard School Year Calendar ... 6 Three Kings Day/Epiphany 7 Orthodox Christmas 19 Martin Luther King, Jr.’s Birthday 19 Orthodox Epiphany ... 18 First Full Day of Ramadan (begins sundown 2/17 and continues with daily fast and nightly prayer until 3/18) 18 Ash Wednesday"
+     ]
+    },
+    {
+     "url": "https://www.fcps.edu/news/message-fairfax-county-public-schools-regarding-fairfax-hs-and-hayfield-investigations",
+     "title": "Message from Fairfax County Public Schools Regarding Fairfax HS ...",
+     "description": "FCPS is sharing the results of an independent investigation into student athlete transfers, including findings related to football programs and steps the division will take to strengthen oversight and compliance.",
+     "thumbnail_url": "https://www.fcps.edu/sites/default/files/2023-03/logo.png",
+     "original_thumbnail_url": "https://www.fcps.edu/sites/default/files/2023-03/logo.png",
+     "page_age": "2026-01-28T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.fcps.edu&size=128",
+     "snippets": []
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Fairfax County Public Schools closed Wednesday January 28 2026 winter storm",
+   "search_uuid": "ee8b7efc-ecea-4325-8a7f-1a0aa7759201",
+   "latency": 0.339370091969613
+  }
+ }
+}
