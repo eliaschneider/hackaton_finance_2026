@@ -271,3 +271,15 @@ def human_pnl(t: Tables, human: pd.DataFrame) -> pd.Series:
     ok = set(h.loc[h["verdict"] == "APPROVE", "order_id"])
     sub = st[(st["status"] == "PENDING_HUMAN") & st["order_id"].isin(ok)]
     return sub.groupby("day")["pnl"].sum()
+
+
+def archil_dir() -> Path:
+    return Path(os.environ.get("ARCHIL_DIR", "out/archil"))
+
+
+def comparison() -> dict | None:
+    """The model comparison record (archil_runner/compare.py), or None if it was never run."""
+    import json
+
+    p = archil_dir() / "comparison.json"
+    return json.loads(p.read_text()) if p.exists() else None

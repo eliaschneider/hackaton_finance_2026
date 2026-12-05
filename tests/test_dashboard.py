@@ -228,7 +228,7 @@ def test_authority_story_on_real_replay(monkeypatch):
     monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
-    assert [t.label for t in at.tabs] == ["Desk", "Approvals", "Walkthrough", "About"]
+    assert [t.label for t in at.tabs] == ["Desk", "Models", "Approvals", "Walkthrough", "About"]
     earned = [b for b in at.button if b.key == "story-2026-01-20"]
     assert earned and "Authority earned" in earned[0].label
     earned[0].click().run()
@@ -302,3 +302,24 @@ def test_approvals_tab_shows_the_audit_record(demo):
     assert labels.get("Record integrity") == "Intact"
     assert labels.get("Approved") == "1"
     assert audit.verify(audit.read())[0]
+
+
+def test_models_tab_shows_the_archil_comparison(demo, monkeypatch):
+    monkeypatch.setenv("ARCHIL_DIR", str(ROOT / "out" / "archil"))
+    c = data.comparison()
+    if c is None:
+        pytest.skip("no committed comparison record")
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert not at.exception, at.exception
+    verdicts = [s.value for s in list(at.success) + list(at.warning)]
+    assert any(c["verdict"]["status"].capitalize() in v for v in verdicts)
+    tables = [df.value for df in at.dataframe]
+    assert any("Archil fork" in t.columns and len(t) == len(c["models"]) for t in tables)
+    assert any("Challenger better" in t.columns for t in tables)
+
+
+def test_models_tab_without_a_record(demo, tmp_path, monkeypatch):
+    monkeypatch.setenv("ARCHIL_DIR", str(tmp_path / "none"))
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert not at.exception, at.exception
+    assert any("No model comparison yet" in m.value for m in at.markdown)
