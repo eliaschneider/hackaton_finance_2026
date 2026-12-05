@@ -1290,7 +1290,26 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
                             key="desk-weather")
     if reveal:
         miss_explanation(day)
+    pretrade_context(day)
     youcom_panel()
+
+
+def pretrade_context(day: date) -> None:
+    """Grid announcements dated before the day-ahead deadline (events/pretrade.py). People only."""
+    from events.pretrade import load
+
+    rows = [r for r in load()["signals"] if r["day"] == day.isoformat()]
+    if not rows:
+        return
+    with st.expander(f"Known before the trade: {len(rows)} grid announcements dated before 11:00 ET "
+                     f"{(day - timedelta(days=1)).strftime('%b %-d')} (You.com, pre-trade)"):
+        df = pd.DataFrame([{"Announced (page date)": r["announced_at"][:16].replace("T", " "), "Event": r["event"],
+                            "Source": r["source"], "Title": r["title"], "Link": r["url"]} for r in rows])
+        st.dataframe(df, hide_index=True, width="stretch",
+                     column_config={"Link": st.column_config.LinkColumn("Link", display_text="open")})
+        st.caption("Context for people only: the agent and the governor do not read it. Kept only if the page date "
+                   "You.com reports is before the deadline and the title names no later day; pages can be edited "
+                   "after the fact, so this shows what was dated before the deadline, not proof of what was known.")
 
 
 def youcom_panel() -> None:
@@ -1315,8 +1334,11 @@ def youcom_panel() -> None:
                     "domains first; fixed text rules give the verdict, not a language model. Badges are in the "
                     "Closures view.\n"
                     "- **Research** explains, with cited sources, why the grid operator's forecast missed on storm "
-                    "days (under the forecast chart).")
-        st.caption("All of this is after the fact: it explains and verifies. The agent and the governor never read it.")
+                    "days (under the forecast chart).\n"
+                    f"- **Pre-trade:** {u['pretrade']} grid announcements (cold weather alerts, demand response, "
+                    "DOE 202(c) orders) dated before each day's 11:00 ET deadline, in the panel above.")
+        st.caption("Checks and explanations are after the fact. Pre-trade items are dated before the deadline but are "
+                   "context for people: the agent and the governor never read any of it.")
 
 
 main()

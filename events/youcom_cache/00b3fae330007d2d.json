@@ -1,0 +1,159 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "PJM winter peak load forecast record",
+  "freshness": "2026-01-23to2026-01-29",
+  "count": 10,
+  "country": "US",
+  "include_domains": [
+   "energy.gov",
+   "ferc.gov",
+   "insidelines.pjm.com",
+   "pjm.com",
+   "reuters.com",
+   "utilitydive.com"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T20:36:15+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/",
+     "title": "Winter peak demand could hit new highs, prompting DOE emergency ...",
+     "description": "PJM on Saturday told DOE it was forecasting temperatures reaching the single digits throughout its entire footprint and potentially below zero in some areas. The grid operator projected peak load of approximately 147,000 MW on the morning of Tuesday, potentially surpassing last year’s all-time high winter ...",
+     "thumbnail_url": "https://imgproxy.divecdn.com/JH3wW0Y9bKY3e2KnfhYc_d4iZ1DmZdE185VilP8U8V0/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9mZXJuLmpwZw==.webp",
+     "original_thumbnail_url": "https://imgproxy.divecdn.com/JH3wW0Y9bKY3e2KnfhYc_d4iZ1DmZdE185VilP8U8V0/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9mZXJuLmpwZw==.webp",
+     "page_age": "2026-01-26T09:07:16",
+     "favicon_url": "https://you.com/favicon?domain=www.utilitydive.com&size=128",
+     "snippets": [
+      "PJM on Saturday told DOE it was forecasting temperatures reaching the single digits throughout its entire footprint and potentially below zero in some areas. The grid operator projected peak load of approximately 147,000 MW on the morning of Tuesday, potentially surpassing last year’s all-time high winter peak load of 143,700 MW set on Jan.",
+      "Loading questions... ... Grid operators that sought permission to run generators at maximum capacity said they have adequate power supplies, but they made their requests in light of potentially record-high winter peak demand. Published Jan. 26, 2026 ... A man works in a food cart during a snowstorm on January 25, 2026, in New York City. The U.S. Department of Energy has authorized PJM Interconnection, New England ISO and the Electric Reliability Council of Texas to operate power plants at maximum levels “notwithstanding air quality or other permit limitations.” Andres Kudacki/Getty Images via Getty Images",
+      "Grid operators that sought permission to run generators at maximum capacity said they have adequate power supplies, but they made their requests in light of potentially record-high winter peak demand this week.",
+      "The U.S. Department of Energy on Saturday and Sunday issued a series of emergency orders intended to help grid operators in New England, Texas and the Mid-Atlantic meet higher anticipated electricity demand during and after Winter Storm Fern. The 202(c) waivers, requested by PJM Interconnection, ISO New England and the Electric Reliability Council of Texas, allow generators to operate at maximum levels “notwithstanding air quality or other permit limitations.” · The storm brought snow and ice to a wide swath of the United States, beginning Friday, and frigid temperatures are forecast to remain all week in some areas."
+     ]
+    },
+    {
+     "url": "https://www.reuters.com/business/energy/largest-us-power-grid-pjm-issues-alerts-storm-hikes-energy-demand-2026-01-27/",
+     "title": "Largest US power grid PJM issues alerts as storm hikes energy demand ...",
+     "description": "PJM said it anticipates peak demand has the potential to exceed 130,000 megawatts for seven straight days, a winter streak it has never experienced. Depending on temperatures, the operator said it could set a new all-time winter peak load on Tuesday, partly due to data center electricity needs, with predicted overall demand at 147.2 gigawatts, above the record ...",
+     "thumbnail_url": "https://www.reuters.com/resizer/v2/466BJJQ7PVGY5O53NZ3KL65MHM.png?auth=b9c3bf166c40a6778eb5672993fde7c30a15f48329026674eff92afd8da1d0ca&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "original_thumbnail_url": "https://www.reuters.com/resizer/v2/466BJJQ7PVGY5O53NZ3KL65MHM.png?auth=b9c3bf166c40a6778eb5672993fde7c30a15f48329026674eff92afd8da1d0ca&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "page_age": "2026-01-27T09:47:35",
+     "favicon_url": "https://you.com/favicon?domain=www.reuters.com&size=128",
+     "snippets": [
+      "PJM said it anticipates peak demand has the potential to exceed 130,000 megawatts for seven straight days, a winter streak it has never experienced. Depending on temperatures, the operator said it could set a new all-time winter peak load on Tuesday, partly due to data center electricity needs, with predicted overall demand at 147.2 gigawatts, above the record winter demand of 143.7 GW set in January 2025.",
+      "Jan 27 (Reuters) - The largest U.S. power grid PJM said on Tuesday it had issued extra alerts to transmission and generation firms as a monster winter storm looked set to bring unprecedented energy demand. The operator, which serves 13 states and the District of Columbia, issued Maximum Generation and Load Management alerts for companies to see if any maintenance or testing can be deferred or canceled to keep units online during the critical period."
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+     "title": "Jan. 27 PJM Cold Weather Operations Update | PJM Inside Lines",
+     "description": "Depending on temperatures, PJM could set a new all-time winter peak load this week in the area it serves, which includes 13 states and the District of Columbia. Electricity demand on Tuesday morning (Jan. 27) was approximately 137,000 MW, lower than forecast due to warmer temperatures and continued ...",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "Depending on temperatures, PJM could set a new all-time winter peak load this week in the area it serves, which includes 13 states and the District of Columbia. Electricity demand on Tuesday morning (Jan. 27) was approximately 137,000 MW, lower than forecast due to warmer temperatures and continued school and government closings.",
+      "27, PJM is expecting to serve the following approximate peak loads through Sunday, Feb. 1: These numbers are official as of 3 p.m. Jan. 27. They are subject to change and will be updated periodically. Load forecasts can be viewed on the PJM Now application, PJM Data Viewer (72 hours) and PJM Data Miner (seven days).",
+      "PJM currently has sufficient resources to serve load but may implement the order as appropriate given the record electricity demand expected this week.",
+      "22, 2026, PJM requested an order under section 202(c) of the Federal Power Act authorizing PJM in collaboration with its Transmission Owners to direct the deployment of customer-owned backup generation facilities if needed to avoid or mitigate any load shed event during the current extreme winter weather."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "through the storm and re-evaluate updated temperature forecasts through the end of the month. PJM has also declared Conservative Operations effective 00:00 on January 24, 2026, through ... or “Department”),3 PJM respectfully requests that the Secretary of Energy (“Secretary”) find · that an imminent electric reliability emergency will exist that will threaten transmission · reliability and the ability to serve load ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "Winter Storm Fern is forecasted to bring an extended period of frigid weather across the · entire PJM Region, with temperatures reaching the single digits throughout the entire RTO and · potentially below zero in PJM’s Western Region. During the storm, PJM is projecting an all- time winter peak load of approximately 147,000 MW on the morning of Tuesday, January 27 ·",
+      "through the storm and re-evaluate updated temperature forecasts through the end of the month. PJM has also declared Conservative Operations effective 00:00 on January 24, 2026, through ... or “Department”),3 PJM respectfully requests that the Secretary of Energy (“Secretary”) find · that an imminent electric reliability emergency will exist that will threaten transmission · reliability and the ability to serve load in the PJM Region due to a shortage of electric energy, a",
+      "PJM Interconnection, L.L.C. ... Michael E. Bryson ... In anticipation of Winter Storm Fern’s impacts, PJM Interconnection, L.L.C.",
+      "this emergency. Granting the relief on this timeline will help PJM bring this generation online · sufficiently before the Monday, January 26 evening peak and the onset of extreme cold weather"
+     ]
+    },
+    {
+     "url": "https://www.reuters.com/business/energy/demand-largest-us-electric-grid-hovers-near-winter-record-2026-01-29/",
+     "title": "Demand at largest US electric grid hovers near winter record | Reuters",
+     "description": "The largest U.S. electric grid on Thursday operated near record levels for demand amid frigid temperatures as weather forecasters predicted another Arctic blast over the weekend.",
+     "thumbnail_url": "https://www.reuters.com/resizer/v2/TGHDA5ZFJBK47GBX6T2R47GEVY.jpg?auth=0b034de6f83476d64b36c4e4953215e7aabf73126728490206b517084df40a5b&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "original_thumbnail_url": "https://www.reuters.com/resizer/v2/TGHDA5ZFJBK47GBX6T2R47GEVY.jpg?auth=0b034de6f83476d64b36c4e4953215e7aabf73126728490206b517084df40a5b&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "page_age": "2026-01-29T22:34:24",
+     "favicon_url": "https://you.com/favicon?domain=www.reuters.com&size=128",
+     "snippets": [
+      "BOSTON/NEW YORK, Jan 29 (Reuters) - The largest U.S. electric grid on Thursday operated near record levels for demand amid frigid temperatures as weather forecasters predicted another Arctic blast over the weekend. The PJM Interconnection, which manages the flow of electricity for 67 million people in 13 Midwest and Mid-Atlantic states and Washington, D.C., reported electric demand at about 140 gigawatts in the morning hours. The grid's all-time winter record for demand is 143.7 GW, set in January 2025.",
+      "PJM forecasts lower outages for Friday, however, at about 15 gigawatts, or about 8% of the grid's 180.8 GW of operational capacity. On Thursday afternoon, PJM spot wholesale electricity prices were about $150 per MWh, far below brief peaks that soared above $3,000 per MWh earlier in the week.",
+      "PJM now says Friday will not be a record-setting day, with a demand forecast of about 142 GW. PJM and electric grids in New York and New England have had to navigate congested high-voltage lines throughout their territories. Temperatures hovering above 0 degrees Fahrenheit (-18 Celsius) this week have caused power line overloads from a surge in electricity demand. Meanwhile, power plant outages in PJM's territory surged to more than 20 GW earlier this week as cold disrupted gas-fired turbines and boiler equipment at coal-fired generators."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260124-pjm-202c-request-exhibit-a.pdf",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "PJM Interconnection, L.L.C · Senior Vice President, Operations",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Winter Storm Fern is forecasted to bring an extended period of frigid weather across the · entire PJM Region, with temperatures reaching the single digits throughout the entire RTO and · potentially below zero in PJM’s Western Region. During the storm, PJM is projecting an all- time winter peak load of approximately 147,000 MW on the morning of Tuesday, January 27 ·",
+      "sufficiently before the Monday, January 26 evening peak and the onset of extreme cold weather ... it is possible that some of these units could encounter an operational limitation due to a restriction · under an environmental permit or state requirement or otherwise at some point before 23:59 on · January 31, 2026. Because the output from all of the generators subject to these restrictions · would help to reduce the need for any firm load shedding that may be required during this",
+      "through the storm and re-evaluate updated temperature forecasts through the end of the month. PJM has also declared Conservative Operations effective 00:00 on January 24, 2026, through ... or “Department”),3 PJM respectfully requests that the Secretary of Energy (“Secretary”) find · that an imminent electric reliability emergency will exist that will threaten transmission · reliability and the ability to serve load in the PJM Region due to a shortage of electric energy, a",
+      "In anticipation of Winter Storm Fern’s impacts, PJM Interconnection, L.L.C."
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/jan-29-operations-update-cold-weather-thru-feb-2/",
+     "title": "Jan. 29 Operations Update: Cold Weather Thru Feb. 2 | PJM Inside Lines",
+     "description": "Lower-than-expected temperatures ... on Tuesday and Wednesday fell short of PJM’s all-time winter hourly peak of 143,700 MW, set last January. Tuesday’s hourly peak was approximately 136,800 MW. Forecasts for Thursday and Friday have been lowered....",
+     "page_age": "2026-01-29T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "Lower-than-expected temperatures and school and government closings have muted electricity use this week. Peak electricity demand on Tuesday and Wednesday fell short of PJM’s all-time winter hourly peak of 143,700 MW, set last January. Tuesday’s hourly peak was approximately 136,800 MW. Forecasts for Thursday and Friday have been lowered.",
+      "2, and forecast peaks have been readjusted upward for Saturday through Monday. PJM continues to work with its generation and transmission owners to prepare for frigid operating conditions. These numbers are official as of 1:30 p.m. Jan. 29. They are subject to change and will be updated periodically. Load forecasts can be viewed on the PJM Now application, PJM Data Viewer (72 hours) and PJM Data Miner (seven days).",
+      "The PJM electrical grid serving 67 million people in 13 states and the District of Columbia continues to operate reliably through the effects of Winter Storm Fern, with extreme cold temperatures now expected to last through Feb. 2. Electricity use remained at high levels Wednesday (Jan. 28), with demand peaking at approximately 137,000 MW Wednesday evening."
+     ]
+    },
+    {
+     "url": "https://www.reuters.com/business/energy/record-electricity-demand-tests-largest-us-power-grid-blackout-chances-rise-2026-01-28/",
+     "title": "Forecast record electricity demand to test largest US power grid, ...",
+     "description": "Transmission line congestion on the largest U.S. power grid is expected to soar on Thursday as the PJM Interconnection forecasts record winter power demand ahead of the weekend, boosting electricity prices and raising the chances for rolling blackouts.",
+     "thumbnail_url": "https://www.reuters.com/resizer/v2/TGHDA5ZFJBK47GBX6T2R47GEVY.jpg?auth=0b034de6f83476d64b36c4e4953215e7aabf73126728490206b517084df40a5b&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "original_thumbnail_url": "https://www.reuters.com/resizer/v2/TGHDA5ZFJBK47GBX6T2R47GEVY.jpg?auth=0b034de6f83476d64b36c4e4953215e7aabf73126728490206b517084df40a5b&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "page_age": "2026-01-28T18:06:07",
+     "favicon_url": "https://you.com/favicon?domain=www.reuters.com&size=128",
+     "snippets": [
+      "BOSTON/NEW YORK, Jan 28 (Reuters) - Transmission line congestion on the largest U.S. power grid is expected to soar on Thursday as the PJM Interconnection forecasts record winter power demand ahead of the weekend, boosting electricity prices and raising the chances for rolling blackouts.",
+      "PJM predicts electricity demand will rise to 148 gigawatts on Friday, setting an all-time record for winter.",
+      "PJM, which manages the flow of electricity for 67 million people in 13 Midwest and Mid-Atlantic states and Washington D.C., forecasts more than 1,400 high-voltage lines would have restrictions on Thursday with disruptions averaging nearly 13 hours.",
+      "Turbulence on power lines and related equipment also can lead to small, controlled blackouts, which can spread if the issues are not addressed. This week, PJM issued five warnings to utilities about potential small power cuts related to transmission line problems."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260123/20260123-item-03---pjm-2026-long-term-load-forecast---presentation.pdf",
+     "title": "PJM © 2026 www.pjm.com | Public 2026 PJM Long-Term Load Forecast",
+     "description": "www.pjm.com | Public · 2026 PJM Long-Term Load Forecast",
+     "page_age": "2026-01-23T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": []
+    },
+    {
+     "url": "https://www.energy.gov/documents/pjm-202c-extension-application",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "In recent days, PJM applied for orders allowing it to dispatch generation to meet the spike · in electricity demand brought on by Winter Storm Fern and protracted freezing temperatures in",
+     "page_age": "2026-01-29T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "granted to PJM in the Orders until 11:59 P.M. on February 2, 2026. PJM’s load forecasts indicate · a projected demand of approximately 130,395 MW during the evening peak on Sunday, February · 1. PJM projects that the evening peak on Monday, February 2, will be 130,370 MW.",
+      "PJM Interconnection, L.L.C.",
+      "Interconnection, L.L.C. (“PJM”) respectfully requests that the Department of Energy",
+      "Federal Power Act. Those orders authorize PJM to take measures to protect the reliability of the"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "PJM winter peak load forecast record",
+   "search_uuid": "72023c27-c778-46c2-bf64-2eb47fc0feaf",
+   "latency": 0.3507625500205904
+  }
+ }
+}

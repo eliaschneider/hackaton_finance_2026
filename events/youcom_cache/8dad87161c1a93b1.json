@@ -1,0 +1,156 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "PJM winter peak load forecast record",
+  "freshness": "2026-01-11to2026-01-17",
+  "count": 10,
+  "country": "US",
+  "include_domains": [
+   "energy.gov",
+   "ferc.gov",
+   "insidelines.pjm.com",
+   "pjm.com",
+   "reuters.com",
+   "utilitydive.com"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T20:35:51+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://insidelines.pjm.com/pjm-issues-cold-weather-alerts-for-jan-19-and-20/",
+     "title": "PJM Issues Cold Weather Alerts for Jan. 19 and 20 | PJM Inside Lines",
+     "description": "PJM expects to have 180,800 MW of winter operational capacity to serve its seasonal forecasted peak demand for this winter.",
+     "page_age": "2026-01-16T10:41:26",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "To develop its winter scenario forecasts, PJM analyzes expected electricity demand, weather predictions and other factors. The National Weather Service predicts a slightly warmer winter for the Atlantic seaboard, with typical temperatures – but above-average precipitation – in PJM’s midwestern states of Illinois, Indiana, Kentucky, Michigan and Ohio.",
+      "PJM and stakeholders take a number of actions to prepare for cold weather, outlined in its Cold Weather Preparation Guideline and Checklist, contained in Manual 14D (PDF) Attachment N. These protocols incorporate lessons learned from past severe events, including Winter Storm Elliott (2022), Winter Storm Uri (2021) and Winter Storm Enzo (2025).",
+      "Read more about PJM’s winter operations preparations."
+     ]
+    },
+    {
+     "url": "https://www.utilitydive.com/news/pjm-interconnection-load-forecast-data-centers/809717/",
+     "title": "PJM trims near-term load forecast on stricter data center vetting, ...",
+     "description": "However, the PJM Interconnection expects long-term load growth to surge past its estimates released a year ago.",
+     "thumbnail_url": "https://imgproxy.divecdn.com/7YF35Q3qFu8YZDp-jxe7bMIUZQFAV4iYeWGfbbLfA6E/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNDE3MTgwMjQ4LmpwZw==.webp",
+     "original_thumbnail_url": "https://imgproxy.divecdn.com/7YF35Q3qFu8YZDp-jxe7bMIUZQFAV4iYeWGfbbLfA6E/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNDE3MTgwMjQ4LmpwZw==.webp",
+     "page_age": "2026-01-15T09:23:07",
+     "favicon_url": "https://you.com/favicon?domain=www.utilitydive.com&size=128",
+     "snippets": [
+      "The PJM Interconnection scaled back its load growth forecast through 2032 compared to last year’s estimates, but the largest U.S. grid operator expects electric demand to surge past those expectations through the next decade, according to an annual report released Wednesday. PJM expects its summer peak load will grow by 3.6% a year to about 222 GW by 2036, up from its previous 3.1% forecast.",
+      "In a change that affects PJM’s upcoming capacity auction, the grid cut its peak demand forecast for the summer of 2028 by 4.4 GW, or 2.6%. It also lowered its forecast for the summer of 2027 by about 4 GW, reducing a reserve margin shortfall for that capacity year to about 2.6 GW.",
+      "PJM’s reduced near-term load forecast was driven by updates to electric vehicle and economic forecasts and stricter vetting of planned data centers and large loads, according to the grid operator. Those changes reduced PJM’s peak load forecast for this summer by 0.7% from large loads, 0.5% from economic activity and 0.1% from EVs compared to the last long-term load forecast report, PJM said in a press release.",
+      "Compared to last year’s forecast, PJM increased its 2031 summer peak load forecast for the Dayton Power and Light zone by 27%, or 1 GW, the Commonwealth Edison zone by 16.5%, or 3.7 GW, and the PECO Energy zone by 5.1%, or 0.5 GW."
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/pjm-winter-outlook-power-supplies-available-to-serve-expected-cold-weather-conditions/",
+     "title": "PJM Winter Outlook: Power Supplies Available to Serve Expected ...",
+     "description": "PJM, the grid operator for 13 states ... approximately 147,500 MW, plus a forecast average of approximately 3,200 MW of electricity exports to neighboring systems. That peak, driven by demand growth in the region, would set a new winter record if reached....",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "PJM, the grid operator for 13 states and the District of Columbia, expects to have 182,426 MW of operational capacity to serve a forecasted peak electricity demand of approximately 147,500 MW, plus a forecast average of approximately 3,200 MW of electricity exports to neighboring systems. That peak, driven by demand growth in the region, would set a new winter record if reached.",
+      "At the same time, new load growth, especially data centers and other Large Load customers, is driving steady overall increases in annual demand. Forecasted winter peak demand has risen by approximately 7,500 MW or 5% since 2022.",
+      "PJM reached its all-time winter peak of 143,700 MW on Jan. 22, 2025. In early 2026, PJM maintained reliability through the most prolonged period of extreme cold experienced since the 1990s, recording hourly winter peak loads above 130,000 MW for eight days straight from Jan.",
+      "Last winter and throughout 2026, PJM has relied on Demand Response customers to help reduce load during times of peak electricity demand and will continue to utilize this valuable resource as necessary."
+     ]
+    },
+    {
+     "url": "https://www.utilitydive.com/news/after-calls-for-conservation-and-generator-failures-texas-grid-survived-t/623792/",
+     "title": "After calls for conservation and generator failures, Texas' grid ...",
+     "description": "Additional demand response resources should be put in place now, say experts who anticipate a difficult summer for Texas grid operations.",
+     "thumbnail_url": "https://imgproxy.divecdn.com/4KExPXRr_eBX86TwFqNBh396fRG4wo1jZOT81i82b7U/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xMzAzMzk3NDc2LmpwZw==.webp",
+     "original_thumbnail_url": "https://imgproxy.divecdn.com/4KExPXRr_eBX86TwFqNBh396fRG4wo1jZOT81i82b7U/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xMzAzMzk3NDc2LmpwZw==.webp",
+     "page_age": "2022-05-16T09:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.utilitydive.com&size=128",
+     "snippets": [
+      "FERC rejects most of PJM’s large load interconnection plan · Dominion-NextEra merger hearing focused on rates, data centers · 160K customers without power in Southeastern US as Hurricane Isaias recovery enters third day · 4-hour storage cheaper than gas peakers across global markets: WoodMac",
+      "Temperatures in parts of the state were expected to reach almost 100 degrees over the weekend. Temperatures in Austin are forecast to reach 98 on Monday, according to Weather.com, and ERCOT is forecasting peak load of 71,932 MW for the state.",
+      "W/out more storage & demand response (which could *still* be ramped up in time for August), if temps are ~110 in multiple load centers (not unimaginable given we’re ~100 in May), we could have serious problems. #txlege #txenergy — Doug Lewin (@douglewinenergy) May 15, 2022 · The American Council for an Energy-Efficient Economy last year identified seven residential energy efficiency and demand response programs that could lower summer peaks in Texas by 7,650 MW and winter peaks by 11,400 MW.",
+      "Six Texas generation facilities supplying 2,900 MW of power tripped offline, leading the state's grid operator on Friday to call for conservation over the weekend amid \"unseasonably hot weather driving record demand\" for electricity. Ultimately the lights stayed on, and the Electric Reliability Council of Texas expects more resources available Monday to meet an expected peak demand of almost 72 GW."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2023/20230526-el23-55-000.ashx",
+     "title": "UNITED STATES OF AMERICA BEFORE THE FEDERAL ENERGY REGULATORY ...",
+     "description": "In fact, the Christmas Eve load ... than any peak load on that date in a decade.104 · It is also noteworthy that PJM load forecasts were back to their “normal” levels of accuracy · immediately before and after Winter Storm Elliott.105 This indicates that the Winter Storm Elliott · forecast was an outlier attributable to the anomalous combination of record-breaking ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "In fact, the Christmas Eve load “valley” was higher than any peak load on that date in a decade.104 · It is also noteworthy that PJM load forecasts were back to their “normal” levels of accuracy · immediately before and after Winter Storm Elliott.105 This indicates that the Winter Storm Elliott · forecast was an outlier attributable to the anomalous combination of record-breaking temperature",
+      "time in its ninety year history. TVA set an all-time winter peak power demand record of 33,425 · MW. A normal winter peak for TVA is around 24,000 MW. Duke had a load under-forecast that",
+      "forced to resort to load shedding on December 24 that impacted 500,000 customers.110 · Southwest Power Pool, Inc. (SPP) likewise had a 9% error rate in its Winter Storm Elliott · forecast. SPP also set a winter peak demand record of 47,157 MW and, in SPP’s own words,",
+      "PJM’s load forecasts for December 23 and 24 were impacted by the unprecedented · combination of rapidly plunging temperatures and record-shattering holiday loads · during Winter Storm Elliott."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/markets-ops/winter-storm-elliott/faq-winter-storm-elliott.ashx",
+     "title": "For Public Use Winter Storm Elliott Frequently Asked Questions",
+     "description": "exceeded the PJM load forecast peak of about 127,000 MW for the day. The weather on Dec. 23 was unprecedented for that time of year, given the severe temperature drop and resulting · spike in load. The record-breaking plunge of 29 degrees over 12 hours on Dec.",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "In addition, PJM operators knew that there was going to be uncertainty in the load forecast for Dec. 24 as a result of · the extreme weather. Based upon this, the decision was made to operate very conservatively in terms of reserves. PJM had sufficient energy and reserves scheduled in the Day-Ahead Market and the initial RAC run to account for · this uncertainty. However, as generation began to fail over the evening peak, PJM performed additional RAC runs",
+      "offers, updated resource availability information, and updated PJM load forecast information and load forecast · deviation. The focus of this commitment is reliability. ... The weather conditions, while extreme, were within the outer limits of the range PJM had planned for prior to the · start of the winter. The PJM models under-forecast the peak load by about approximately 8% on Dec.",
+      "This question will be addressed in the Winter Storm Elliott Event Analysis. ... Emergency Action and the Emergency Load Management Reduction Action on Dec. 24? PJM operators have triggers for entering and exiting emergency procedures, and they are documented in detail in · Manual 13. Between the two peaks on Dec.",
+      "PJM is looking at enhancements. The actual load for this storm and the associated cold weather was significant but not historic. In addition, generator/plant issues appear to be larger than anticipated. The broader event analysis will look more closely at the ... 12. What does peak for Winter Storm Elliott look like compared to other historically challenging peaks?"
+     ]
+    },
+    {
+     "url": "https://www.ferc.gov/sites/default/files/2025-11/Winter%20Assessment%202025-2026%20Long%20Version_Clean.docx.pdf",
+     "title": "Winter Energy Market and Electric Reliability Assessment 2025-2026 ...",
+     "description": "NPCC-US consists of the states ... and New York; PJM consists of all or parts of Delaware, Illinois, Indiana, Kentucky, Maryland, Michigan, New Jersey, North Carolina, Ohio, Pennsylvania, Tennessee, Virginia, West Virginia, and the ... winter peak load and resource outages ...",
+     "favicon_url": "https://you.com/favicon?domain=www.ferc.gov&size=128",
+     "snippets": [
+      "NPCC-US consists of the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, Vermont, and New York; PJM consists of all or parts of Delaware, Illinois, Indiana, Kentucky, Maryland, Michigan, New Jersey, North Carolina, Ohio, Pennsylvania, Tennessee, Virginia, West Virginia, and the ... winter peak load and resource outages could result in the need to employ operational mitigations.",
+      "Substation-only projects represent nearly half of all transmission infrastructure work this winter, with ERCOT (404 substations), MISO (320), and PJM (294) leading in substation development. ... Uplift payments in organized markets reflect the portion of the cost of reliably serving load that is not included in market prices. They compensate generators that are dispatched to operate but whose market revenues fail to cover their production costs. The costs of uplift payments are typically allocated among grid customers. For this coming winter, forecasted natural gas prices and electricity demand suggest that the cost of producing electricity will not be appreciably higher than that of recent winters.61 But, unpredictable periods of extreme winter weather could still drive up both wholesale electricity prices and uplift payments for some days.",
+      "EIA projects total winter electricity consumption to reach 1,035 TWh, or 2.7% above the five-year average of 1,007 TWh.46 The chart on Slide 15 provides historical context for this forecast, plotting projected consumption for winter 2025-2026 (the dashed green line) against the previous four winters. Among the last five winters, winter 2024-2025 represents the record peak at 1,041 TWh (3% above the five-year average), while winter 2025-2026 projections show more modest growth at 1,035 TWh, which would represent the second-highest consumption level of the five winters analyzed.",
+      "VACAR South are the VACAR companies that are not located in the PJM BA area. 16 An Operational Flow Order is a directive issued by a natural gas pipeline operator to maintain the operational integrity of the pipeline system during periods of imbalance. It typically occurs when forecasted pipeline inventory, either too high or too low, threatens system reliability."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2023/20231025-rm22-16-000.ashx",
+     "title": "1 UNITED STATES OF AMERICA BEFORE THE FEDERAL ENERGY REGULATORY ...",
+     "description": "SMECO has no stand-alone EWVA process at this time. From a system load forecast perspective, SMECO typically increases the normal expected peak demand by ~70 MW to cover extreme",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "way for more than a mile. PPL EU conducts load flow studies on a 90/10 case for the winter peak",
+      "PJM and its member companies plan throughout the year for winter and summer conditions. For ... Advisory. A Cold Weather Advisory provides an early notice that forecast temperatures",
+      "on a 90/10 case, which is a peak load extreme case.",
+      "is developed to ensure that there is a 90% probability that the load will be at or below this forecast)."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/12-ferc-oct-2021-winter-assessment-reportpdf",
+     "title": "Winter Energy Market and Reliability Assessment 2021-2022",
+     "description": "2021-2022, including electric capacity, ... peak load forecasts, and net · transfers; natural gas prices, demand, production, exports, and imports; and natural gas and propane storage ... of MISO’s total electric capacity additions. ISO-NE expects less than 1 GW of capacity additions, with 0.6 · GW coming from solar capacity. In NYISO, the Indian Point 3 nuclear power unit, which provided over 1 · GW of net winter capacity, retired in April 2021. In PJM, notable ...",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "2021-2022, including electric capacity, reserve margins, resource adequacy, peak load forecasts, and net · transfers; natural gas prices, demand, production, exports, and imports; and natural gas and propane storage ... of MISO’s total electric capacity additions. ISO-NE expects less than 1 GW of capacity additions, with 0.6 · GW coming from solar capacity. In NYISO, the Indian Point 3 nuclear power unit, which provided over 1 · GW of net winter capacity, retired in April 2021. In PJM, notable retirements include the June 2021 retirement",
+      "Similarly, NYISO stands to potentially benefit from transfer capacity with PJM, Canada, and ISO-NE. In the · Western Interconnection, CAISO has strong integration with neighboring Balancing Authorities, including ... The February 2021 winter storm affected millions of electricity customers in ERCOT, SPP, and MISO as · extreme and prolonged winter weather drove up natural gas and electricity demand for heating and led to · widespread outages of critical natural gas and electric infrastructure. The controlled firm load shed event that",
+      "example, PJM now requires weekly coal and oil fuel inventory reports for each generating unit. These reports · will continue through February 28, 2022. Also, transmission operators have to accurately forecast solar and",
+      "Committee, April 8, 2021. Monitoring Analytics, 2020 State of the Market Report for PJM Volume 2, Table 9-5"
+     ]
+    },
+    {
+     "url": "https://www.ferc.gov/sites/default/files/2023-11/24_Winter-Assessment_1116_1020.pdf",
+     "title": "Ferc",
+     "description": "Most Balancing Authorities under-forecasted their peak electricity demand for the days of the · storm, December 23 and 24, 2022. Among the entities most severely impacted were Duke Energy Carolina, which · experienced an all-time winter peak load of 21,768 megawatts (MW), surpassing its previous ...",
+     "favicon_url": "https://you.com/favicon?domain=www.ferc.gov&size=128",
+     "snippets": [
+      "Most Balancing Authorities under-forecasted their peak electricity demand for the days of the · storm, December 23 and 24, 2022. Among the entities most severely impacted were Duke Energy Carolina, which · experienced an all-time winter peak load of 21,768 megawatts (MW), surpassing its previous winter peak of 21,620",
+      "Independent System Operator (MISO), PJM, the Southwest Power Pool (SPP), and the Southeast Reliability Council · (SERC) subregions of SERC-Central and SERC-East.3 Finally, U.S. electricity market participants continue to call on · demand response to help balance electricity demand with available supply during periods of extreme weather, as · seen during the winter storms across several regions during the past three winters.",
+      "MW, and Tennessee Valley Authority, which peaked at 33,427 MW, exceeding its previous all-time winter peak load · of 33,352 MW. Furthermore, entities did not anticipate the significant amount of unplanned generation outages · and derates that occurred during the storm. The adverse impact of the storm on generators’ availability, and · subsequently on Bulk Power System reliability, highlights the importance of entities’ use of winter preparedness",
+      "Weather Outlook: Higher-than-average temperatures are expected for the coming winter for half of the country, which could limit increases in natural gas and electricity demand. For example, the U.S. National Oceanic and · Atmospheric Administration (NOAA)’s forecast for December 2023 through February 2024 suggests a 30% to 70%"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "PJM winter peak load forecast record",
+   "search_uuid": "d033aa72-160f-41f8-b313-4673b01fc8cc",
+   "latency": 0.39726037900254596
+  }
+ }
+}

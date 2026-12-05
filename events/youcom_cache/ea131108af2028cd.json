@@ -1,0 +1,156 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "DOE 202(c) emergency order PJM",
+  "freshness": "2026-01-14to2026-01-20",
+  "count": 10,
+  "country": "US",
+  "include_domains": [
+   "energy.gov",
+   "ferc.gov",
+   "insidelines.pjm.com",
+   "pjm.com",
+   "reuters.com",
+   "utilitydive.com"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T20:35:56+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.energy.gov/documents/motion-intervene-motion-clarification-and-request-rehearing-and-stay-public-interest-11",
+     "title": "1 BEFORE THE UNITED STATES DEPARTMENT OF ENERGY",
+     "description": "use-federal-power-act-emergency-authority (attached as Ex. 2-12) [hereinafter “DOE · 202(c) Webpage”]. Public Interest Organizations’ instant motion and requests are also",
+     "page_age": "2026-01-14T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "interventions,” including the use of Section 202(c) orders. Ex. 2-35 at vi (July · Resource Adequacy Report); see also Ex. 2-39 at 3–4 (DOE July 7 Press Release) (“The · methodology also informs the potential use of DOE’s emergency authority under",
+      "Rehearing Procedures); Ex. 2-12 (DOE 202(c) Webpage); Ex.",
+      "Decision-Making Substantiating the Existence of an Emergency that Can · Come Within Section 202(c).",
+      "Evidence in Imposing Requirements to Best Meet the Claimed Emergency · and Serve the Public Interest. ........................................................................... 66 · 1. Legal Framework: Section 202(c)(1) Authorizes the Department to"
+     ]
+    },
+    {
+     "url": "https://www.utilitydive.com/news/trump-governors-pjm-emergency-auction-data-centers/809853/",
+     "title": "Trump administration pushes PJM to hold ‘emergency’ auction ...",
+     "description": "Capstone analysts said the proposal lacks binding authority, “reinforcing that this is policy signaling, not an imminent market reform.”",
+     "thumbnail_url": "https://imgproxy.divecdn.com/EzI-JaKA6vWxAT8aV5kPqo2oblK44Yb0G-1Ht7UBzO0/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI3MDI2NzEyLmpwZw==.webp",
+     "original_thumbnail_url": "https://imgproxy.divecdn.com/EzI-JaKA6vWxAT8aV5kPqo2oblK44Yb0G-1Ht7UBzO0/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI3MDI2NzEyLmpwZw==.webp",
+     "page_age": "2026-01-16T10:32:42",
+     "favicon_url": "https://you.com/favicon?domain=www.utilitydive.com&size=128",
+     "snippets": [
+      "The data centers would be required to pay for the new generation built for them, whether they use the power or not, DOE said. PJM is reviewing the proposal, the grid operator said in a social media post. The grid operator said it will work with its stakeholders to see how the emergency auction proposal aligns with a plan for handling data center interconnections that PJM’s board is set to release today.",
+      "Constellation Energy's Clinton nuclear power plant in Clinton, Ill., which will sell power to Meta under a 20-year power purchase agreement. The Trump administration and a group of governors on Jan. 16, 2026, asked the PJM Interconnection to hold a one-time “emergency” auction to provide data centers with power from new power plants.",
+      "PJM was not invited to a White House event Friday to announce the move, according to Jeffrey Shields, a spokesman for the grid operator. Any emergency auction would need to be approved by the Federal Energy Regulatory Commission.",
+      "It has also voiced concern over the speculative and uncertain nature of the load forecasts. PJM’s most recent auction, held in December for the 2027-28 delivery year beginning June 1, 2027, saw the same record-high prices as its previous two. Now, Trump officials and governors want PJM to hold a separate “emergency” auction for data centers."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/articles/trump-administration-calls-emergency-power-auction-build-big-power-plants-again",
+     "title": "Trump Administration Calls for Emergency Power Auction to Build ...",
+     "description": "Building a more reliable and affordable electricity supply for American industry and families across the Mid-Atlantic U.S.",
+     "thumbnail_url": "https://www.energy.gov/sites/default/files/2025-02/DOE%20Full%20Seal%20on%20white%20gray%20background%20-%201250x785_1.png",
+     "original_thumbnail_url": "https://www.energy.gov/sites/default/files/2025-02/DOE%20Full%20Seal%20on%20white%20gray%20background%20-%201250x785_1.png",
+     "page_age": "2026-01-16T18:46:17",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "WASHINGTON—U.S. Secretary of Energy Chris Wright and Secretary of the Interior Doug Burgum, vice-chair and chair of the National Energy Dominance Council (NEDC) respectively, today joined Mid-Atlantic governors urging PJM Interconnection, L.L.C. (PJM) to temporarily overhaul its market rules to strengthen grid reliability and reduce electricity costs for American families and businesses by building more than $15 billion of reliable baseload power generation. The initiative calls on PJM to conduct an emergency procurement auction to address escalating electricity prices and growing reliability risks across the mid-Atlantic region of the United States.",
+      "The action follows a series of PJM policies over the years that have weakened the electric grid, including the premature shutdown of reliable power generation. President Trump declared a National Energy Emergency on his first day in office, warning that the previous administrations energy subtraction agenda left the country vulnerable to blackouts and soaring electricity prices.",
+      "For the first time in history, PJM’s capacity auction failed to secure enough generation resources to meet basic reliability requirements. If not fixed, it will lead to further rising prices and blackouts. “High electricity prices are a choice,” said Energy Secretary Chris Wright. “The Biden administration’s forceful closures of coal and natural gas plants without reliable replacements left the United States in an energy emergency.",
+      "Protecting residential electricity rates: Protect ratepayers by limiting the amount existing power plants can be paid in the PJM capacity market."
+     ]
+    },
+    {
+     "url": "https://www.ferc.gov/news-events/news/energized-2026",
+     "title": "Energized for 2026 | Federal Energy Regulatory Commission",
+     "description": "The U.S. energy system is undergoing a period of profound transformation.",
+     "thumbnail_url": "https://www.ferc.gov/themes/custom/ferc/images/FERC_social-media--default.png",
+     "original_thumbnail_url": "https://www.ferc.gov/themes/custom/ferc/images/FERC_social-media--default.png",
+     "page_age": "2026-01-14T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.ferc.gov&size=128",
+     "snippets": [
+      "The Commission’s most significant action in this area was our December order directing PJM to establish new pathways for co-location—directly connecting a large load with the power needed to serve it at the same site—and load flexibility that enable large co-located loads to reduce how much they lean on the grid, while ensuring that they pay their fair share.",
+      "In PJM we approved a suite of reforms to improve market efficiency and lower capacity market prices—making sure that all supply resources are offered into the auction at prices that reflect their actual costs, and applying a temporary price cap that together saved consumers more than $10 billion.",
+      "Continuing to Advance Large Load Solutions while Protecting Residential Consumers: Last year, Secretary Wright asked FERC to consider reforms to ensure the timely and orderly interconnection of large loads to the transmission system, while also ensuring that families and small businesses do not foot the bill for the grid upgrades needed to support large consumers, such as data centers and industrial facilities. Through our recent PJM co-location order, the Commission has made significant progress on the matters referred to us by the Secretary.",
+      "As a result, PJM can avoid constructing unnecessary transmission upgrades for large loads, reduce strain on the grid, and make power bills cheaper for everyone—including for families and small businesses."
+     ]
+    },
+    {
+     "url": "https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260120-5251",
+     "title": "eLibrary | File List - Federal Energy Regulatory Commission",
+     "description": "For any issues regarding FERC Online, please contact ferconlinesupport@ferc.gov or call 866-208-3676. Please include a current mail address, telephone number, and email address · General Search allows the user to search by docket number, accession number, and many other criteria.",
+     "page_age": "2026-01-20T08:28:34",
+     "favicon_url": "https://you.com/favicon?domain=elibrary.ferc.gov&size=128",
+     "snippets": []
+    },
+    {
+     "url": "https://www.energy.gov/sites/default/files/2025-07/PJM's%20202(c)%20Order%20No.%20202-25-6.pdf",
+     "title": "Order No. 202-25-6 1 Order No. 202-25-6",
+     "description": "Generation Alert has been discontinued ... Security Emergency · has ended, Wagner Unit 4 must cease operations above its Operating Limit in a ... C. If Wagner Unit 4 has been dispatched and operated in reliance on this Order, PJM · shall provide the business day following the dispatch and operation, notification to · the Department of Energy via AskCR@hq.doe.g...",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "Generation Alert has been discontinued and/or Transmission Security Emergency · has ended, Wagner Unit 4 must cease operations above its Operating Limit in a ... C. If Wagner Unit 4 has been dispatched and operated in reliance on this Order, PJM · shall provide the business day following the dispatch and operation, notification to · the Department of Energy via AskCR@hq.doe.gov.",
+      "D. While operating Wagner Unit 4 under the emergency conditions, PJM shall comply, to the maximum extent practicable, with applicable laws and regulations including · the applicable orders for Wagner Unit 4. This Order does not provide relief from any",
+      "Pursuant to the authority vested in the Secretary of Energy by section 202(c) of the · Federal Power Act (FPA),1 and section 301(b) of the Department of Energy Organization Act,2 · and for the reasons set forth below, I hereby determine that an emergency exists within the · PJM Interconnection, L.L.C.",
+      "continued need to schedule Wagner Unit 4 in order to maintain reliable system operations · during projected peak demand and/or increased flows on transmission facilities that are ... Order No. 202-25-6 ... facilities, may lose electric service to all or parts of their facilities due to the lack of adequate · generation or transmission.16 Lastly, PJM has indicated that Talen “does not oppose” its"
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/sites/default/files/2025-10/202c%20Order%20No.%20202-25-6A.pdf",
+     "title": "Department of Energy Washington, DC 20585 Order No. 202-25-6A",
+     "description": "Pursuant to the authority vested in the Secretary of Energy by section 202(c) of the · Federal Power Act (FPA)0F1 and section 301(b) of the Department of Energy (DOE) Organization Act,1F2 and for the reasons set forth below, I hereby determine that an emergency · exists in the PJM ...",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "Pursuant to the authority vested in the Secretary of Energy by section 202(c) of the · Federal Power Act (FPA)0F1 and section 301(b) of the Department of Energy (DOE) Organization Act,1F2 and for the reasons set forth below, I hereby determine that an emergency · exists in the PJM Interconnection, L.L.C.",
+      "On July 21, 2025, PJM, the Regional Transmission Organization for 65 million people · in thirteen states and the District of Columbia, filed a Request for Emergency Order Under · Federal Power Act, Section 202(c) (Original Application) to preserve the reliability of the bulk · electric power system. On July 28, 2025, DOE issued Order No.",
+      "On October 10, 2025, PJM submitted Order No. 202-25-6 Renewal Application Filing, pursuant to section 202(c) of the Federal Power Act, part 205, subpart W, of the regulations of · DOE, and Order No. 202-25-6 (Application), to DOE, requesting an 80-day renewal of the · July 28 Order to alleviate the emergency as described in its Original Application and as further",
+      "Generation Alert has been discontinued and/or Transmission Security Emergency · has ended, Wagner Unit 4 must cease operations above its Operating Limit in a ... C. If Wagner Unit 4 has been dispatched and operated in reliance on this Order, PJM · shall provide the business day following the dispatch and operation, notification to · the Department of Energy via AskCR@hq.doe.gov."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/cifp-doe-ca/2025/20250610/20250610-item-04-critical-issue-fast-path-doe-202c-cost-allocation-presentation.pdf",
+     "title": "PJM © 2025 www.pjm.com | Public Education on FPA Section 202(c) and",
+     "description": "encouraged to utilize the rates and charges contained in approved existing rate schedules or to negotiate mutually · satisfactory rates for the proposed transactions. In the event that the DOE determines that an emergency exists under · section 202(c), and the “entities” are unable to ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "DACC Cost recovery for use in the DOE 202(c) order · • The focus of this process is not to address the cost recovery, which is addressed in the DOE order, but instead the cost · allocation approach · • This background and education will cover both topics · PJM © 2025 · 3 · www.pjm.com | Public · Summary · • On May 30, 2025, Department of Energy (DOE) issued an · emergency order, pursuant to section 202(c) of the Federal ·",
+      "• While PJM did not initiate a request for emergency order, PJM supports · the DOE Order, issued May 30. • The Department’s Order is a prudent, term-limited step that will retain · the covered generators for a 90-day period. • This will allow DOE, Constellation Energy and PJM to undertake further · analysis regarding the longer-term need and viability of these generators · PJM © 2025 · 7 · www.pjm.com | Public · FPA Section 202(c) • Section 202(c) of the FPA provides authority for the Federal Power ·",
+      "encouraged to utilize the rates and charges contained in approved existing rate schedules or to negotiate mutually · satisfactory rates for the proposed transactions. In the event that the DOE determines that an emergency exists under · section 202(c), and the “entities” are unable to agree on the rates to be charged, the DOE shall prescribe the",
+      "• 202(c) orders may only last for 90-day periods, but can be reissued · as the Secretary “determines necessary to meet the emergency"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2023/20230526-el23-59-000.ashx",
+     "title": "UNITED STATES OF AMERICA BEFORE THE FEDERAL ENERGY REGULATORY ...",
+     "description": "Energy who issued an emergency order on December 24. See Department of Energy, Order No. 202-22-4 · (Dec. 24, 2022), https://www.pjm.com/-/media/documents/ferc/orders/2022/20221224-pjm-202c-doe-",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Privileged and Highly Confidential Protected Material Redacted Pursuant to 18 C.F.R. § 388.112 ... PJM began working on the process of requesting the U.S. Department of Energy · (“DOE”) to obtain an emergency order pursuant to section 202(c) of the Federal Power",
+      "The DOE emergency order was in effect from 17:30 to 22:00 on December 24.79 · PJM’s actions helped preserve reliability during this very challenging period. PJM did not shed any load during Winter Storm Elliott. ... 77 Request for Emergency Order Under Section 202(c) of the Federal Power Act of PJM Interconnection,",
+      "DOE on the afternoon of December 24.77 At 17:30 the DOE issued the requested section · 202(c) emergency order,78 authorizing all electric generating units serving the PJM",
+      "processes of the pipelines and system operator dispatch directives does not change the governing question · here. Under Capacity Performance, responsibility for the present limitations on gas/electric coordination · practices plainly rests with Capacity Market Sellers during Performance Assessment Intervals, and that ... Privileged and Highly Confidential Protected Material Redacted Pursuant to 18 C.F.R. § 388.112 ... Tariff obligations. When PJM is in or approaching a Maximum Generation Emergency,"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20221224-doe-202c-filing.ashx",
+     "title": "PJM Interconnection 2750 Monroe Blvd Audubon, PA 19403 Manu Asthana",
+     "description": "additional generation units, provided ... that it does not approve of such · generation unit being designated as a resource covered by any order, such generation unit shall not constitute a · covered resource upon notification from the Department. ... Department of Energy Order No. 202-22-3 (December ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Re: Request for Emergency Order Under Section 202(c) of the Federal Power Act · Dear Secretary Granholm: Pursuant to Section 202(c) of the Federal Power Act (“FPA”) and part 205, subpart W, of · the regulations of the Department of Energy (“DOE” or “Department”), PJM Interconnection, L.L.C.",
+      "additional generation units, provided that if the Department of Energy notifies PJM that it does not approve of such · generation unit being designated as a resource covered by any order, such generation unit shall not constitute a · covered resource upon notification from the Department. ... Department of Energy Order No. 202-22-3 (December 23, 2022 at 21:30 Eastern",
+      "connection with orders issued by the Department pursuant to section 202(c) of the · Federal Power Act. ... PJM does not lightly request this authorization.",
+      "Secretary, in the form of a Section 202(c) emergency order, to preserve the reliability of the bulk"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "DOE 202(c) emergency order PJM",
+   "search_uuid": "c80d05bf-532e-4125-a406-0a6d3f90cf4f",
+   "latency": 0.2908758349949494
+  }
+ }
+}

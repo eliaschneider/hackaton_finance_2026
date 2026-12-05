@@ -1,0 +1,162 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "PJM pre-emergency load management demand response",
+  "freshness": "2026-01-23to2026-01-29",
+  "count": 10,
+  "country": "US",
+  "include_domains": [
+   "energy.gov",
+   "ferc.gov",
+   "insidelines.pjm.com",
+   "pjm.com",
+   "reuters.com",
+   "utilitydive.com"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T20:36:13+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/postings/pjm-notice-re-behind-the-meter-emergency-procedure.pdf",
+     "title": "Notice Regarding Behind the Meter Emergency Procedure ...",
+     "description": "EEA 1 and NERC EEA2 steps are issued and all available generation resources and all load management · procedures (pre-emergency and emergency demand response) have been exhausted.",
+     "page_age": "2026-01-29T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "3 typically follows after an EEA 1 and EEA 2 are issued and all available generation resources and all load · management procedures (pre-emergency and emergency demand response) have been exhausted.",
+      "Notice Regarding Behind the Meter Emergency Procedure · Department of Energy, Order No. 202-26-06 ... resources at data centers (including, but not limited to, hyperscaler facilities) and at other large load · industrial and commercial customer sites (whether auxiliary, standby, directly connected, battery storage or ... As you likely have heard, on January 26, 2026, in response to the Secretary of Energy’s letter,1 PJM",
+      "the bulk power system), to operate as a last resort before declaring an Energy Emergency · Alert (EEA) 3 (i.e., before firm load interruption) or during an EEA 3.” · The Secretary’s Order finds that using backup generation in this manner “can prevent avoidable blackouts,",
+      "4. Prior to issuing a Manual Load Dump Warning (NERC EEA 3), PJM will issue an Emergency"
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+     "title": "Jan. 27 PJM Cold Weather Operations Update | PJM Inside Lines",
+     "description": "PJM issues this alert at the same ... that load management action may be declared, including non-Emergency and Emergency Demand Response. A Low Voltage Alert remains in effect across its footprint through Jan. 31. A Low Voltage Alert is an additional precautionary alert that ...",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "PJM issues this alert at the same time as a Load Management Alert, which gives advance notification that load management action may be declared, including non-Emergency and Emergency Demand Response. A Low Voltage Alert remains in effect across its footprint through Jan. 31. A Low Voltage Alert is an additional precautionary alert that does not require any action from customers.",
+      "PJM called on Pre-Emergency Demand Response for BGE, Dominion and Pepco areas for Sunday afternoon/evening to address localized transmission constraints and to preserve the run-time of generators that will be needed for colder weather and higher electricity demand later in the week. Demand response or load management customers are paid to reduce their electricity consumption to ease load during critical periods.",
+      "The order allows PJM to run all electric generating units located within the PJM region to operate up to their maximum generation output levels, notwithstanding air quality or other permit limitations or fuel shortages while the emergency lasts. This order is effective through Jan. 31. PJM currently has sufficient resources to serve load but may implement the order as appropriate given the record electricity demand expected this week. Also as a precautionary measure, PJM activated Demand Response customers in parts of the Mid-Atlantic on Sunday, Jan.",
+      "Electricity demand on Tuesday morning (Jan. 27) was approximately 137,000 MW, lower than forecast due to warmer temperatures and continued school and government closings. The extreme cold is currently expected to continue through Sunday, Feb. 1, so PJM is taking additional precautions with its generation and transmission owners to prepare. A Maximum Generation Alert and Load Management Alert currently in effect will expire 11:59 p.m."
+     ]
+    },
+    {
+     "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/",
+     "title": "Winter peak demand could hit new highs, prompting DOE emergency ...",
+     "description": "DOE’s order “allows PJM to ... the emergency lasts,” the grid operator said in a statement. The order is effective through Jan. 31. “PJM currently has sufficient resources to serve load but may implement the order as appropriate given the record electricity demand expect this week,” the operator said. And as a precautionary measure, PJM said it activated demand response customers ...",
+     "thumbnail_url": "https://imgproxy.divecdn.com/JH3wW0Y9bKY3e2KnfhYc_d4iZ1DmZdE185VilP8U8V0/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9mZXJuLmpwZw==.webp",
+     "original_thumbnail_url": "https://imgproxy.divecdn.com/JH3wW0Y9bKY3e2KnfhYc_d4iZ1DmZdE185VilP8U8V0/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9mZXJuLmpwZw==.webp",
+     "page_age": "2026-01-26T09:07:16",
+     "favicon_url": "https://you.com/favicon?domain=www.utilitydive.com&size=128",
+     "snippets": [
+      "DOE’s order “allows PJM to run all electric generating units located within the PJM region to operate up to their maximum generation output levels, notwithstanding air quality or other permit limitations or fuel shortages while the emergency lasts,” the grid operator said in a statement. The order is effective through Jan. 31. “PJM currently has sufficient resources to serve load but may implement the order as appropriate given the record electricity demand expect this week,” the operator said. And as a precautionary measure, PJM said it activated demand response customers in parts of the Mid-Atlantic on Sunday.",
+      "Grid operators that sought permission to run generators at maximum capacity said they have adequate power supplies, but they made their requests in light of potentially record-high winter peak demand this week.",
+      "Reducing Grid Strain With Automated Energy Management for EV Charging Webinar - on demand • Provided by Amply · The Cost of AI-Powered Software Development: How to Scale AI Without Losing Control of Costs Webinar - on demand • Provided by EPAM · Integrating Geospatial Data and Analytics Into Your Cloud Strategy: A Game Changer For Utilities Webinar - on demand • Provided by Korem · Get the free daily newsletter read by industry experts ... The PJM Interconnection is considering setting “ride-through” standards after data centers tripped offline in Northern Virginia on July 22, the latest and largest such event in PJM’s history, the grid operator said.",
+      "The operator called on pre-emergency demand response in some areas “to address localized transmission constraints and to preserve the run-time of generators that will be needed for colder weather and higher electricity demand later in the week.” · DOE orders diesel generators to be ready as electric sector prepares for Winter Storm Fern By Robert Walton • Jan. 23, 2026 · Cold-weather grid performance improves, plus 4 other FERC open meeting takeaways By Ethan Howland • April 18, 2025 ... The PJM Interconnection is considering setting “ride-through” standards after data centers tripped offline in Northern Virginia on July 22, the latest and largest such event in PJM’s history, the grid operator said."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/order-no-202-26-06-pjm-backup-generators",
+     "title": "Page 1 of 10 Department of Energy Washington, DC 20585 Order No.",
+     "description": "the reasons set forth below, I hereby determine that a statutory emergency continues to exist in the · PJM Interconnection, L.L.C. (PJM) region,3 due to a sudden increase in demand, a shortage of electric",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "below, I direct PJM and backup generation resources defined below to comply with this Order.4 · Issuance of this Order to extend Order No. 202-26-06 will meet the emergency and serve the public ... Throughout the United States, demand is outpacing generation supply.",
+      "region through February 2, 2026.”24 PJM further states that the “extreme level of electricity demand · PJM projects coupled with stresses on fuel inventories, natural gas availability and physical · infrastructure raises a significant risk of emergency conditions that could jeopardize electric reliability",
+      "29, 2026), which authorizes PJM to · dispatch generation units (Specified Resources) as needed to maintain reliability. ... 301(b) of the Department of Energy Organization Act transferred this authority to the Secretary of the · Department of Energy. See 42 U.S.C. § 7151(b). ... demand for electricity that has substantially outpaced net generating capacity additions, a statutory · emergency exists this winter across the continental United States.",
+      "that winter electricity demand is rising at the fastest rate in recent years and the total internal demand for · the bulk power system is forecast to increase by 20.2 GW (2.5%) over last winter’s forecast. Even · prolonged cold snaps can be expected to lead to the potential loss of power to homes and businesses in · the areas that may be affected by curtailments or power outages, presenting a risk to public health and ... A. From January 26, 2026, PJM, in collaboration with its Transmission Owners, is authorized to direct"
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/order-no-202-26-2-pjm",
+     "title": "1 Department of Energy Washington, DC 20585 Order No. 202-26-2",
+     "description": "Act,2 and for the reasons set forth below, I hereby determine that a statutory emergency exists · within the PJM Interconnection, L.L.C.",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "PJM shall provide a daily notification to DOE (via ... C. All operation of the Specified Resource must comply with applicable environmental · requirements, including but not limited to monitoring, reporting, and recordkeeping · requirements, to the maximum extent feasible while operating consistent with the · emergency conditions.",
+      "A. In the event that PJM determines that generation from the Specified Resources is · necessary to meet the electricity demand that PJM anticipates in its service territory, I",
+      "E. PJM shall also provide such additional information regarding the environmental · impacts of this Order and its compliance with the conditions of this Order, in each case ... F. This Order shall not preclude the need for the Specified Resources to comply with",
+      "(PJM) service territory due to a shortage of electric · energy, a shortage of facilities for the generation of electric energy, and other causes. Issuance · of this Order will meet the emergency and serve the public interest."
+     ]
+    },
+    {
+     "url": "https://www.reuters.com/business/energy/largest-us-power-grid-pjm-issues-alerts-storm-hikes-energy-demand-2026-01-27/",
+     "title": "Largest US power grid PJM issues alerts as storm hikes energy demand ...",
+     "description": "The largest U.S. power grid PJM said on Tuesday it had issued extra alerts to transmission and generation firms as a monster winter storm looked set to bring unprecedented energy demand.",
+     "thumbnail_url": "https://www.reuters.com/resizer/v2/466BJJQ7PVGY5O53NZ3KL65MHM.png?auth=b9c3bf166c40a6778eb5672993fde7c30a15f48329026674eff92afd8da1d0ca&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "original_thumbnail_url": "https://www.reuters.com/resizer/v2/466BJJQ7PVGY5O53NZ3KL65MHM.png?auth=b9c3bf166c40a6778eb5672993fde7c30a15f48329026674eff92afd8da1d0ca&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "page_age": "2026-01-27T09:47:35",
+     "favicon_url": "https://you.com/favicon?domain=www.reuters.com&size=128",
+     "snippets": [
+      "Jan 27 (Reuters) - The largest U.S. power grid PJM said on Tuesday it had issued extra alerts to transmission and generation firms as a monster winter storm looked set to bring unprecedented energy demand. The operator, which serves 13 states and the District of Columbia, issued Maximum Generation and Load Management alerts for companies to see if any maintenance or testing can be deferred or canceled to keep units online during the critical period.",
+      "PJM said it anticipates peak demand has the potential to exceed 130,000 megawatts for seven straight days, a winter streak it has never experienced. Depending on temperatures, the operator said it could set a new all-time winter peak load on Tuesday, partly due to data center electricity needs, with predicted overall demand at 147.2 gigawatts, above the record winter demand of 143.7 GW set in January 2025."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/pjm-202c-extension-application",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "26-2 and 202-26-6 (the “Orders”), ... PJM to dispatch generation assets · that otherwise faced operating limitations1 and, in collaboration with its Transmission Owners, to direct the deployment of customer-owned backup generation facilities if needed to avoid or · mitigate an Energy Emergency Alert (“EEA”) level 3.2 · In light of present and anticipated ...",
+     "page_age": "2026-01-29T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "26-2 and 202-26-6 (the “Orders”), respectively authorizing PJM to dispatch generation assets · that otherwise faced operating limitations1 and, in collaboration with its Transmission Owners, to direct the deployment of customer-owned backup generation facilities if needed to avoid or · mitigate an Energy Emergency Alert (“EEA”) level 3.2 · In light of present and anticipated circumstances, the Department directed in Order 202-",
+      "PJM Interconnection, L.L.C.",
+      "Interconnection, L.L.C. (“PJM”) respectfully requests that the Department of Energy",
+      "Federal Power Act. Those orders authorize PJM to take measures to protect the reliability of the"
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/pjm-issues-notice-regarding-behind-the-meter-emergency-procedure-for-large-loads-with-backup-generation/",
+     "title": "PJM Issues Notice Regarding Behind the Meter Emergency Procedure ...",
+     "description": "Home News PJM Issues Notice Regarding Behind the Meter Emergency Procedure for Large Loads... ... On Jan. 29 PJM sent a letter to members, state regulators, and owners and operators of backup generation for data centers and other large load customers in response to the U.S.",
+     "page_age": "2026-01-29T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "26 order, under section 202(c) of the Federal Power Act, directing certain customer-owned backup generation facilities to operate under emergency conditions. The order authorized PJM, in collaboration with its Transmission Owners, to implement that directive if needed to avoid customer outages under the extreme weather conditions the region is experiencing. The Energy Secretary’s Order finds that using backup generation in this manner “can prevent avoidable blackouts, thereby saving lives and reducing costs to the American people.”",
+      "Outline the procedure through which large load customers would ultimately be called upon by the Transmission Owners (and other appropriate entities) to move to backup generation.",
+      "Notify large load customers of what is being asked of them"
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/articles/us-department-energy-issues-202c-emergency-order-safeguard-electric-grid-reliability-pjm",
+     "title": "U.S. Department of Energy Issues 202(c) Emergency Order to Safeguard ...",
+     "description": "The U.S. Department of Energy (DOE) today issued an emergency order under section 202(c) of the Federal Power Act.",
+     "thumbnail_url": "https://www.energy.gov/sites/default/files/2025-02/DOE%20Full%20Seal%20on%20white%20gray%20background%20-%201250x785_1.png",
+     "original_thumbnail_url": "https://www.energy.gov/sites/default/files/2025-02/DOE%20Full%20Seal%20on%20white%20gray%20background%20-%201250x785_1.png",
+     "page_age": "2026-01-29T19:29:39",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "DOE issued the order due to resource adequacy concerns given the timing of the retirement of the generation units coinciding with sustained increased energy demand. ... PJM has recently stated its system faces “growing resource adequacy concern” due to load growth, the retirement of dispatchable resources, and other factors.",
+      "“Maintaining access to affordable, reliable, and secure power is always our top priority, particularly during the summer months when electricity demand reaches its peak,” said U.S. Secretary of Energy Chris Wright. “Americans should never be left wondering whether they will be able to turn on their lights or air conditioning. This emergency order helps keep money in consumers’ pockets while keeping their homes and businesses fully powered. Energy shortfalls or unnecessary price increases are not options in this Administration.” · DOE’s order states that PJM shall, in coordination with Constellation Energy, run specified units at the Eddystone Generating Station, when PJM deems necessary, past their planned retirement date of May 31, 2025.",
+      "In its February 2023 assessment, PJM also highlighted the increasing resource adequacy concerns and reliability risks in the coming years due to the potential timing mismatch between resource retirements, load growth and the pace of new generation entry."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "that an imminent electric reliability emergency will exist that will threaten transmission · reliability and the ability to serve load in the PJM Region due to a shortage of electric energy, a · shortage of facilities for the generation of electric energy, a shortage of fuel or water for · generating facilities, and other causes as set forth herein. PJM respectfully requests that the Secretary issue an order as soon as possible, and · preferably ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "that an imminent electric reliability emergency will exist that will threaten transmission · reliability and the ability to serve load in the PJM Region due to a shortage of electric energy, a · shortage of facilities for the generation of electric energy, a shortage of fuel or water for · generating facilities, and other causes as set forth herein. PJM respectfully requests that the Secretary issue an order as soon as possible, and · preferably sufficiently in advance of 10:00 a.m.",
+      "Limits during periods when PJM would need to dispatch the units during the emergency.",
+      "lack of adequate generation or transmission emergencies or the lack of fuel. ... PJM does not lightly request this authorization.",
+      "what otherwise would be emergency conditions that threaten the provision of reliable electric · service to the residents and businesses in the greater PJM Region."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "PJM pre-emergency load management demand response",
+   "search_uuid": "e92e678b-ed26-4f3a-86b5-aae364eee443",
+   "latency": 0.36067093402380124
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "PJM pre-emergency load management demand response",
+  "freshness": "2026-01-17to2026-01-23",
+  "count": 10,
+  "country": "US",
+  "include_domains": [
+   "energy.gov",
+   "ferc.gov",
+   "insidelines.pjm.com",
+   "pjm.com",
+   "reuters.com",
+   "utilitydive.com"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T20:36:02+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_sp=092e3418-df93-4d99-a442-e4887c5d736b",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+     "description": "this framework, the incremental demand associated with such load growth would be subject to · curtailment prior to the deployment of pre-emergency Demand Response.",
+     "page_age": "2026-01-20T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "invoke its emergency procedures, the Board finds it reasonable for certain large loads, including data · centers, to move to their backup generators, or curtail their demand, for a limited number of hours · during the year to prevent a larger scale outage for residential and other consumers.",
+      "would be expected to occur infrequently, for limited durations, and only when necessary to prevent · broader system impacts, consistent with PJM’s longstanding operational practice of avoiding ... Ultimately, the determination of which loads are curtailed during emergency conditions rests with TOs, and with LSEs that have direct relationships with their customers. PJM does not have authority to direct · individual retail loads to curtail demand.",
+      "The Board does not propose that “connect and manage” new large load be removed from the capacity · market. Based on current load projections, the system is expected to tighten to a degree that excluding · this demand would be unlikely to reduce capacity prices below point “A” on the Variable Resource",
+      "At the outset, the PJM Board of Managers (Board) would like to thank you for your participation in the Critical Issue · Fast Path (CIFP) accelerated stakeholder process for large load additions. Board members were able to listen in on · each step of the CIFP, and the Board appreciated the opportunity to ask questions of presenters during the final"
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/pjm-issues-precautionary-alerts-ahead-of-expected-cold-spell/",
+     "title": "Jan. 25 Update on PJM Cold Weather Operations | PJM Inside Lines",
+     "description": "PJM called on Pre-Emergency Demand Response for BGE, Dominion and Pepco areas for Sunday afternoon/evening to address localized transmission constraints and to preserve the run-time of generators that will be needed for colder weather and higher electricity demand later in the week. Demand response or load management ...",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "PJM called on Pre-Emergency Demand Response for BGE, Dominion and Pepco areas for Sunday afternoon/evening to address localized transmission constraints and to preserve the run-time of generators that will be needed for colder weather and higher electricity demand later in the week. Demand response or load management customers are paid to reduce their electricity consumption to ease load during critical periods.",
+      "The order allows PJM to run all electric generating units located within the PJM region to operate up to their maximum generation output levels, notwithstanding air quality or other permit limitations or fuel shortages while the emergency lasts. This order is effective through Jan. 31. PJM currently has sufficient resources to serve load but may implement the order as appropriate given the record electricity demand expect this week. Also as a precautionary measure, PJM activated Demand Response customers in parts of the Mid-Atlantic Sunday (Jan.",
+      "Peak demand has the potential to exceed 130,000 MW for seven straight days, a winter streak that PJM has never experienced. Depending on temperatures, PJM could set a new all-time winter peak load on Tuesday, Jan. 27. The extreme cold is currently expected to continue through Sunday, Feb. 1, so PJM is taking additional precautions with its generation and transmission owners to prepare.",
+      "24 in order to increase the amount of generation available to meet customer demand. The generator maintenance outage recall is expected to remain in place until further notice. On Friday, Jan. 23, PJM served a preliminary hourly integrated peak of over 123,300 MW. On Saturday, Jan. 24, PJM served a preliminary hourly integrated peak of nearly 135,000 MW. Preliminary hourly integrated peak data can be found by using PJM’s Data Miner tool. As of Jan. 25, PJM is expecting to serve the following approximate peak loads for Saturday, Jan."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38.pdf",
+     "title": "PJM Manual 38: Operations Planning Revision: 20 Effective Date: ...",
+     "description": "• Discrete unit outages for the ... three previous seasons that are at or near the load level to be studied. • Non-Utility generation shall follow the same guidelines whenever the appropriate data is available. • Hydro-generation, solar generation, and wind generation will be modeled at typical levels expected during the study period. • Demand Response (DR) will ...",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "• Discrete unit outages for the study period will be determined based on an average obtained from unavailable generator MW (maintenance and unplanned) on ten days from the three previous seasons that are at or near the load level to be studied. • Non-Utility generation shall follow the same guidelines whenever the appropriate data is available. • Hydro-generation, solar generation, and wind generation will be modeled at typical levels expected during the study period. • Demand Response (DR) will be incorporated into the dispatch when appropriate, e.g., to resolve peak load system exceedances.",
+      "Pre-contingency reductions would be required in the absence of an agreed upon plan. ... For planned outages, the differences in PJM and TO EMS Security Analysis results should be rationalized in advance and instruction provided to Real-time Operations. ... • If the contingency overload is over its Emergency rating but below its Load Dump (LD) rating, PJM will manually direct the redispatch of effective generation at the request of the Transmission Owner.",
+      "Welcome to the Seasonal Operating Studies section of the PJM Manual for Operations Planning. This section of the manual addresses PJM preparation of seasonal operating studies. ... The PJM Operations Assessment Task Force (OATF) is responsible for the preparation of seasonal operating studies (two per year: summer and winter).",
+      "PJM participates on a number of interregional studies and assessments that are prepared under of the auspices of the Eastern Interconnection Reliability Assessment Group (ERAG). ERAG will conduct “assessments to identify key reliability issues and the risks and uncertainties affecting adequacy and security of the Bulk Power System in the Eastern Interconnection.” The PJM representative is responsible for providing necessary data and information used in the analysis."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38-redline.pdf",
+     "title": "PJM Manual 38: Operations Planning Revision: 20",
+     "description": "Operations (e.g., is it on-time, late, emergency, etc.). • Consider generation outage categories (Planned, Maintenance, Unplanned) according to · PJM M-10: Pre-Scheduling Operations, Section 2.1.",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Planning. This section of the manual addresses PJM preparation of seasonal operating studies. ... OATF and is responsible for the analysis and publication of results.",
+      "operate off-cost generation at the generation owner’s expense to prevent an ... Transmission Owner. The effective generation will be cost-capped but not permitted to set · LMP since the facility is not a “Market” facility. PJM will commit effective generation in · order to minimize the total MW committed to control the constraint. • If the contingency overload is over its Load Dump rating, PJM will manually direct the",
+      "PJM considers outages based on priority order. Forced and emergency outages have the",
+      "LTC (Load Tap Changers) regulated buses."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/markets-ops/dsr/2014-2015-dsr-activity-report-20150116.ashx?la=en",
+     "title": "Load Management Performance Report 2014/2015 December 2015",
+     "description": "Emergency and Pre-Emergency Load Management. Table 6 summarizes the event times for the available DR types ... Table 6: Summary of timing for April events. ... Figures 3 and 4 show all active Demand Response in PJM on April 21 and 22, 2015.",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "capacity resource and is fully responsible for the performance of the resource. Load Management products are · required to respond to PJM Pre-Emergency or Emergency Load Management events, based on the availability",
+      "The default designation is Pre-Emergency; Figure 2 shows that 81% of committed ICAP · fell into this category. The Emergency classification is for those resources that use behind the meter generation and · have environmental restrictions that permit them to run only during PJM emergency conditions. 19% of resources ... If a Load Management Registration is not called in a mandatory Load Management event, the CSP must test the",
+      "Load Management was 36 MW on April 21 and 59 MW on April 22. Total energy payments for Load Management ... Figure 3: Demand Response in PJM on 4/21/2015.",
+      "Management in PENELEC. ... Figure 4: Demand Response in PJM on 4/22/2015."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/markets-ops/dsr/end-use-customer-fact-sheet.pdf",
+     "title": "Retail Electricity Consumer Opportunities for Demand Response in ...",
+     "description": "Pre-Emergency and Emergency demand response primarily represents a mandatory commitment (referred to as Load Management Resources AND Demand Resources (DR)) to reduce load or only consume electricity up to a certain level when PJM needs assistance to maintain reliability under supply shortage ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Pre-Emergency and Emergency demand response primarily represents a mandatory commitment (referred to as Load Management Resources AND Demand Resources (DR)) to reduce load or only consume electricity up to a certain level when PJM needs assistance to maintain reliability under supply shortage or expected emergency operations conditions.",
+      "The revenue earned is a function of the relevant RPM price and the load reduction commitment. The resource is paid to be “available” during expected emergency conditions on a monthly basis for a commitment that is made for one year, which starts on June 1 and ends on May 31 of the following year. Economic demand response primarily represents a voluntary commitment to reduce load in the energy market when the wholesale price is higher than the published monthly PJM net benefits price.",
+      "The economic demand response will be used to displace a generation resource and PJM expect the resource to perform and will assess deviation charges if the amount of load reductions realized is significantly different than the amount of load reductions dispatched by PJM. Load reductions that would occur regardless of PJM dispatch, or that would have occurred absent PJM energy market compensation (including load management that occurs for other economic reasons, such as peak shaving or cost avoidance) does not provide a compensable benefit to PJM loads since it would have occurred without such compensation from PJM loads (and is therefore considered part of “normal operations”)",
+      "Common examples of demand response include: raising the temperature of the thermostat so the air conditioner does not run as frequently, slowing down or stopping production at an industrial operation or dimming/shutting off lights – basically any explicit action taken to reduce load in response to short-term high prices or a signal from PJM."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/drs/20190227/20190227-item-04-2018-19-load-management-report-mid-year.ashx",
+     "title": "Load Management Performance Report 2018/2019 (mid Delivery Year ...",
+     "description": "capacity resource and is fully responsible for the performance of the resource. Load Management products are · required to respond to PJM Pre-Emergency or Emergency Load Management events, based on the availability",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Pre-Emergency; Figure 2 shows that 95% of committed ICAP fell into this category. The Emergency classification is · for those resources that use behind the meter generation and have environmental restrictions that permit them to run · only during PJM emergency conditions. 5% of resources met this condition. Figure 2: Committed ICAP for DR by Resource Type, Lead Time, Program Type, and Measurement Method ... Meas. Method ... If a Load Management Registration is not called in a mandatory Load Management event, the CSP must test the",
+      "Management may be in excess of the commitment if the CSP has indicated they have the potential to deliver an · amount that is higher than their actual commitment2. Figure 1: PJM Demand Response Committed MWs by Delivery Year",
+      "payments but is not eligible for emergency energy payments during Load Management events and is typically only · used for legacy EDC related tariff requirements or for registrations that participate with two different CSPs. Load Management resource designations are split into Pre-Emergency and Emergency.",
+      "The customer must be able to reduce load below the pre-determined level which must be · lower than the amount of capacity reserved for the customer as represented by the peak load contribution ... Guaranteed Load Drop (GLD) – Load Management achieved by a customer reducing its load below the PLC"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/markets-ops/dsr/2017-2018-dsr-activity-report.ashx",
+     "title": "Load Management Performance Report 2017/2018 August 2018",
+     "description": "capacity resource and is fully responsible for the performance of the resource. Load Management products are · required to respond to PJM Pre-Emergency or Emergency Load Management events, based on the availability",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Pre-Emergency; Figure 2 shows that 96% of committed ICAP fell into this category. The Emergency classification is · for those resources that use behind the meter generation and have environmental restrictions that permit them to run · only during PJM emergency conditions. 4% of resources met this condition. Figure 2: Committed ICAP for DR by Resource Type, Lead Time, Program Type, and Measurement Method ... If a Load Management Registration is not called in a mandatory Load Management event, the CSP must test the",
+      "payments but is not eligible for emergency energy payments during Load Management events and is typically only · used for legacy EDC related tariff requirements or for registrations that participate with two different CSPs. Load Management resource designations are split into Pre-Emergency and Emergency.",
+      "represented 9,170 MW. Registered Load Management may be in excess of the commitment if the CSP has · indicated they have the potential to deliver an amount that is higher than their actual commitment2. Figure 1: PJM Demand Response Committed MWs by Delivery Year",
+      "The customer must be able to reduce load below the pre-determined level which must be · lower than the amount of capacity reserved for the customer as represented by the peak load contribution ... Guaranteed Load Drop (GLD) – Load Management achieved by a customer reducing its load below the PLC"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/markets-ops/dsr/2018-2019-dsr-activity-report.ashx",
+     "title": "Load Management Performance Report 2018/2019 August 2019",
+     "description": "capacity resource and is fully responsible for the performance of the resource. Load Management products are · required to respond to PJM Pre-Emergency or Emergency Load Management events, based on the availability",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Pre-Emergency; Figure 2 shows that 95% of committed ICAP fell into this category. The Emergency classification is · for those resources that use behind the meter generation and have environmental restrictions that permit them to run · only during PJM emergency conditions. 5% of resources met this condition. Figure 2: Committed ICAP for DR by Resource Type, Lead Time, Program Type, and Measurement Method ... If a Load Management Registration is not called in a mandatory Load Management event, the CSP must test the",
+      "Management may be in excess of the commitment if the CSP has indicated they have the potential to deliver an · amount that is higher than their actual commitment2. Figure 1: PJM Demand Response Committed MWs by Delivery Year",
+      "payments but is not eligible for emergency energy payments during Load Management events and is typically only · used for legacy EDC related tariff requirements or for registrations that participate with two different CSPs. Load Management resource designations are split into Pre-Emergency and Emergency.",
+      "The customer must be able to reduce load to the pre-determined level which must be · lower than the amount of capacity reserved for the customer as represented by the peak load contribution ... Guaranteed Load Drop (GLD) – Load Management achieved by a customer reducing its load below the PLC"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m13.pdf",
+     "title": "PJM Manual 13: Emergency Operations Revision: 98 Effective Date: ...",
+     "description": "Alerts are issued in advance of ... to prepare for anticipated initial capacity shortages. Maximum Generation Emergency / Load Management Alert · The purpose of the Maximum Generation Emergency/ Load Management Alert is to provide an early alert that system conditions may require the use of the PJM emergency procedures. It is implemented when Maximum Emergency generation is called into the operating capacity or if Demand Response is projected ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Alerts are issued in advance of a scheduled load period to allow sufficient time for members to prepare for anticipated initial capacity shortages. Maximum Generation Emergency / Load Management Alert · The purpose of the Maximum Generation Emergency/ Load Management Alert is to provide an early alert that system conditions may require the use of the PJM emergency procedures. It is implemented when Maximum Emergency generation is called into the operating capacity or if Demand Response is projected to be implemented.",
+      "Applicability: Any site registered in the PJM Demand Response program as a demand resource (a.k.a. DR) type that needs 30, 60 or 120 minute lead time to make its reductions. These reductions are mandatory when dispatched during the product availability window. ... The minimum dispatch duration is 1 hour. A Pre-Emergency Load Management Reduction Action is not a trigger for a NERC Energy Emergency Alert Level 2 (EEA2 = Alert Level 2)",
+      "These events demand timely, decisive action to prevent further propagation of the disturbance. Every effort is made to avoid interrupting system load. However, under certain operating conditions, it is necessary to curtail or interrupt customer load. PJM will work to interrupt the minimum amount of load necessary to adequately respond to the emergency. The PJM dispatcher requests the local transmission dispatcher (or agent in the case of Load Management / LM programs) to curtail or interrupt customer load as necessary.",
+      "Note 3: Pre-Emergency and Emergency Load Management Reductions are available for Demand Resources as defined in the Reliability Assurance Agreement (RAA)."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "PJM pre-emergency load management demand response",
+   "search_uuid": "6b471482-dde1-4a53-bc91-d122ee88c3d6",
+   "latency": 0.3266593459993601
+  }
+ }
+}

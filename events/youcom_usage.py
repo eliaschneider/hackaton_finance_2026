@@ -4,7 +4,7 @@ What You.com did in this project, counted from committed files only (no key, no 
 events/verifications.json (closure checks), events/miss_explanations.json (miss explanations)
 and events/youcom_cache/ (one file per API call). Read by the "Powered by You.com" panel.
 
-Everything counted here is after the fact: the agent and the governor never read it.
+The agent and the governor never read any of it (pre-trade signals are dashboard context).
 """
 
 from __future__ import annotations
@@ -14,8 +14,10 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).parent
-# List prices used for the spend estimate (USD per call); an estimate, not an invoice.
-PRICE_USD = {"search": 0.005, "research": 0.025}
+from events.search import PRICE_USD as _LIST
+
+# List prices for the spend estimate (events/search.py; Research calls here are "standard"). Not an invoice.
+PRICE_USD = {"search": _LIST["search"], "research": _LIST["research_standard"]}
 
 
 def _kind(endpoint: str) -> str:
@@ -36,5 +38,7 @@ def usage(root: Path = HERE) -> dict:
         "calls": dict(calls),
         "n_calls": sum(calls.values()),
         "sources": len(sources),
+        "pretrade": len(json.loads((root / "pretrade_signals.json").read_text()).get("signals", []))
+        if (root / "pretrade_signals.json").exists() else 0,
         "spend_usd": round(sum(PRICE_USD.get(k, 0.0) * n for k, n in calls.items()), 2),
     }
