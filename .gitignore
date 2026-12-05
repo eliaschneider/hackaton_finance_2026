@@ -230,6 +230,9 @@ out/*
 !data/cache/da_hrl_lmps.csv
 !data/cache/rt_hrl_lmps.csv
 !data/cache/load_frcstd_hist.csv
+!data/cache/da_hrl_lmps_20*.csv
+!data/cache/rt_hrl_lmps_20*.csv
+!data/cache/emergencymessages_*.xml
 !out/replay/
 !out/forecasts_lgbm-v1.parquet
 !out/results_lgbm.json

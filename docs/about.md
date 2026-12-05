@@ -46,6 +46,7 @@ A decision for a delivery day is made the morning before, using only what was kn
 ## Limits
 
 - **No claim of beating the market.** Against PJM's own forecast the agent's demand forecast is about level over December 10 to January 22. Eight filled orders is too few to show anything. Research on PJM virtual trading finds average day-ahead to real-time gaps of well under $1 per MWh, below typical costs; any edge is likely confined to storm periods.
+- **A storm pattern exists in four events but is mostly one storm.** Selling day-ahead from the second day of a cold-weather alert made money in three of four events since 2022, about $57 per MWh on average, but about $10 without Fern, and it lost $468 per MWh on one day in 2022. See `docs/storm-pattern.md`. This rule is not in the agent.
 - **Most of the paper profit is one storm.** Outside the storm week, the paper trades average about $6 per MWh before costs.
 - **Demand is EIA's series, not PJM's metered load.** The model is trained on EIA's forecast series because PJM's own forecast history was only downloaded from December 2025.
 - **The range is too narrow.** It is right about 71% of the time against a target of 80%, after daily recalibration.
