@@ -16,3 +16,5 @@ One file per build task. Hand a brief to Claude Code in Coder: "Read tasks/<file
 | [B5-approval](B5-approval.md) | B | 2:30 to 3:00 |
 | [B6-dashboard](B6-dashboard.md) | B (both from 3:00) | 3:00 to 3:30 |
 | [B7-cognee](B7-cognee.md) | B (stretch) | after 3:00, only if on schedule |
+| [C1-real-archil](C1-real-archil.md) | Elia | now to 2:45 PM (decide) |
+| [C2-real-oasis](C2-real-oasis.md) | Elia | now to 2:30 PM (decide) |

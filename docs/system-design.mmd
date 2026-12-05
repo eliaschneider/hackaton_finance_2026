@@ -1,0 +1,84 @@
+flowchart LR
+  subgraph DATA["Data layer (cached, frozen snapshot)"]
+    EIA["EIA-930 hourly demand"]
+    PJMF["PJM day-ahead forecast<br/>(9:45 AM run, D-1)"]
+    PX["Western Hub DA/RT prices"]
+    WX["Open-Meteo Previous Runs<br/>temps issued D-2"]
+    CACHE[("data/cache<br/>hourly parquet")]
+    EIA --> CACHE
+    PJMF --> CACHE
+    PX --> CACHE
+    WX --> CACHE
+  end
+
+  subgraph EVENTS["Grid Events Index"]
+    SEED["Closure seed<br/>official bulletins"]
+    YOU["You.com search<br/>citations"]
+    MONGO[("MongoDB Atlas<br/>observations")]
+    IDX["Closure index per zone<br/>closure_da / closure_rt"]
+    SEED --> MONGO
+    YOU --> MONGO
+    MONGO --> IDX
+  end
+
+  subgraph AGENT["Agent (forecast model)"]
+    FC["Forecast<br/>LightGBM q10 / q50 / q90<br/>+ daily recalibration"]
+    PROP["Proposal<br/>INC / DEC at Western Hub<br/>sized by conviction, written reason"]
+    FC --> PROP
+  end
+
+  subgraph GOV["Governor (deterministic rules, fail-closed)"]
+    SCORE["Scoring<br/>coverage, skill vs PJM,<br/>paper record (D-2)"]
+    TIER["Authority tier 0-3<br/>limit in MW"]
+    CHECK["Checks<br/>stale data, model promoted,<br/>event regime, tier cap, loss stops"]
+    SCORE --> TIER --> CHECK
+  end
+
+  CACHE --> FC
+  CACHE --> SCORE
+  PROP -- "Order" --> CHECK
+  IDX -- "IndexRow" --> CHECK
+
+  CHECK -- "APPROVE / RESIZE" --> SETTLE
+  CHECK -- "BLOCK" --> LOG
+  CHECK -- "ESCALATE" --> HUMAN
+
+  subgraph APPROVAL["Human approval"]
+    HUMAN{"request_approval<br/>REJECT on timeout"}
+    OASIS["Oasis room<br/>risk officer"]
+    BTN["Dashboard button<br/>(fallback)"]
+    HUMAN --> OASIS
+    HUMAN --> BTN
+  end
+
+  OASIS --> SETTLE
+  BTN --> SETTLE
+
+  subgraph REPLAY["Replay and settlement (simulated)"]
+    SETTLE["Settle on historical<br/>DA vs RT prices, less costs"]
+    LOG[("out/replay<br/>forecasts, orders, decisions,<br/>tiers, pnl")]
+    SETTLE --> LOG
+  end
+
+  LOG --> UI["Streamlit dashboard<br/>date slider, decision log,<br/>approval card"]
+  IDX --> UI
+
+  subgraph ARCHIL["Archil: model comparison"]
+    SNAP["Frozen data checkpoint"]
+    F1["Fork 1: champion backtest"]
+    F2["Fork 2: challenger backtest"]
+    GATE["Promotion gate"]
+    SNAP --> F1 --> GATE
+    SNAP --> F2 --> GATE
+  end
+  CACHE --> SNAP
+  GATE -- "promoted model" --> CHECK
+
+  NOTE["No language model decides whether<br/>a trade is allowed: the governor is fixed rules"]:::note
+  NOTE -.-> GOV
+
+  CODER["Coder workspace<br/>Claude Code, one session per person"]:::dev
+
+  classDef note fill:#fff4e5,stroke:#e8a33d,color:#000
+  classDef dev fill:#eef2ff,stroke:#6b7bd6,color:#000
+  style GOV fill:#e8f5e9,stroke:#2e7d32

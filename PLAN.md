@@ -13,6 +13,28 @@ Acceptance for the demo:
 - Closure index high on Jan 26 and 27 in PEPCO, DOM, BGE; each observation links its source.
 - P&L labelled simulated.
 
+## Now: status at 12:45 PM and the last tasks before the 3:30 freeze
+
+`TEAM-PLAN.md` holds the detailed schedule and design fixes and wins where it differs. Status from main (331 tests pass; index, replay and dashboard run from the committed snapshot):
+
+| Area | Status |
+|---|---|
+| A1 to A5: data, model, scoring and backtest, governor and tiers, replay | Done |
+| B1 MongoDB seed, B2 closure index, B4 You.com, B6 dashboard | Done |
+| B3 Archil | Runner and gate built; committed comparison is the **local** fallback |
+| B5 Approval | Dashboard button works; **Oasis untested** |
+| B7 Cognee | Cut |
+
+Remaining, in order:
+
+| Task | Owner | Decide by (ET) | Brief |
+|---|---|---|---|
+| **C2 Real Oasis approval**: probe, one live approval in the app, capture on video | Elia | **2:30 PM**, else dashboard button | [tasks/C2-real-oasis.md](tasks/C2-real-oasis.md) |
+| **C1 Real Archil fork run**: probe, `--backend archil`, replace `out/archil/comparison.json`, capture console | Elia | **2:45 PM**, else keep local record | [tasks/C1-real-archil.md](tasks/C1-real-archil.md) |
+| Update README sponsor rows to match what actually ran | whoever finishes C1/C2 | 3:15 PM | README "Sponsor tools" |
+| Dashboard chart opens on the storm week, not the December warm-up | B | 3:15 PM | `app/dashboard.py` |
+| Record video (walkthrough in [docs/walkthrough.md](docs/walkthrough.md)), submit | both | 3:40 to 4:25 PM | |
+
 ## Ownership
 
 | Person | Owns | Branch prefix |
