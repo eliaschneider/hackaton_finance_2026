@@ -1,0 +1,191 @@
+"""Person B: dashboard on the demo week and on real replay output, plus the approval card."""
+
+import os
+from datetime import date, datetime
+from pathlib import Path
+
+import pandas as pd
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from app import data, demo_week
+from contracts.schemas import Decision, Order, Verdict
+
+ROOT = Path(__file__).resolve().parent.parent
+DASH = str(ROOT / "app" / "dashboard.py")
+REAL_REPLAY = ROOT / "out" / "replay"
+
+
+@pytest.fixture(autouse=True)
+def isolated(tmp_path, monkeypatch):
+    monkeypatch.setenv("APPROVAL_DIR", str(tmp_path / "approvals"))
+    monkeypatch.setenv("REPLAY_DIR", str(tmp_path / "no-replay"))
+    monkeypatch.setenv("INDEX_DIR", str(tmp_path / "no-index"))
+    for k in ("DEMO", "APPROVE_PASSWORD", "READ_ONLY"):
+        monkeypatch.delenv(k, raising=False)
+
+
+@pytest.fixture
+def demo(monkeypatch):
+    monkeypatch.setenv("DEMO", "1")
+
+
+def _ok_buttons(at):
+    return [b for b in at.button if b.key and b.key.startswith("ok-")]
+
+
+# --- demo week -------------------------------------------------------------------------------
+
+def test_demo_week_decisions_come_from_the_real_governor():
+    t = demo_week.build()
+    for name in data.REPLAY_TABLES + data.OPTIONAL_TABLES + data.INDEX_TABLES:
+        assert name in t
+    d = t["decisions"]
+    assert set(d["verdict"]) <= {v.value for v in Verdict}
+    assert {"BLOCK", "ESCALATE"} <= set(d["verdict"])
+    assert set(d["approver"]) == {"governor"}
+    assert len(t["forecasts"]) == 8 * 24
+
+
+def test_dashboard_renders_and_approves(demo):
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert not at.exception, at.exception
+    assert any("Simulated" in m.label or "simulated" in m.label for m in at.metric)
+    assert any("DEMO DATA" in e.value for e in at.error)
+    ok = _ok_buttons(at)
+    assert ok, "demo day Jan 27 should have an escalation waiting"
+    n = len(ok)
+    ok[0].click().run()
+    assert not at.exception, at.exception
+    import approval
+    assert approval.read_decisions()[0].approver == "dashboard"
+    assert len(_ok_buttons(at)) == n - 1
+
+
+def test_every_day_renders(demo):
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    for d in demo_week.days():
+        at.select_slider[0].set_value(d).run()
+        assert not at.exception, (d, at.exception)
+
+
+# --- loading: fail loudly, no silent fake data ----------------------------------------------
+
+def test_missing_replay_is_an_error_not_a_demo():
+    with pytest.raises(data.MissingTables, match="forecasts.parquet"):
+        data.load()
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert not at.exception
+    assert any("incomplete" in e.value for e in at.error)
+    assert not at.metric
+
+
+def test_one_missing_table_is_named(tmp_path, monkeypatch):
+    demo_week.write(tmp_path / "w")
+    (tmp_path / "w" / "replay" / "tiers.parquet").unlink()
+    monkeypatch.setenv("REPLAY_DIR", str(tmp_path / "w" / "replay"))
+    with pytest.raises(data.MissingTables) as e:
+        data.load()
+    assert "tiers.parquet" in str(e.value) and "forecasts" not in str(e.value)
+
+
+def test_load_reads_written_files(tmp_path, monkeypatch):
+    demo_week.write(tmp_path / "w")
+    monkeypatch.setenv("REPLAY_DIR", str(tmp_path / "w" / "replay"))
+    monkeypatch.setenv("INDEX_DIR", str(tmp_path / "w" / "index"))
+    t = data.load()
+    assert t.source == "replay" and t.index_source == "index" and not t.notes
+    assert data.days(t)[0] == date(2026, 1, 23)
+
+
+def test_index_from_seed_says_so(tmp_path, monkeypatch):
+    demo_week.write(tmp_path / "w")
+    monkeypatch.setenv("REPLAY_DIR", str(tmp_path / "w" / "replay"))
+    t = data.load()
+    assert t.index_source == "seed" and any("local seed" in n for n in t.notes)
+
+
+def test_empty_decisions_table_keeps_columns(tmp_path, monkeypatch):
+    demo_week.write(tmp_path / "w")
+    rd = tmp_path / "w" / "replay"
+    pd.DataFrame().to_parquet(rd / "decisions.parquet")
+    pd.DataFrame().to_parquet(rd / "orders.parquet")
+    monkeypatch.setenv("REPLAY_DIR", str(rd))
+    t = data.load()
+    assert "order_id" in t.replay["decisions"].columns
+    assert data.day_decisions(t, date(2026, 1, 27)).empty
+    assert data.decision_log(t, date(2026, 1, 27)).empty
+
+
+def test_signature_changes_when_a_file_changes(tmp_path, monkeypatch):
+    demo_week.write(tmp_path / "w")
+    rd = tmp_path / "w" / "replay"
+    monkeypatch.setenv("REPLAY_DIR", str(rd))
+    before = data.files_signature()
+    f = rd / "pnl.parquet"
+    os.utime(f, ns=(f.stat().st_atime_ns, f.stat().st_mtime_ns + 10**9))
+    assert data.files_signature() != before
+
+
+# --- event tile agrees with the governor -----------------------------------------------------
+
+@pytest.mark.skipif(not (REAL_REPLAY / "decisions.parquet").exists(), reason="no committed replay output")
+def test_event_view_matches_real_decisions(tmp_path, monkeypatch):
+    monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
+    t = data.load()
+    for day in demo_week.days():
+        dec = data.day_decisions(t, day)
+        if dec.empty:
+            continue
+        ev = data.event_view(t, day)
+        flagged = any("EVENT_REGIME" in list(cs) for cs in dec["reason_codes"])
+        assert ev["regime"] == flagged, day
+        rule = ev["headline"] >= ev["headline_min"] or ev["top"] >= ev["zone_min"]
+        assert rule == flagged, (day, ev)  # same rule and same inputs as replay
+
+
+def test_applied_limits_keep_tier_0():
+    t = data.Tables(
+        replay={"decisions": pd.DataFrame({"order_id": ["a", "b"], "tier": [0, 1], "tier_limit_mw": [0.0, 5.0]}),
+                "orders": pd.DataFrame({"id": ["a", "b"], "day": [date(2026, 1, 27), date(2026, 1, 28)]})},
+        index=pd.DataFrame(), observations=pd.DataFrame(), source="replay", index_source="index")
+    lim = data.applied_limits(t)
+    assert lim[date(2026, 1, 27)] == 0.0 and lim[date(2026, 1, 28)] == 5.0
+
+
+# --- approval card ---------------------------------------------------------------------------
+
+def _live_request(day: date):
+    from approval import fallback
+
+    o = Order(id=f"{day.isoformat()}-H19-INC", day=day, hour=19, direction="INC", mw=40.0,
+              location="WESTERN HUB", reason="live", model_id="lgbm-v1")
+    d = Decision(order_id=o.id, verdict="ESCALATE", approved_mw=0.0, reason_codes=["TIER_CAP"], tier=1,
+                 tier_limit_mw=5.0, index_level=0.0, approver="governor",
+                 decided_at=datetime.fromisoformat("2026-01-25T10:50:00-05:00"))
+    fallback.submit(o, d)
+    return o.id
+
+
+def test_pending_requests_show_only_on_their_day(demo):
+    oid = _live_request(date(2026, 1, 25))
+    at = AppTest.from_file(DASH, default_timeout=60).run()  # opens on Jan 27
+    assert f"ok-{oid}" not in {b.key for b in at.button}
+    at.select_slider[0].set_value(date(2026, 1, 25)).run()
+    assert f"ok-{oid}" in {b.key for b in at.button}
+
+
+def test_password_gates_approval(demo, monkeypatch):
+    monkeypatch.setenv("APPROVE_PASSWORD", "s3cret")
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert _ok_buttons(at) and all(b.disabled for b in _ok_buttons(at))
+    at.text_input(key="approver-pw").input("wrong").run()
+    assert all(b.disabled for b in _ok_buttons(at))
+    at.text_input(key="approver-pw").input("s3cret").run()
+    assert not any(b.disabled for b in _ok_buttons(at))
+
+
+def test_read_only_disables_approval(demo, monkeypatch):
+    monkeypatch.setenv("READ_ONLY", "1")
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert _ok_buttons(at) and all(b.disabled for b in _ok_buttons(at))
