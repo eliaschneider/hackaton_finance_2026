@@ -400,3 +400,29 @@ def test_approvals_tab_pages_back_in_time(demo):
 def test_approvals_tab_empty_state_explains_how_to_record(demo):
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert any("Show an example request" in m.value for m in at.markdown)
+
+
+def test_whole_app_renders_with_a_password_set(monkeypatch):
+    # Regression: with APPROVE_PASSWORD set, every tab asked for the password and drew a second
+    # widget with key "approver-pw" (StreamlitDuplicateElementKey) on the hosted copy.
+    from approval import audit
+
+    from approval import oasis_archive
+
+    monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
+    monkeypatch.setenv("APPROVE_PASSWORD", "s3cret")
+    # The hosted setup: Oasis configured and an Oasis archive in MongoDB, so the archive's sync button
+    # and "Mark as reviewed" both ask for the password (no network: the archive is faked).
+    monkeypatch.setenv("OASIS_API_KEY", "k")
+    monkeypatch.setenv("OASIS_ROOM_ID", "r")
+    monkeypatch.setattr(oasis_archive, "count", lambda coll=None: 3)
+    monkeypatch.setattr(oasis_archive, "latest", lambda skip=0, limit=20, coll=None: [])
+    audit.record("decision", "o1", verdict="APPROVE", approver="dashboard", approved_mw=5.0)
+    at = AppTest.from_file(DASH, default_timeout=120).run()
+    assert not at.exception, at.exception
+    boxes = [t for t in at.text_input if t.key == "approver-pw"]
+    assert len(boxes) == 1
+    boxes[0].input("s3cret").run()
+    assert not at.exception, at.exception
+    review = [b for b in at.button if b.key == "audit-review"]
+    assert review and not review[0].disabled

@@ -292,6 +292,9 @@ def status_strip(t: data.Tables, day: date, log: pd.DataFrame, extra: pd.Series)
     c[3].metric(label, f"${total:,.0f}")
 
 
+_PW_DRAWN = False  # reset on every Streamlit run (this script re-executes top to bottom)
+
+
 def _approvals_allowed() -> tuple[bool, str]:
     """(buttons enabled, note). READ_ONLY=1 hides them; APPROVE_PASSWORD gates them."""
     if os.environ.get("READ_ONLY", "") not in ("", "0"):
@@ -299,7 +302,13 @@ def _approvals_allowed() -> tuple[bool, str]:
     secret = os.environ.get("APPROVE_PASSWORD", "")
     if not secret:
         return True, "Approvals open to anyone with this page (set APPROVE_PASSWORD before sharing)."
-    typed = st.text_input("Approver password", type="password", key="approver-pw")
+    # One password box per page: every tab renders in the same run, and several places ask. The first
+    # caller draws it; later callers reuse what was typed (a second widget with this key would crash).
+    global _PW_DRAWN
+    if not _PW_DRAWN:
+        st.text_input("Approver password", type="password", key="approver-pw")
+        _PW_DRAWN = True
+    typed = st.session_state.get("approver-pw", "")
     if typed and hmac.compare_digest(typed, secret):
         return True, "Approver signed in."
     return False, "Enter the approver password to approve or reject."
