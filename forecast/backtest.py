@@ -48,6 +48,11 @@ def main(argv: list[str] | None = None) -> None:
     mod = MODELS[a.model]
     model = mod.fit(feats, train_end, n_estimators=a.n_estimators)
     rows = mod.predict(model, feats, start, end)
+    from forecast.combine import pjm_real_by_hour, with_pjm_benchmark
+
+    real = pjm_real_by_hour(champion.read_hourly(a.data))
+    if real:
+        rows = with_pjm_benchmark(rows, real)
     if not a.static:
         from forecast.recalibrate import recalibrate
 

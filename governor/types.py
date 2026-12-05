@@ -26,6 +26,11 @@ class DayScore:
     sign_hits: int
     sign_n: int
     loss_stop_hit: bool = False
+    # Paper record, filled in by replay: every order the agent PROPOSED that day (whatever the governor
+    # said), settled at 1 MW against the real prices, net of the trading cost in policy.yaml.
+    paper_n: int = 0
+    paper_wins: int = 0
+    paper_pnl: float = 0.0  # USD per MW, summed over the day's proposals
 
     @property
     def coverage(self) -> float:

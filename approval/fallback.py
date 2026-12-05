@@ -14,7 +14,9 @@ process is separate from the Streamlit app.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import logging
 import os
 import re
 import time
@@ -23,15 +25,22 @@ from pathlib import Path
 
 from contracts.schemas import ApprovalResult, Decision, Order
 
+log = logging.getLogger(__name__)
+
 POLL_S = 0.5
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def approval_dir() -> Path:
-    return Path(os.environ.get("APPROVAL_DIR", "out/approvals"))
+    """APPROVAL_DIR (relative paths are taken from the repo root), else <repo>/out/approvals."""
+    path = Path(os.environ.get("APPROVAL_DIR") or "out/approvals")
+    return path if path.is_absolute() else ROOT / path
 
 
 def _safe(order_id: str) -> str:
-    return re.sub(r"[^A-Za-z0-9_.-]", "_", order_id)
+    """File stem: readable prefix plus a hash of the raw id, so two ids never share a file."""
+    readable = re.sub(r"[^A-Za-z0-9_.-]", "_", order_id)[:80]
+    return f"{readable}-{hashlib.sha1(order_id.encode()).hexdigest()[:10]}"
 
 
 def _write_atomic(path: Path, payload: dict) -> None:
@@ -69,9 +78,13 @@ def list_pending() -> list[dict]:
         return []
     out = []
     for p in sorted(folder.glob("*.json")):
-        item = json.loads(p.read_text())
-        if not _answer_path(item["order"]["id"]).exists():
-            out.append(item)
+        try:  # a waiter may clear() a file between glob and read; skip bad or vanished items
+            item = json.loads(p.read_text())
+            if not _answer_path(item["order"]["id"]).exists():
+                item["submitted_at"] = str(item["submitted_at"])
+                out.append(item)
+        except (OSError, ValueError, KeyError, TypeError):
+            log.warning("skipping unreadable pending file %s", p)
     return sorted(out, key=lambda i: i["submitted_at"])
 
 
@@ -86,11 +99,17 @@ def answer(order_id: str, approve: bool, approver: str = "dashboard") -> None:
 
 
 def read_answer(order_id: str) -> tuple[ApprovalResult, str] | None:
-    path = _answer_path(order_id)
-    if not path.exists():
+    """The recorded click, or None. An unreadable or mismatched file counts as no answer."""
+    try:
+        data = json.loads(_answer_path(order_id).read_text())
+        if data["order_id"] != order_id:
+            return None
+        return ApprovalResult(data["result"]), str(data.get("approver") or "dashboard")
+    except FileNotFoundError:
         return None
-    data = json.loads(path.read_text())
-    return ApprovalResult(data["result"]), data.get("approver", "dashboard")
+    except (OSError, ValueError, KeyError, TypeError):
+        log.warning("unreadable answer for %s; ignored", order_id)
+        return None
 
 
 def is_pending(order_id: str) -> bool:
