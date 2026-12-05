@@ -708,6 +708,43 @@ def trades_chart(t: data.Tables, extra: pd.Series, first: date, last: date, day:
     return _grid(f)
 
 
+@st.cache_data(show_spinner=False)
+def _closure_series(signature: tuple) -> pd.DataFrame:
+    """Per day, the closure level the governor saw (same functions as the replay). Cached per input files."""
+    t = _load(signature)
+    rows = []
+    for d in sorted(set(t.replay["tiers"]["day"])):
+        ev = data.event_view(t, d)
+        rows.append({"day": d, "headline": ev["headline"], "top": ev["top"], "top_zone": ev["top_zone"],
+                     "regime": ev["regime"], "zone_min": ev["zone_min"], "headline_min": ev["headline_min"]})
+    return pd.DataFrame(rows)
+
+
+def closures_timeline(c: pd.DataFrame, first: date, last: date, day: date) -> go.Figure:
+    """School and office closures the governor could see, per day, against the unusual-day rule."""
+    seen = [1.0 if d <= day else 0.25 for d in c["day"]]
+    f = go.Figure(go.Bar(
+        x=c["day"], y=c["top"], name="Highest zone (0 to 100)",
+        marker=dict(color=[BAD if r else "#9ec5f0" for r in c["regime"]], opacity=seen),
+        customdata=[f"{z or 'no zone'}: {'unusual day, tier cut one step' if r else 'normal day'}"
+                    for z, r in zip(c["top_zone"], c["regime"])],
+        hovertemplate="%{x|%a %b %d}: %{y:.0f} in %{customdata}<extra></extra>"))
+    f.add_trace(go.Scatter(x=c["day"], y=c["headline"], name="PJM-wide level", mode="lines+markers",
+                           line=dict(color=OURS, width=3), marker=dict(size=7),
+                           hovertemplate="%{x|%a %b %d}: %{y:.0f} PJM-wide<extra></extra>"))
+    if len(c):
+        f.add_hline(y=float(c["zone_min"].iloc[0]), line_dash="dot", line_color="#666",
+                    annotation_text=f"Rule: any zone at {c['zone_min'].iloc[0]:.0f} makes it an unusual day "
+                                    "(red bar)", annotation_position="top left", annotation_font_size=16)
+    if first <= day <= last:
+        f.add_vline(x=pd.Timestamp(day), line=dict(color=ACTUAL, width=1, dash="dash"))
+    f.update_layout(**(LAYOUT | dict(height=250, hovermode="closest", font=dict(size=18), margin=TIMELINE_MARGIN,
+                                     hoverlabel=dict(font_size=16))), bargap=0.2,
+                    yaxis=dict(title="Closures", range=[0, 112], automargin=False))
+    f.update_xaxes(range=_span(first, last))
+    return _grid(f)
+
+
 def _overview(t: data.Tables, human: pd.DataFrame, day: date) -> None:
     """The whole replay on one date axis: authority, trades and simulated profit, weather, demand."""
     tr = t.replay["tiers"].set_index("day")
@@ -735,11 +772,15 @@ def _overview(t: data.Tables, human: pd.DataFrame, day: date) -> None:
     st.markdown("**2 · TRADES AND SIMULATED PROFIT** &nbsp; bars = what the governor did with each day's proposed "
                 "trades · line = simulated profit after costs")
     st.plotly_chart(trades_chart(t, extra, first, last, day), width="stretch", key="overview-trades")
+    st.markdown("**3 · SCHOOL AND OFFICE CLOSURES** &nbsp; what the governor could see the morning before · red = "
+                "unusual day, tier cut one step · zone detail and sources are on the Desk tab, Closures view")
+    st.plotly_chart(closures_timeline(_closure_series(data.files_signature()), first, last, day), width="stretch",
+                    key="overview-closures")
     w = _weather()
     if len(w):
-        st.markdown("**3 · WEATHER** &nbsp; observed, average of seven PJM cities; context only, not what the agent saw")
+        st.markdown("**4 · WEATHER** &nbsp; observed, average of seven PJM cities; context only, not what the agent saw")
         st.plotly_chart(weather_chart(w, first, last, day), width="stretch", key="overview-weather")
-    st.markdown("**4 · POWER DEMAND** &nbsp; hourly: the agent's forecast and range, the grid operator's forecast, "
+    st.markdown("**5 · POWER DEMAND** &nbsp; hourly: the agent's forecast and range, the grid operator's forecast, "
                 "and what happened")
     f = forecast_chart(t.replay["forecasts"], day, True)
     f.update_layout(margin=TIMELINE_MARGIN, height=300, font=dict(size=18))
@@ -1068,7 +1109,13 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
                         key="desk-authority")
         st.select_slider("Any day", options=days, key="day", format_func=lambda d: d.strftime("%a %b %d"))
 
-    st.markdown("Below: simulated profit by day · weather · why the grid operator's forecast missed")
+    st.markdown("Below: closures by zone · simulated profit by day · weather · why the grid operator's forecast missed")
+    ev = data.event_view(t, day)
+    with st.expander(f"School and office closures by zone on {day.strftime('%b %-d')}: highest {ev['top']:.0f} of 100"
+                     + (f" in {ev['top_zone']}, unusual day" if ev["regime"] else ", normal day"),
+                     expanded=bool(ev["regime"])):
+        st.plotly_chart(closure_chart(t.index, day, ev["zone_min"]), width="stretch", key="desk-closures-day")
+        st.markdown("Each announcement with its source link is in the **Closures** view of the panel above.")
     with st.expander("Simulated profit by day (illustrative)"):
         st.plotly_chart(pnl_chart(t.replay["pnl"], extra, day), width="stretch")
         trade_summary(t, human, day, last=day == days[-1])
