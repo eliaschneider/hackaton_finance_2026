@@ -277,3 +277,11 @@ def test_example_request_and_money_summary_on_real_replay(monkeypatch):
     assert approval.read_decisions() == []  # the example is never written to the approval log
     at.select_slider[0].set_value(date(2026, 1, 27)).run()  # Tier 0 that day: no example offered
     assert not [b for b in at.button if b.key and b.key.startswith("ex-")]
+
+
+@pytest.mark.skipif(not (REAL_REPLAY / "weather_daily.parquet").exists(), reason="no committed weather table")
+def test_weather_strip_on_real_replay(monkeypatch):
+    monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert not at.exception, at.exception
+    assert any("Weather over the same days" in m.value for m in at.markdown)

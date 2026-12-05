@@ -34,6 +34,7 @@ from contracts.schemas import ZONES, Decision, Order
 
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
+ALERT = (date(2026, 1, 24), date(2026, 2, 2))  # PJM Cold Weather Alert, posted Jan 21 (data/cache/emergencymessages_*.xml)
 STORY = [(date(2026, 1, 20), "Authority earned"), (date(2026, 1, 25), "Governed action"),
          (date(2026, 1, 27), "Right but blocked"), (date(2026, 1, 30), "Authority lost")]
 OURS, PJM, ACTUAL = "#257de0", "#f47230", "#191919"
@@ -114,6 +115,41 @@ def authority_chart(tiers: pd.DataFrame, applied: pd.Series, day: date) -> go.Fi
     f.update_layout(**(LAYOUT | dict(height=300, hovermode="closest", font=dict(size=18),
                                      hoverlabel=dict(font_size=16))))
     f.update_yaxes(tickmode="array", tickvals=list(data.TIER_NAMES), ticktext=names, range=[-0.3, 3.3])
+    return _grid(f)
+
+
+def _weather() -> pd.DataFrame:
+    path = Path(data.replay_dir()) / "weather_daily.parquet"
+    return pd.read_parquet(path) if path.exists() else pd.DataFrame()
+
+
+def weather_chart(w: pd.DataFrame, first: date, last: date, day: date) -> go.Figure:
+    """Observed weather under the authority timeline: where the cold and the snow were. Context only."""
+    w = w[(w["day"] >= first) & (w["day"] <= last)].sort_values("day")
+    hover = [f"<b>{d:%a %b %d}</b><br>Low {lo:.0f} °F, high {hi:.0f} °F<br>Snow {sn:.1f} in on average, "
+             f"most in {str(c).title()} ({mx:.1f} in)<br>Strongest gust {g:.0f} mph"
+             for d, lo, hi, sn, mx, c, g in zip(w["day"], w["temp_low_f"], w["temp_high_f"], w["snow_in"],
+                                                 w["snow_max_in"], w["snow_max_city"], w["gust_max_mph"])]
+    f = go.Figure(go.Bar(x=w["day"], y=w["snow_in"], name="Snow (inches)", yaxis="y2",
+                         marker_color="#7a7a7a", hoverinfo="skip"))
+    f.add_trace(go.Scatter(x=w["day"], y=w["temp_high_f"], mode="lines", line=dict(color=OURS, width=1),
+                           name="Daily high", hoverinfo="skip", showlegend=False))
+    f.add_trace(go.Scatter(x=w["day"], y=w["temp_low_f"], mode="lines", line=dict(color=OURS, width=3),
+                           fill="tonexty", fillcolor=BAND, name="Temperature, low to high (°F)",
+                           customdata=hover, hovertemplate="%{customdata}<extra></extra>"))
+    a0, a1 = max(ALERT[0], first), min(ALERT[1], last)
+    if a0 <= a1:
+        f.add_vrect(x0=pd.Timestamp(a0) - pd.Timedelta(hours=12), x1=pd.Timestamp(a1) + pd.Timedelta(hours=12),
+                    fillcolor=BAD, opacity=0.10, line_width=0)
+        f.add_annotation(x=pd.Timestamp(a0), y=1.0, yref="paper", xanchor="right", showarrow=False,
+                         text="Winter Storm Fern: PJM cold weather alert ▶", font=dict(size=16, color=BAD))
+    if first <= day <= last:
+        f.add_vline(x=pd.Timestamp(day), line=dict(color=ACTUAL, width=1, dash="dash"))
+    f.update_layout(**(LAYOUT | dict(height=260, hovermode="closest", font=dict(size=18),
+                                     hoverlabel=dict(font_size=16))),
+                    yaxis=dict(title="°F"), bargap=0.2,
+                    yaxis2=dict(title="Snow (in)", overlaying="y", side="right", showgrid=False,
+                                range=[0, max(6.0, float(w["snow_in"].max()) * 1.2)]))
     return _grid(f)
 
 
@@ -414,6 +450,11 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
         st.subheader("Earned authority")
         st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch")
         tr = t.replay["tiers"].set_index("day")
+        w = _weather()
+        if len(w) and len(tr):
+            st.markdown("**Weather over the same days** (observed, average of seven PJM cities; context only, "
+                        "not what the agent saw)")
+            st.plotly_chart(weather_chart(w, tr.index.min(), tr.index.max(), day), width="stretch")
         if day in tr.index:
             r = tr.loc[day]
             s = st.columns(3)
