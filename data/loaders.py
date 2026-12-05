@@ -11,13 +11,14 @@ Every table carries the time each value became known:
     load        actuals; known after the hour (use only lagged in features)
     pjm_fcst    `pjm_published_at` = publish time of the vintage we picked (before 11:00 ET D-1)
     prices      DA known ~13:30 ET D-1; RT known after the hour (settlement only)
-    weather     Open-Meteo *historical forecast* (what a forecaster saw), not reanalysis
+    weather     Open-Meteo Previous Runs API: the forecast issued 2 days earlier (temperature_2m_previous_day2)
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -38,7 +39,11 @@ CITIES: dict[str, tuple[float, float]] = {
     "columbus": (39.96, -83.00),
     "chicago": (41.88, -87.63),
 }
-OPEN_METEO_HIST_FCST = "https://historical-forecast-api.open-meteo.com/v1/forecast"
+OPEN_METEO_PREV_RUNS = "https://previous-runs-api.open-meteo.com/v1/forecast"
+WEATHER_VAR = "temperature_2m_previous_day2"
+WEATHER_CHUNK_DAYS = 90
+WEATHER_RETRIES = 3
+WEATHER_SLEEP_S = 0.5
 
 
 # ---------------------------------------------------------------------------
@@ -139,10 +144,11 @@ def hub_prices(da: pd.DataFrame, rt: pd.DataFrame, hub: str = HUB) -> pd.DataFra
     return one(da, "da_lmp").merge(one(rt, "rt_lmp"), on="hour", how="outer").sort_values("hour").reset_index(drop=True)
 
 
-def parse_open_meteo(payload: dict, city: str) -> pd.DataFrame:
-    """Open-Meteo hourly JSON (timezone=America/New_York) -> hour, temp_<city>."""
+def parse_open_meteo(payload: dict, city: str, variable: str = WEATHER_VAR) -> pd.DataFrame:
+    """Open-Meteo hourly JSON (timezone=America/New_York) -> hour, temp_<city>. Nulls become NaN."""
     h = payload["hourly"]
-    df = pd.DataFrame({"hour": pd.to_datetime(h["time"]), f"temp_{city}": h["temperature_2m"]})
+    vals = pd.to_numeric(pd.Series(h[variable], dtype="object"), errors="coerce")
+    df = pd.DataFrame({"hour": pd.to_datetime(h["time"]), f"temp_{city}": vals.to_numpy(dtype=float)})
     df["hour"] = df["hour"].dt.tz_localize(TZ, ambiguous="NaT", nonexistent="NaT")
     return df.dropna(subset=["hour"])
 
@@ -164,7 +170,7 @@ def load_pjm_load(start: str, end: str, refresh: bool = False) -> pd.DataFrame:
 def load_pjm_forecast(start: str, end: str, refresh: bool = False) -> pd.DataFrame:
     def fetch() -> pd.DataFrame:
         pjm = _pjm()
-        parts = [pjm.get_load_forecast_historical(s, end=e) for s, e in _months(start, end)]
+        parts = [pjm.get_load_forecast_historical(s, end=e + pd.Timedelta(days=1)) for s, e in _months(start, end)]
         return pick_da_vintage(pd.concat(parts, ignore_index=True))
 
     return cached("pjm_fcst", start, end, fetch, refresh)
@@ -183,30 +189,54 @@ def load_westhub_prices(start: str, end: str, refresh: bool = False) -> pd.DataF
     return cached("prices", start, end, fetch, refresh)
 
 
+def _get_json(url: str, params: dict) -> dict:
+    import requests
+
+    for attempt in range(WEATHER_RETRIES):
+        try:
+            r = requests.get(url, params=params, timeout=60)
+            r.raise_for_status()
+            return r.json()
+        except requests.HTTPError:
+            if attempt == WEATHER_RETRIES - 1:
+                raise
+            time.sleep(2.0 * (attempt + 1))
+    raise RuntimeError("unreachable")
+
+
+def _chunks(start: str, end: str, days: int = WEATHER_CHUNK_DAYS) -> list[tuple[pd.Timestamp, pd.Timestamp]]:
+    s, e = pd.Timestamp(start), pd.Timestamp(end)
+    out, cur = [], s
+    while cur <= e:
+        nxt = min(cur + pd.Timedelta(days=days - 1), e)
+        out.append((cur, nxt))
+        cur = nxt + pd.Timedelta(days=1)
+    return out
+
+
 def load_weather(start: str, end: str, refresh: bool = False) -> pd.DataFrame:
     def fetch() -> pd.DataFrame:
-        import requests
-
         out = None
         for city, (lat, lon) in CITIES.items():
-            r = requests.get(
-                OPEN_METEO_HIST_FCST,
-                params={
-                    "latitude": lat, "longitude": lon, "hourly": "temperature_2m",
-                    "start_date": pd.Timestamp(start).date().isoformat(),
-                    "end_date": pd.Timestamp(end).date().isoformat(),
-                    "timezone": TZ, "temperature_unit": "fahrenheit",
-                },
-                timeout=60,
-            )
-            r.raise_for_status()
-            df = parse_open_meteo(r.json(), city)
+            parts = []
+            for s, e in _chunks(start, end):
+                payload = _get_json(
+                    OPEN_METEO_PREV_RUNS,
+                    {
+                        "latitude": lat, "longitude": lon, "hourly": WEATHER_VAR,
+                        "start_date": s.date().isoformat(), "end_date": e.date().isoformat(),
+                        "timezone": TZ, "temperature_unit": "fahrenheit",
+                    },
+                )
+                parts.append(parse_open_meteo(payload, city))
+                time.sleep(WEATHER_SLEEP_S)
+            df = pd.concat(parts, ignore_index=True).drop_duplicates("hour")
             out = df if out is None else out.merge(df, on="hour", how="outer")
         assert out is not None
         out["temp_mean"] = out[[f"temp_{c}" for c in CITIES]].mean(axis=1)
         return out.sort_values("hour").reset_index(drop=True)
 
-    return cached("weather", start, end, fetch, refresh)
+    return cached("weather_prev2", start, end, fetch, refresh)
 
 
 def load_all(start: str, end: str, refresh: bool = False) -> pd.DataFrame:
@@ -230,7 +260,14 @@ def main() -> None:
     ap.add_argument("--start", default="2024-10-01")
     ap.add_argument("--end", default="2026-01-31")
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--only", choices=["weather"], help="pull just one table (weather needs no PJM key)")
     a = ap.parse_args()
+    if a.only == "weather":
+        w = load_weather(a.start, a.end, a.refresh)
+        print(f"{len(w):,} rows, {w['hour'].min()} .. {w['hour'].max()}")
+        print(w.drop(columns="hour").isna().mean().round(4).to_string())
+        print(f"cached in {CACHE}")
+        return
     df = load_all(a.start, a.end, a.refresh)
     print(f"{len(df):,} hours, {df['hour'].min()} .. {df['hour'].max()}")
     print(df.isna().mean().round(3).to_string())
