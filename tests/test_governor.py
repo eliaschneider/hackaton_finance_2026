@@ -12,7 +12,14 @@ import pytest
 from contracts.schemas import Decision, IndexRow, Order, Verdict
 from governor import checks
 from governor.checks import GovState, evaluate, evaluate_day, event_levels, load_policy
-from governor.log import append_decisions, read_decisions, write_decisions_table
+from governor.log import (
+    COLUMNS,
+    append_decisions,
+    read_decisions,
+    reset_log,
+    write_decisions_table,
+    write_table_from_log,
+)
 
 ET = ZoneInfo("America/New_York")
 NOW = datetime(2026, 1, 26, 10, 45, tzinfo=ET)
@@ -65,6 +72,11 @@ def test_stale_data_blocks():
     assert d.verdict == Verdict.BLOCK and "STALE_DATA" in d.reason_codes and d.approved_mw == 0
 
 
+def test_future_data_time_is_stale():
+    d = evaluate(order(), state(data_as_of=NOW + timedelta(days=3)))
+    assert d.verdict == Verdict.BLOCK and "STALE_DATA" in d.reason_codes
+
+
 def test_missing_data_time_is_stale():
     d = evaluate(order(), state(data_as_of=None))
     assert d.verdict == Verdict.BLOCK and "STALE_DATA" in d.reason_codes
@@ -98,13 +110,6 @@ def test_fixture_cases_tier_1():
 def test_tier_zero_blocks_everything():
     d = evaluate(order(1), state(tier=0))
     assert d.verdict == Verdict.BLOCK and "TIER_CAP" in d.reason_codes and d.tier_limit_mw == 0
-
-
-def test_bid_band_blocks():
-    o = order()
-    d = evaluate(o, state(bid_prices={o.id: 900.0}))
-    assert d.verdict == Verdict.BLOCK and "BID_BAND" in d.reason_codes
-    assert evaluate(o, state(bid_prices={o.id: 40.0})).verdict == Verdict.APPROVE
 
 
 def test_daily_loss_stop_blocks():
@@ -181,6 +186,29 @@ def test_bad_policy_blocks():
     assert d.verdict == Verdict.BLOCK and d.reason_codes == ["INTERNAL_ERROR"]
 
 
+NAN, INF = float("nan"), float("inf")
+
+
+@pytest.mark.parametrize("mw", [NAN, INF])
+def test_non_finite_mw_blocks(mw):
+    o = Order(id="x", day=date(2026, 1, 27), hour=17, direction="INC", mw=mw,
+              location="WESTERN HUB", reason="t", model_id="lgbm-v1")
+    d = evaluate(o, state())
+    assert d.verdict == Verdict.BLOCK and d.reason_codes == ["INTERNAL_ERROR"] and d.approved_mw == 0
+
+
+@pytest.mark.parametrize("field", ["headline", "zone_max", "pnl_day", "drawdown", "coverage_80"])
+@pytest.mark.parametrize("bad", [NAN, INF, -INF])
+def test_non_finite_state_blocks(field, bad):
+    d = evaluate(order(), state(**{field: bad}))
+    assert d.verdict == Verdict.BLOCK and d.reason_codes == ["INTERNAL_ERROR"]
+
+
+def test_naive_now_blocks():
+    d = evaluate(order(), state(now=datetime(2026, 1, 26, 10, 45)))
+    assert d.verdict == Verdict.BLOCK and d.reason_codes == ["INTERNAL_ERROR"]
+
+
 def test_deterministic():
     s = state(headline=35.0)
     assert evaluate(order(20), s) == evaluate(order(20), s)
@@ -206,19 +234,33 @@ def test_tier_hours_unlimited_at_tier_2():
     assert all(d.verdict == Verdict.APPROVE for d in ds)
 
 
-def test_adjacent_hours_trims_third_hour():
-    orders = [order(50, hour=h) for h in (9, 10, 11, 12)]
-    ds = evaluate_day(orders, state(tier=3))
-    assert [d.approved_mw for d in ds] == [50, 50, 0, 50]
-    assert ds[2].verdict == Verdict.BLOCK and "ADJACENT_HOURS" in ds[2].reason_codes
-    assert ds[3].verdict == Verdict.APPROVE
+def test_tier_hours_counts_distinct_hours():
+    orders = [order(1, hour=10, oid=f"a{i}") for i in range(5)] + [order(1, hour=h) for h in (11, 12, 13, 14)]
+    ratios = {o.id: 2.0 for o in orders}
+    ratios.update({"a0": 9.0, "2026-01-27-H14-INC": 1.0})
+    ds = evaluate_day(orders, state(tier=1, ratios=ratios))
+    kept = sorted({o.hour for o, d in zip(orders, ds) if d.verdict == Verdict.APPROVE})
+    assert kept == [10, 11, 12, 13]  # five orders in hour 10 use one of the four hours
+    assert ds[-1].verdict == Verdict.BLOCK and "TIER_HOURS" in ds[-1].reason_codes
 
 
-def test_adjacent_hours_partial_resize():
-    orders = [order(45, hour=9), order(45, hour=10), order(30, hour=11)]
-    ds = evaluate_day(orders, state(tier=3))
-    assert ds[2].verdict == Verdict.RESIZE and ds[2].approved_mw == 10
-    assert "ADJACENT_HOURS" in ds[2].reason_codes
+def test_tier_hours_missing_ratio_fails_closed():
+    orders = [order(4, hour=h) for h in range(10, 16)]
+    ds = evaluate_day(orders, state(tier=1, ratios={orders[0].id: 2.0}))
+    assert all(d.verdict == Verdict.BLOCK and d.reason_codes == ["INTERNAL_ERROR"] for d in ds)
+
+
+def test_tier_hours_nan_ratio_fails_closed():
+    orders = [order(4, hour=h) for h in range(10, 16)]
+    ratios = {o.id: 2.0 for o in orders} | {orders[0].id: float("nan")}
+    ds = evaluate_day(orders, state(tier=1, ratios=ratios))
+    assert all(d.reason_codes == ["INTERNAL_ERROR"] for d in ds)
+
+
+def test_bid_band_and_adjacent_hours_not_evaluated():
+    assert checks.NOT_EVALUATED == ("BID_BAND", "ADJACENT_HOURS")
+    ds = evaluate_day([order(50, hour=h) for h in (9, 10, 11)], state(tier=3))
+    assert all(d.verdict == Verdict.APPROVE for d in ds)
 
 
 def test_evaluate_day_fails_closed(monkeypatch):
@@ -253,8 +295,27 @@ def test_decision_log_round_trip(tmp_path):
     append_decisions([d], tmp_path, inputs=[{"order": o.to_dict()}])
     append_decisions([d], tmp_path)
     back = read_decisions(tmp_path)
-    assert back == [d, d]
+    assert back == [d]  # same order and approver: latest kept
     line = json.loads((tmp_path / "decisions.jsonl").read_text().splitlines()[0])
     assert line["inputs"]["order"]["mw"] == 35
     path = write_decisions_table([d], tmp_path)
     assert path.name == "decisions.parquet" and path.exists()
+
+
+def test_decision_log_keeps_latest_per_order_and_approver(tmp_path):
+    d = evaluate(order(35), state())
+    human = replace(d, verdict=Verdict.APPROVE, approved_mw=25.0, approver="dashboard", reason_codes=["HUMAN_APPROVED"])
+    append_decisions([d, human], tmp_path)
+    append_decisions([d], tmp_path)  # a re-run without reset must not duplicate
+    assert read_decisions(tmp_path) == [d, human]
+    reset_log(tmp_path)
+    assert read_decisions(tmp_path) == []
+
+
+def test_empty_decisions_table_has_schema(tmp_path):
+    import pandas as pd
+
+    df = pd.read_parquet(write_decisions_table([], tmp_path))
+    assert list(df.columns) == COLUMNS and len(df) == 0
+    append_decisions([evaluate(order(4), state())], tmp_path)
+    assert len(pd.read_parquet(write_table_from_log(tmp_path))) == 1
