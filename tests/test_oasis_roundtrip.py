@@ -61,3 +61,24 @@ def test_sender_id_resolves_to_a_name_or_a_short_id():
     assert oasis._sender({"sender_id": "a665ce12-1d22"}) == "user-a665ce12"
     oasis._NAMES["a665ce12-1d22"] = "Hackaton Dec 2026"
     assert oasis._sender({"sender_id": "a665ce12-1d22"}) == "Hackaton Dec 2026"
+
+
+def test_answers_from_the_desk_account_show_the_risk_officer_name(monkeypatch):
+    # whoami labels the key's account with the risk officer's name (default "Oishi").
+    class Http:
+        def get(self, url, headers=None, timeout=None):
+            class R:
+                def raise_for_status(self):
+                    pass
+
+                def json(self):
+                    return {"user_id": "u-desk", "name": "Hackaton Dec 2026"}
+
+            return R()
+
+    monkeypatch.delenv("OASIS_APPROVER_NAME", raising=False)
+    c = oasis.OasisClient("k", "room", session=Http())
+    assert c.whoami() == "Oishi"
+    assert oasis._sender({"sender_id": "u-desk"}) == "Oishi"
+    monkeypatch.setenv("OASIS_APPROVER_NAME", "Risk Desk")
+    assert c.whoami() == "Risk Desk"

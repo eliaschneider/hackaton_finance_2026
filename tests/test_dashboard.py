@@ -217,7 +217,9 @@ def test_miss_explanation_shows_under_the_chart_on_storm_days(demo):
 
     if not explanation_for(date(2026, 1, 27)):
         pytest.skip("no cached explanation for Jan 27")
-    at = AppTest.from_file(DASH, default_timeout=60).run()  # opens on Jan 27
+    at = AppTest.from_file(DASH, default_timeout=60).run()  # opens on Jan 27, outcome hidden (U4)
+    assert not any("forecast miss" in e.label for e in at.expander)
+    at.toggle(key="reveal").set_value(True).run()
     assert any("forecast miss" in e.label for e in at.expander)
 
 
@@ -228,7 +230,8 @@ def test_authority_story_on_real_replay(monkeypatch):
     monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
-    assert [t.label for t in at.tabs] == ["Desk", "Models", "Approvals", "Walkthrough", "About"]
+    assert [t.label for t in at.tabs] == ["Overview", "Desk", "Models", "Approvals", "Walkthrough", "About"]
+    assert any("Seven weeks on one timeline" in m.value for m in at.markdown)
     earned = [b for b in at.button if b.key == "story-2026-01-20"]
     assert earned and "Authority earned" in earned[0].label
     earned[0].click().run()
@@ -313,7 +316,8 @@ def test_models_tab_shows_the_archil_comparison(demo, monkeypatch):
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
     verdicts = [s.value for s in list(at.success) + list(at.warning)]
-    assert any(c["verdict"]["status"].capitalize() in v for v in verdicts)
+    expected = "stays in charge" if c["verdict"]["status"] == "champion kept" else "takes over"
+    assert any(expected in v for v in verdicts)
     tables = [df.value for df in at.dataframe]
     assert any("Archil fork" in t.columns and len(t) == len(c["models"]) for t in tables)
     assert any("Challenger better" in t.columns for t in tables)
@@ -336,3 +340,38 @@ def test_closures_grid_zones_by_days_with_version_switch(demo):
     assert not at.exception, at.exception
     tables = [df.value for df in at.dataframe if "deadline" in df.value.columns]
     assert tables and all(v.startswith(("✅", "⏰")) for v in tables[0]["deadline"])
+
+
+def test_each_day_opens_with_the_outcome_hidden(demo):
+    # U4: actual load stays hidden until "Reveal outcome"; moving to another day hides it again.
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert at.toggle(key="reveal").value is False
+    at.toggle(key="reveal").set_value(True).run()
+    [b for b in at.button if b.key == "day-next"][0].click().run()
+    assert at.toggle(key="reveal").value is False
+
+
+@pytest.mark.skipif(not (REAL_REPLAY / "tiers.parquet").exists(), reason="no committed replay output")
+def test_live_replay_plays_to_the_last_day(monkeypatch):
+    monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
+    monkeypatch.setenv("PLAY_STEP_S", "0")
+    at = AppTest.from_file(DASH, default_timeout=120).run()
+    [b for b in at.button if b.key == "play-storm"][0].click().run()
+    for _ in range(20):  # each run draws one day and asks for the next
+        if at.select_slider[0].value == date(2026, 1, 30):
+            break
+        at.run()
+    assert not at.exception, at.exception
+    assert at.select_slider[0].value == date(2026, 1, 30)
+    labels = {m.label: m.value for m in at.metric}
+    assert labels["Simulated profit so far"].startswith("+$") and labels["Day"] == "Fri Jan 30"
+
+
+def test_models_verdict_in_plain_words(demo, monkeypatch):
+    monkeypatch.setenv("ARCHIL_DIR", str(ROOT / "out" / "archil"))
+    if data.comparison() is None:
+        pytest.skip("no committed comparison record")
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    text = " ".join(s.value for s in list(at.success) + list(at.warning))
+    assert "stays in charge" in text or "takes over" in text
+    assert "skill_vs_pjm" not in text and "coverage_80" not in text  # no raw field names on screen

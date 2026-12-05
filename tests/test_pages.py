@@ -18,3 +18,9 @@ def test_site_is_read_only_and_complete(tmp_path):
     assert all((tmp_path / "site" / f).is_file() for f in files)
     assert not any(f.startswith("tests/") or "/tests/" in f or f.endswith(".env") for f in files)
     assert (tmp_path / "site" / ".nojekyll").exists()
+
+
+def test_names_with_spaces_are_kept():
+    # docs/ holds files with spaces in their names; the first Pages deploy broke on one
+    files = pages.tracked_files()
+    assert all((pages.REPO / f).is_file() for f in files)

@@ -34,8 +34,9 @@ TITLE = "Earned Authority Desk"
 
 def tracked_files() -> list[str]:
     """Committed files only (like the Archil deploy), tests left out."""
-    out = subprocess.run(["git", "ls-files", *PATHS], cwd=REPO, capture_output=True, text=True,
-                         check=True).stdout.split()
+    # -z: NUL-separated and unquoted, so names with spaces survive (docs/ has some)
+    out = [f for f in subprocess.run(["git", "ls-files", "-z", *PATHS], cwd=REPO, capture_output=True,
+                                     text=True, check=True).stdout.split("\0") if f]
     return sorted(f for f in out if "/tests/" not in f and not f.startswith("tests/"))
 
 

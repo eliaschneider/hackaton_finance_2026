@@ -17,6 +17,7 @@ import hmac
 import os
 import sys
 import textwrap
+import time as clock
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -477,6 +478,29 @@ def _score_chart(models: list[dict], metric: str, title: str, target: float | No
     return _grid(f)
 
 
+def verdict_sentence(v: dict) -> str:
+    """The promotion gate's verdict in plain words, from its checks (compare.py: the challenger must
+    be better on both skill vs PJM and closeness to the 80% target)."""
+    c = v.get("checks", {})
+    sk, cov = c.get("skill_vs_pjm", {}), c.get("coverage_80", {})
+    if not sk or not cov:
+        return f"**{v['status'].capitalize()}.** {v.get('reason', '')}"
+    target = cov.get("target", 0.8)
+    range_word = "closer to" if cov.get("challenger_better") else "further from"
+    skill_word = "more" if sk.get("challenger_better") else "less"
+    cov_txt = (f"its range was {range_word} the {target:.0%} target, "
+               f"{cov['challenger']:.0%} of hours inside vs {cov['champion']:.0%}")
+    sk_txt = f"it cut PJM's error {skill_word}, {sk['challenger']:.1%} vs {sk['champion']:.1%}"
+    who = "The challenger, PJM's forecast plus a fixed band,"
+    if v["status"] != "champion kept":
+        return f"**The challenger takes over.** {who} won both checks: {cov_txt}, and {sk_txt}."
+    wins = [t for t, ok in ((cov_txt, cov.get("challenger_better")), (sk_txt, sk.get("challenger_better"))) if ok]
+    losses = [t for t, ok in ((cov_txt, cov.get("challenger_better")), (sk_txt, sk.get("challenger_better"))) if not ok]
+    body = (f"{who} won one check ({wins[0]}) but lost the other: {losses[0]}." if wins
+            else f"{who} lost both checks: {' and '.join(losses)}.")
+    return f"**Our model stays in charge.** {body} It must win both to take over."
+
+
 def models_tab() -> None:
     """Champion vs challenger, each backtested on its own Archil fork of the same frozen data, and
     the promotion gate's verdict. Reads out/archil/comparison.json (archil_runner)."""
@@ -490,8 +514,7 @@ def models_tab() -> None:
              if c.get("backend") == "archil" else "**locally** (Archil not used for this record)")
     st.markdown(f"Both models were backtested {where}.")
     kept = v["status"] == "champion kept"
-    (st.success if kept else st.warning)(
-        f"**{v['status'].capitalize()}: {MODEL_NAMES.get(v['promoted_model'], v['promoted_model'])}.** {v['reason']}.")
+    (st.success if kept else st.warning)(verdict_sentence(v))
     a, b = st.columns(2)
     a.plotly_chart(_score_chart(models, "coverage_80", "Actual load inside our 80% range", target=0.8),
                    width="stretch")
@@ -610,7 +633,14 @@ def main() -> None:
             st.info(n)
     st.markdown("<style>.stMarkdown p, .stMarkdown li, .stMarkdown td, .stMarkdown th "
                 "{font-size: 18px;}</style>", unsafe_allow_html=True)
-    desk, models_tab_, approvals_tab, walk, about = st.tabs(["Desk", "Models", "Approvals", "Walkthrough", "About"])
+    if st.session_state.get("play_next") in days:
+        st.session_state["day"] = st.session_state.pop("play_next")
+    if st.session_state.get("day") not in days:
+        st.session_state["day"] = date(2026, 1, 27) if date(2026, 1, 27) in days else days[0]
+    over, desk, models_tab_, approvals_tab, walk, about = st.tabs(
+        ["Overview", "Desk", "Models", "Approvals", "Walkthrough", "About"])
+    with over:
+        _overview(t, human, st.session_state["day"])
     with models_tab_:
         models_tab()
     with approvals_tab:
@@ -621,6 +651,163 @@ def main() -> None:
         _doc("about.md")
     with desk:
         _desk(t, human, days)
+    _play_step(days)
+
+
+def _play(start: date) -> None:
+    st.session_state["play_next"] = start
+    st.session_state["playing"] = True
+    st.session_state["reveal"] = True
+
+
+def _stop() -> None:
+    st.session_state["playing"] = False
+
+
+def _play_step(days: list) -> None:
+    """Live replay: after the page is drawn, wait a moment and move to the next day."""
+    if not st.session_state.get("playing"):
+        return
+    i = days.index(st.session_state["day"])
+    if i >= len(days) - 1:
+        st.session_state["playing"] = False
+        return
+    clock.sleep(float(os.environ.get("PLAY_STEP_S", "0.7")))
+    st.session_state["play_next"] = days[i + 1]
+    st.rerun()
+
+
+def live_ticker(t: data.Tables, human: pd.DataFrame, day: date) -> None:
+    """One line of running numbers for the selected day: what a desk would watch as the replay plays."""
+    tr = t.replay["tiers"].set_index("day")
+    r = tr.loc[day] if day in tr.index else None
+    log = data.decision_log(t, day, human)
+    c = _counts(log)
+    s = t.replay.get("settlements", pd.DataFrame())
+    filled = s[(s["day"] <= day) & (s["status"] == "FILLED")] if len(s) else s
+    p = t.replay["pnl"]
+    p = p[p["day"] <= day]
+    extra = data.human_pnl(t, human)
+    total = (float(p["pnl_cum"].iloc[-1]) if len(p) else 0.0) + float(sum(v for d, v in extra.items() if d <= day))
+    k = st.columns(5)
+    k[0].metric("Day", day.strftime("%a %b %-d"))
+    k[1].metric("Authority", f"Tier {int(r['tier_in_force'])} · {float(r['limit_mw']):.0f} MW" if r is not None else "None yet")
+    k[2].metric("Today's trades", f"{c['APPROVE'] + c['RESIZE']} of {len(log)} allowed" if len(log) else "None proposed")
+    k[3].metric("Trades so far", f"{len(filled)}" + (f", {int((filled['pnl'] > 0).sum())} made money" if len(filled) else ""))
+    k[4].metric("Simulated profit so far", _money(total) if total else "$0")
+    if r is not None:
+        st.markdown(f"**Governor:** {str(r['reason']).split('. ')[0].rstrip('.')}.")
+
+
+def trades_chart(t: data.Tables, extra: pd.Series, first: date, last: date, day: date) -> go.Figure:
+    """Per day: how many proposed trades were allowed, cut, blocked or sent to a person, and the running
+    simulated profit. Same date axis as the authority timeline."""
+    d = t.replay["decisions"].merge(t.replay["orders"][["id", "day"]], left_on="order_id", right_on="id")
+    f = go.Figure()
+    for verdict, name, colour in (("APPROVE", "Allowed in full", GOOD), ("RESIZE", "Allowed, cut to the limit", OURS),
+                                  ("ESCALATE", "Sent to a person", PJM), ("BLOCK", "Blocked", BAD)):
+        n = d[d["verdict"] == verdict].groupby("day").size()
+        if len(n):
+            f.add_trace(go.Bar(x=list(n.index), y=n.values, name=name,
+                               marker=dict(color=colour, opacity=[1.0 if x <= day else 0.2 for x in n.index]),
+                               hovertemplate="%{x|%a %b %d}: %{y} " + name.lower() + "<extra></extra>"))
+    p = t.replay["pnl"].sort_values("day")
+    total = p["pnl_cum"] + p["day"].map(lambda x: float(extra.get(x, 0.0))).cumsum()
+    f.add_trace(go.Scatter(x=p["day"], y=total, yaxis="y2", line=dict(color="#c9c9c9", width=3, shape="hv"),
+                           hoverinfo="skip", showlegend=False))
+    past = p["day"] <= day
+    f.add_trace(go.Scatter(x=p["day"][past], y=total[past], name="Simulated profit, running total ($)", yaxis="y2",
+                           line=dict(color=ACTUAL, width=3, shape="hv"),
+                           hovertemplate="%{x|%a %b %d}: $%{y:,.0f} simulated<extra></extra>"))
+    if first <= day <= last:
+        f.add_vline(x=pd.Timestamp(day), line=dict(color=ACTUAL, width=1, dash="dash"))
+    f.update_layout(**(LAYOUT | dict(height=280, hovermode="closest", font=dict(size=18), margin=TIMELINE_MARGIN,
+                                     hoverlabel=dict(font_size=16))), barmode="stack", bargap=0.2,
+                    yaxis=dict(title="Trades proposed", automargin=False, dtick=2),
+                    yaxis2=dict(title="Simulated $", overlaying="y", side="right", showgrid=False,
+                                automargin=False, rangemode="tozero"))
+    f.update_xaxes(range=_span(first, last))
+    return _grid(f)
+
+
+@st.cache_data(show_spinner=False)
+def _closure_series(signature: tuple) -> pd.DataFrame:
+    """Per day, the closure level the governor saw (same functions as the replay). Cached per input files."""
+    t = _load(signature)
+    rows = []
+    for d in sorted(set(t.replay["tiers"]["day"])):
+        ev = data.event_view(t, d)
+        rows.append({"day": d, "headline": ev["headline"], "top": ev["top"], "top_zone": ev["top_zone"],
+                     "regime": ev["regime"], "zone_min": ev["zone_min"], "headline_min": ev["headline_min"]})
+    return pd.DataFrame(rows)
+
+
+def closures_timeline(c: pd.DataFrame, first: date, last: date, day: date) -> go.Figure:
+    """School and office closures the governor could see, per day, against the unusual-day rule."""
+    seen = [1.0 if d <= day else 0.25 for d in c["day"]]
+    f = go.Figure(go.Bar(
+        x=c["day"], y=c["top"], name="Highest zone (0 to 100)",
+        marker=dict(color=[BAD if r else "#9ec5f0" for r in c["regime"]], opacity=seen),
+        customdata=[f"{z or 'no zone'}: {'unusual day, tier cut one step' if r else 'normal day'}"
+                    for z, r in zip(c["top_zone"], c["regime"])],
+        hovertemplate="%{x|%a %b %d}: %{y:.0f} in %{customdata}<extra></extra>"))
+    f.add_trace(go.Scatter(x=c["day"], y=c["headline"], name="PJM-wide level", mode="lines+markers",
+                           line=dict(color=OURS, width=3), marker=dict(size=7),
+                           hovertemplate="%{x|%a %b %d}: %{y:.0f} PJM-wide<extra></extra>"))
+    if len(c):
+        f.add_hline(y=float(c["zone_min"].iloc[0]), line_dash="dot", line_color="#666",
+                    annotation_text=f"Rule: any zone at {c['zone_min'].iloc[0]:.0f} makes it an unusual day "
+                                    "(red bar)", annotation_position="top left", annotation_font_size=16)
+    if first <= day <= last:
+        f.add_vline(x=pd.Timestamp(day), line=dict(color=ACTUAL, width=1, dash="dash"))
+    f.update_layout(**(LAYOUT | dict(height=250, hovermode="closest", font=dict(size=18), margin=TIMELINE_MARGIN,
+                                     hoverlabel=dict(font_size=16))), bargap=0.2,
+                    yaxis=dict(title="Closures", range=[0, 112], automargin=False))
+    f.update_xaxes(range=_span(first, last))
+    return _grid(f)
+
+
+def _overview(t: data.Tables, human: pd.DataFrame, day: date) -> None:
+    """The whole replay on one date axis: authority, trades and simulated profit, weather, demand."""
+    tr = t.replay["tiers"].set_index("day")
+    if tr.empty:
+        st.markdown("No tier record in the replay output.")
+        return
+    first, last = tr.index.min(), tr.index.max()
+    extra = data.human_pnl(t, human)
+    st.markdown("**Seven weeks on one timeline.** The agent starts with no limit, earns one from its paper record, "
+                "trades inside it, is held back on unusual days and loses it when its forecast range fails. "
+                "Press play to replay it day by day; days still to come are grey.")
+    b = st.columns([2, 2, 1, 5])
+    playing = bool(st.session_state.get("playing"))
+    storm = max(first, date(2026, 1, 18))
+    b[0].button("▶ Play the storm (Jan 18 to 30)", key="play-storm", on_click=_play, args=(storm,),
+                type="primary", width="stretch", disabled=playing)
+    b[1].button("▶ Play all seven weeks", key="play-all", on_click=_play, args=(first,), width="stretch",
+                disabled=playing)
+    b[2].button("■ Stop", key="play-stop", on_click=_stop, width="stretch", disabled=not playing)
+    live_ticker(t, human, day)
+    st.markdown("**1 · AUTHORITY** &nbsp; solid = limit in force · dotted = earned from the record · grey = days "
+                "still to come · triangles = changes (hover for the reason) · numbers = demo stops")
+    st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch",
+                    key="overview-authority")
+    st.markdown("**2 · TRADES AND SIMULATED PROFIT** &nbsp; bars = what the governor did with each day's proposed "
+                "trades · line = simulated profit after costs")
+    st.plotly_chart(trades_chart(t, extra, first, last, day), width="stretch", key="overview-trades")
+    st.markdown("**3 · SCHOOL AND OFFICE CLOSURES** &nbsp; what the governor could see the morning before · red = "
+                "unusual day, tier cut one step · zone detail and sources are on the Desk tab, Closures view")
+    st.plotly_chart(closures_timeline(_closure_series(data.files_signature()), first, last, day), width="stretch",
+                    key="overview-closures")
+    w = _weather()
+    if len(w):
+        st.markdown("**4 · WEATHER** &nbsp; observed, average of seven PJM cities; context only, not what the agent saw")
+        st.plotly_chart(weather_chart(w, first, last, day), width="stretch", key="overview-weather")
+    st.markdown("**5 · POWER DEMAND** &nbsp; hourly: the agent's forecast and range, the grid operator's forecast, "
+                "and what happened")
+    f = forecast_chart(t.replay["forecasts"], day, True)
+    f.update_layout(margin=TIMELINE_MARGIN, height=300, font=dict(size=18))
+    f.update_xaxes(range=_span(first, last))
+    st.plotly_chart(f, width="stretch", key="overview-demand")
 
 
 def _doc(name: str) -> None:
@@ -937,7 +1124,7 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     default = date(2026, 1, 27) if date(2026, 1, 27) in days else days[0]
     if st.session_state.get("day") not in days:
         st.session_state["day"] = default
-    st.session_state.setdefault("reveal", True)
+    st.session_state.setdefault("reveal", False)  # U4: actual load hidden until "Reveal outcome"
     if st.session_state.get("view") not in VIEWS:
         st.session_state["view"] = VIEWS[0]
     day = st.session_state["day"]
@@ -948,9 +1135,9 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     for n, (c, (d, label, reveal, view)) in enumerate(zip(cols, story), 1):
         c.button(f"{STORY.index((d, label, reveal, view)) + 1} · {label}", key=f"story-{d}", on_click=_jump,
                  args=(d, reveal, view), width="stretch", type="primary" if d == day else "secondary")
-    cols[-2].button("◀ Previous day", key="day-prev", on_click=_jump, args=(days[max(i - 1, 0)],),
+    cols[-2].button("◀ Previous day", key="day-prev", on_click=_jump, args=(days[max(i - 1, 0)], False),
                     width="stretch", disabled=i == 0)
-    cols[-1].button("Next day ▶", key="day-next", on_click=_jump, args=(days[min(i + 1, len(days) - 1)],),
+    cols[-1].button("Next day ▶", key="day-next", on_click=_jump, args=(days[min(i + 1, len(days) - 1)], False),
                     width="stretch", disabled=i == len(days) - 1)
 
     log = data.decision_log(t, day, human)
@@ -963,7 +1150,7 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     with left.container(border=True):
         a, b = st.columns([3, 2])
         a.markdown("**POWER DEMAND ON THIS DAY**")
-        b.toggle("Show what happened", key="reveal")
+        b.toggle("Reveal outcome", key="reveal")
         st.plotly_chart(day_forecast_chart(t, day, reveal, human), width="stretch")
         st.markdown("Triangles: hours the agent asked to trade. Filled = traded, hollow = not traded.")
     with right.container(border=True):
@@ -982,10 +1169,17 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
         b.markdown("<div style='text-align:right;font-size:18px'>Solid = limit in force · dotted = earned from the "
                    "record · grey = days still to come · triangles = changes (hover for the reason) · "
                    "numbers = demo stops</div>", unsafe_allow_html=True)
-        st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch")
+        st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch",
+                        key="desk-authority")
         st.select_slider("Any day", options=days, key="day", format_func=lambda d: d.strftime("%a %b %d"))
 
-    st.markdown("Below: simulated profit by day · weather · why the grid operator's forecast missed")
+    st.markdown("Below: closures by zone · simulated profit by day · weather · why the grid operator's forecast missed")
+    ev = data.event_view(t, day)
+    with st.expander(f"School and office closures by zone on {day.strftime('%b %-d')}: highest {ev['top']:.0f} of 100"
+                     + (f" in {ev['top_zone']}, unusual day" if ev["regime"] else ", normal day"),
+                     expanded=bool(ev["regime"])):
+        st.plotly_chart(closure_chart(t.index, day, ev["zone_min"]), width="stretch", key="desk-closures-day")
+        st.markdown("Each announcement with its source link is in the **Closures** view of the panel above.")
     with st.expander("Simulated profit by day (illustrative)"):
         st.plotly_chart(pnl_chart(t.replay["pnl"], extra, day), width="stretch")
         trade_summary(t, human, day, last=day == days[-1])
@@ -996,7 +1190,8 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
         with st.expander("Weather over the seven weeks"):
             st.markdown("**Weather over the same days** (observed, average of seven PJM cities; context only, "
                         "not what the agent saw)")
-            st.plotly_chart(weather_chart(w, tr.index.min(), tr.index.max(), day), width="stretch")
+            st.plotly_chart(weather_chart(w, tr.index.min(), tr.index.max(), day), width="stretch",
+                            key="desk-weather")
     if reveal:
         miss_explanation(day)
 
