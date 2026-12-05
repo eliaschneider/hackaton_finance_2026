@@ -1,5 +1,6 @@
 {
-  "_note": "Tracked institutions per zone. The closure index denominator is every tracked institution in the zone; an institution with no observation for a day counts as open. Headcounts are rough public figures (enrollment plus staff for school districts, employees for governments) and are NOT verified. Federal and Maryland state headcounts are split across zones by rough share.",
+  "_note": "Tracked institutions per zone. The closure index denominator is every tracked institution that has at least one observation in the store (monitored); tracked institutions with no observation at all are left out of the denominator and reported as coverage (monitored headcount / tracked headcount). Within a monitored institution, a day with no announcement by the cutoff counts as open. Headcounts are rough public figures (enrollment plus staff for school districts, employees for governments) and are NOT verified. Federal and Maryland state headcounts are split across zones by rough share.",
+  "_status_mapping": "Federal (OPM) statuses map to the closure score as follows. Office Closure with maximum telework -> remote (1.0), although remote workers still draw home load. Open with a delayed arrival and the option for unscheduled leave or telework -> delayed (0.4); optional_telework (0.25) is also defensible, the option is not scored on top of the delay. Open with the option for unscheduled leave or telework only -> optional_telework (0.25). Maryland state offices closed until 10 AM, then liberal leave -> delayed (0.4). Scheduled non-instructional days (MCPS and DCPS on Jan 26) are recorded as closed/remote with a note; the student share of those days is not storm-driven.",
   "institutions": [
     {"zone": "DOM", "institution": "Federal offices, DC area (Virginia share)", "headcount": 150000, "headcount_verified": false},
     {"zone": "DOM", "institution": "Fairfax County Public Schools", "headcount": 206000, "headcount_verified": false},
@@ -18,7 +19,7 @@
     {"zone": "BGE", "institution": "Baltimore County Public Schools", "headcount": 130000, "headcount_verified": false},
     {"zone": "BGE", "institution": "Maryland state offices (BGE share)", "headcount": 30000, "headcount_verified": false},
 
-    {"zone": "PECO", "institution": "School District of Philadelphia", "headcount": 217000, "headcount_verified": false},
+    {"zone": "PECO", "institution": "School District of Philadelphia", "headcount": 135000, "headcount_verified": false, "headcount_note": "roughly 135k = district-run enrollment plus staff. The earlier 217k included charter schools, which the district closure call does not bind. Unverified."},
     {"zone": "DUQ", "institution": "Pittsburgh Public Schools", "headcount": 23000, "headcount_verified": false},
     {"zone": "AEP", "institution": "Columbus City Schools", "headcount": 53000, "headcount_verified": false},
     {"zone": "DEOK", "institution": "Cincinnati Public Schools", "headcount": 40000, "headcount_verified": false},
