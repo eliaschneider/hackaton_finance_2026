@@ -38,8 +38,8 @@ flowchart LR
 | Open-Meteo Previous Runs | Temperature forecasts as issued two days ahead | Used, to avoid training on forecasts that did not exist at the time |
 | MongoDB Atlas | Store for closure observations and the daily index, with an offline export | Built by Person B, with a local file fallback |
 | Oasis | Human approval of escalated orders | Client written; whether an outside agent can message a human is unverified. The dashboard button is the working path |
-| Archil | Champion and challenger backtested on separate forks | Not built yet. The backtest command it would run exists and both models have results |
-| You.com | Finding closure announcements with citations | Not built yet. Closures come from a seeded, sourced table |
+| Archil | Champion and challenger backtested on separate forks of the same frozen data | Runner and comparison written by Person B and tested against a stand-in for the Archil library. Person B to confirm whether a real fork run has completed |
+| You.com | Finding closure announcements with citations, and after-the-fact explanations of forecast misses | Built by Person B. Results for January 27 are cached so the demo runs offline; explanations appear on the escalation card |
 | Cognee | Explanation graph for the January 27 forecast miss | Cut, as planned |
 | GitHub | One repository, pull requests, reviews | 17 pull requests merged by 12:35 PM |
 
