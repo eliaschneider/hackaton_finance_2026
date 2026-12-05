@@ -867,26 +867,68 @@ def evidence_record(t: data.Tables, day: date) -> None:
     paper_record(r)
 
 
+GRID_VERSIONS = {"Day-ahead (known by 11 AM the day before, used to trade)": "closure_da",
+                 "Morning (known by 7 AM on the day, explains)": "closure_rt"}
+
+
+def closure_grid(idx: pd.DataFrame, day: date, col: str, zone_min: float) -> go.Figure:
+    """U8: zones x days, the closure score in each cell, one hue; today's column outlined."""
+    df = idx.copy()
+    df["day"] = df["day"].map(data._as_day)
+    days = sorted(d for d in df["day"].unique() if date(2026, 1, 23) <= d <= date(2026, 1, 30))
+    m = df.pivot_table(index="zone", columns="day", values=col, aggfunc="max").reindex(index=list(ZONES), columns=days)
+    labels = [d.strftime("%a %b %-d") for d in days]
+    f = go.Figure(go.Heatmap(z=m.values, x=labels, y=list(m.index), zmin=0, zmax=100, colorscale="Blues",
+                             text=m.round(0).fillna(0).astype(int).values, texttemplate="%{text}",
+                             textfont=dict(size=14), xgap=2, ygap=2,
+                             colorbar=dict(title="0-100", thickness=10),
+                             hovertemplate="%{y}, %{x}: %{z:.0f}<extra></extra>"))
+    if day in days:
+        k = days.index(day)
+        f.add_shape(type="rect", x0=k - 0.5, x1=k + 0.5, y0=-0.5, y1=len(ZONES) - 0.5,
+                    line=dict(color="#f2a600", width=3))
+    f.update_layout(**(LAYOUT | dict(height=330, hovermode="closest", margin=dict(l=10, r=10, t=10, b=10))),
+                    yaxis=dict(autorange="reversed"), xaxis=dict(side="top"))
+    return f
+
+
 def evidence_closures(t: data.Tables, day: date) -> None:
-    st.plotly_chart(closure_chart(t.index, day, data.event_view(t, day)["zone_min"]), width="stretch")
+    from events.index import cutoff_da
+
+    ev = data.event_view(t, day)
+    version = st.radio("Version", list(GRID_VERSIONS), key="grid-version", horizontal=True,
+                       label_visibility="collapsed")
+    col = GRID_VERSIONS[version]
+    st.plotly_chart(closure_grid(t.index, day, col, ev["zone_min"]), width="stretch")
+    st.caption(f"Closure score by zone and day, 0 to 100, weighted by headcount. The governor treats a day as "
+               f"unusual at {ev['zone_min']:.0f} in any zone or {ev['headline_min']:.0f} PJM-wide. "
+               "Weekends have no school closures to score. Outlined: the day on the desk.")
     ob = t.observations
     if ob.empty:
         return
     ob = ob[ob["day"] == day]
-    if len(ob):
-        from events.verify import with_badges  # You.com check, read from events/verifications.json
+    zones = [z for z in ZONES if z in set(ob["zone"])]
+    if not zones:
+        st.caption(f"No closure announcements recorded for {day.strftime('%b %-d')}.")
+        return
+    top = ev.get("top_zone") if ev.get("top_zone") in zones else zones[0]
+    zone = st.selectbox(f"Announcements on {day.strftime('%b %-d')} for zone", zones, index=zones.index(top),
+                        key=f"grid-zone-{day}")
+    ob = ob[ob["zone"] == zone]
+    from events.verify import with_badges  # You.com check, read from events/verifications.json
 
-        ob = with_badges(ob).copy()
-        ob["announced_at"] = [pd.Timestamp(x).tz_convert(ET).strftime("%b %-d, %-I:%M %p ET")
-                              if pd.Timestamp(x).tzinfo else str(x) for x in ob["announced_at"]]
-        st.dataframe(ob[["zone", "institution", "status", "announced_at", "url", "check", "check_url"]],
-                     hide_index=True, width="stretch", height=220,
-                     column_config={"zone": "Zone", "institution": "Institution", "status": "Status",
-                                    "announced_at": "Announced",
-                                    "url": st.column_config.LinkColumn("Source", display_text="Open source"),
-                                    "check": "You.com check (after the fact)",
-                                    "check_url": st.column_config.LinkColumn("Check source", display_text="Open")})
-
+    ob = with_badges(ob).copy()
+    deadline = cutoff_da(day)
+    ts = [pd.Timestamp(x) for x in ob["announced_at"]]
+    ob["deadline"] = ["✅ before 11 AM the day before" if x.tzinfo and x <= deadline else "⏰ after the deadline"
+                      for x in ts]
+    ob["announced_at"] = [x.tz_convert(ET).strftime("%b %-d, %-I:%M %p ET") if x.tzinfo else str(x) for x in ts]
+    st.dataframe(ob[["institution", "status", "announced_at", "deadline", "source_type", "url", "check"]],
+                 hide_index=True, width="stretch", height=220,
+                 column_config={"institution": "Institution", "status": "Status", "announced_at": "Announced",
+                                "deadline": "Known in time to trade?", "source_type": "Source type",
+                                "url": st.column_config.LinkColumn("Source", display_text="Open source"),
+                                "check": "You.com check (after the fact)"})
 
 VIEWS = ["Decisions", "Record", "Closures"]
 
