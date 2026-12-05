@@ -234,6 +234,7 @@ out/*
 !out/forecasts_lgbm-v1.parquet
 !out/results_lgbm.json
 !out/results_pjm-band.json
+!out/archil/
 *.safetensors
 *.bin
 *.ckpt
