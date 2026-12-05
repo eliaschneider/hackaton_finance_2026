@@ -8,6 +8,8 @@ The agent forecasts next-day electricity demand on the PJM grid, compares its fo
 
 **Read-only copy on GitHub Pages:** https://eliaschneider.github.io/hackaton_finance_2026/ (the same dashboard running in your browser with stlite; no approvals; first load about 30 s. Built by `python -m app.pages`, published by `.github/workflows/pages.yml` on every push to main.)
 
+**Slides:** [`docs/slides/earned-authority-desk.pdf`](docs/slides/earned-authority-desk.pdf) (6 slides), also as [HTML](docs/slides/index.html), with [speaker notes](docs/slides/speaker-notes.md).
+
 > **All trades and all profit and loss are simulated** on historical prices, less a flat $3/MWh trading cost, with no market impact. Nothing is sent to PJM.
 
 ## Why
