@@ -1,0 +1,62 @@
+"""Person A: the replay loop end to end on synthetic data, and its timing rules."""
+from datetime import date, timedelta
+
+import pandas as pd
+import pytest
+
+from contracts.schemas import REPLAY_TABLES, Decision, ForecastRow, IndexRow, Order, PnlRow, Settlement, TierRow
+from forecast import champion
+from forecast.features import build_features
+from governor.checks import load_policy
+from replay import run as R
+from tests.test_forecast import synthetic_hourly
+
+START, END = date(2025, 12, 20), date(2026, 1, 27)
+CLS = {"forecasts": ForecastRow, "orders": Order, "decisions": Decision, "tiers": TierRow, "pnl": PnlRow, "settlements": Settlement}
+
+
+@pytest.fixture(scope="module")
+def world():
+    hourly = synthetic_hourly()
+    feats = build_features(hourly)
+    model = champion.fit(feats, START - timedelta(days=1), n_estimators=40)
+    return hourly, champion.predict(model, feats, START, END)
+
+
+def test_replay_writes_every_table_and_round_trips(world, tmp_path):
+    hourly, rows = world
+    tables = R.run(rows, hourly[["hour", "da_lmp", "rt_lmp"]], [], load_policy(), START, END, audit_path=tmp_path / "audit.jsonl")
+    assert set(tables) == set(REPLAY_TABLES)
+    assert len(tables["tiers"]) == len(tables["pnl"]) == (END - START).days + 1
+    assert len(tables["orders"]) == len(tables["decisions"]) > 0
+    R.write_tables(tables, tmp_path)
+    for name in REPLAY_TABLES:
+        back = R.read_table(tmp_path / f"{name}.parquet", CLS[name])
+        assert back == tables[name], name
+
+
+def test_outcomes_after_day_minus_2_do_not_change_that_days_decisions(world):
+    """Decisions for day D are made on D-1: actuals and prices from D-1 on must not matter."""
+    hourly, rows = world
+    policy, d = load_policy(), date(2026, 1, 20)
+    px = hourly[["hour", "da_lmp", "rt_lmp"]].copy()
+    base = R.run(rows, px, [], policy, START, END)
+
+    late = pd.to_datetime(px["hour"]).dt.date >= d - timedelta(days=1)
+    px.loc[late, ["da_lmp", "rt_lmp"]] = [9999.0, -9999.0]
+    import dataclasses
+    rows2 = [dataclasses.replace(r, actual=0.0) if r.hour.date() >= d - timedelta(days=1) else r for r in rows]
+    changed = R.run(rows2, px, [], policy, START, END)
+
+    pick = lambda t, name: [x for x in t[name] if getattr(x, "day", None) == d]
+    assert pick(base, "tiers") == pick(changed, "tiers")
+    ids = {o.id for o in pick(base, "orders")}
+    assert [x for x in base["decisions"] if x.order_id in ids] == [x for x in changed["decisions"] if x.order_id in ids]
+
+
+def test_event_level_uses_day_ahead_for_today_and_morning_for_yesterday():
+    d = date(2026, 1, 27)
+    idx = {(d, "PEPCO"): IndexRow(d, "PEPCO", 20.0, 95.0, 1.0, 3),                 # 95 is not known yet
+           (d - timedelta(days=1), "BGE"): IndexRow(d - timedelta(days=1), "BGE", 0.0, 80.0, 1.0, 2)}
+    headline, top, zone = R.event_level(idx, d)
+    assert (top, zone) == (80.0, "BGE") and headline == pytest.approx(100 / 8)
