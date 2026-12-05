@@ -112,6 +112,8 @@ class _Sandbox:
         self.log.append((self.id, cmd))
         cmd = cmd.replace("/work", str(self.root / "work")).replace("pip install", "true")
         cmd = cmd.replace("python -m", f"{sys.executable} -m")
+        if shutil.which("sha256sum") is None:  # macOS: the real sandbox is Linux, where sha256sum exists
+            cmd = cmd.replace("sha256sum", "shasum -a 256")
         p = subprocess.run(cmd, shell=True, cwd=self.local(cwd or "/"), capture_output=True, text=True)
         return _Result(p)
 

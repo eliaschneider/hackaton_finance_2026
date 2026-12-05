@@ -169,8 +169,12 @@ def read_table(path: Path, cls) -> list:
 def main(argv: list[str] | None = None) -> None:
     from forecast.champion import frame_to_rows
 
-    policy = checks.load_policy()
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--policy", default="policy.yaml")
+    policy_path = pre.parse_known_args(argv)[0].policy
+    policy = checks.load_policy(policy_path)
     ap = argparse.ArgumentParser(description="Replay the governed trading loop on cached data.")
+    ap.add_argument("--policy", default="policy.yaml", help="risk policy file; try policy_strict.yaml")
     ap.add_argument("--start", default="2026-01-23", help="first day shown in the demo (kept for the record)")
     ap.add_argument("--end", default="2026-01-30")
     ap.add_argument("--warmup-start", default=str(policy["replay"]["warmup_start"]))
