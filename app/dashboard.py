@@ -35,8 +35,9 @@ from contracts.schemas import ZONES, Decision, Order
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
 ALERT = (date(2026, 1, 24), date(2026, 2, 2))  # PJM Cold Weather Alert, posted Jan 21 (data/cache/emergencymessages_*.xml)
-STORY = [(date(2026, 1, 20), "Authority earned"), (date(2026, 1, 25), "Governed action"),
-         (date(2026, 1, 27), "Right but blocked"), (date(2026, 1, 30), "Authority lost")]
+# day, name, "Show what happened" on arrival, evidence view on arrival
+STORY = [(date(2026, 1, 20), "Authority earned", True, "Record"), (date(2026, 1, 25), "Governed action", True, "Decisions"),
+         (date(2026, 1, 27), "Right but blocked", False, "Decisions"), (date(2026, 1, 30), "Authority lost", True, "Record")]
 OURS, PJM, ACTUAL = "#257de0", "#f47230", "#191919"
 BAND = "rgba(37,125,224,0.18)"
 GOOD, BAD = "#008a17", "#ec4647"
@@ -89,7 +90,8 @@ def authority_chart(tiers: pd.DataFrame, applied: pd.Series, day: date) -> go.Fi
     """Authority over the whole replay: tier in force as a step line, earned tier where it differs
     (an unusual day lowers the tier in force), a marker with the reason on every day it changed."""
     t = tiers.sort_values("day").reset_index(drop=True)
-    names = [f"Tier {k}: {v}" for k, v in data.TIER_NAMES.items()]
+    lim = _limits()
+    names = [f"Tier {k} · {lim.get(k, 0):.0f} MW" for k in data.TIER_NAMES]
     f = go.Figure(go.Scatter(x=t["day"], y=t["earned_tier"], name="Earned from the record", mode="lines",
                              line=dict(color="#9bbfee", width=2, dash="dot", shape="hv"), hoverinfo="skip"))
     f.add_trace(go.Scatter(x=t["day"], y=t["tier_in_force"], name="In force", mode="lines",
@@ -112,9 +114,24 @@ def authority_chart(tiers: pd.DataFrame, applied: pd.Series, day: date) -> go.Fi
             hovertemplate="<b>%{x|%a %b %d}</b><br>%{customdata}<extra></extra>"))
     if len(t) and t["day"].min() <= day <= t["day"].max():
         f.add_vline(x=pd.Timestamp(day), line=dict(color=ACTUAL, width=1, dash="dash"))
-    f.update_layout(**(LAYOUT | dict(height=230, hovermode="closest", font=dict(size=18), margin=TIMELINE_MARGIN,
-                                     hoverlabel=dict(font_size=16))))
-    f.update_yaxes(tickmode="array", tickvals=list(data.TIER_NAMES), ticktext=names, range=[-0.3, 3.3],
+    if len(t):
+        a0, a1 = max(ALERT[0], t["day"].min()), min(ALERT[1], t["day"].max())
+        if a0 <= a1:
+            f.add_vrect(x0=pd.Timestamp(a0) - pd.Timedelta(hours=12), x1=pd.Timestamp(a1) + pd.Timedelta(hours=12),
+                        fillcolor=BAD, opacity=0.10, line_width=0)
+            f.add_annotation(x=pd.Timestamp(a0) - pd.Timedelta(hours=18), y=3.0, xanchor="right", showarrow=False,
+                             text="Winter Storm Fern ▶", font=dict(size=18, color=BAD))
+        have = set(t["day"])
+        stops = [(n, d) for n, (d, *_) in enumerate(STORY, 1) if d in have]
+        f.add_trace(go.Scatter(
+            x=[d for _, d in stops], y=[-0.75] * len(stops), mode="markers+text", text=[str(n) for n, _ in stops],
+            textfont=dict(size=16, color=["white" if d == day else ACTUAL for _, d in stops]),
+            marker=dict(size=28, color=[ACTUAL if d == day else "white" for _, d in stops],
+                        line=dict(color=ACTUAL, width=2)),
+            hovertext=[STORY[n - 1][1] for n, _ in stops], hoverinfo="text", showlegend=False))
+    f.update_layout(**(LAYOUT | dict(height=210, hovermode="closest", font=dict(size=18), showlegend=False,
+                                     margin=dict(l=170, r=80, t=10, b=10), hoverlabel=dict(font_size=16))))
+    f.update_yaxes(tickmode="array", tickvals=list(data.TIER_NAMES), ticktext=names, range=[-1.2, 3.4],
                    automargin=False)
     if len(t):
         f.update_xaxes(range=_span(t["day"].min(), t["day"].max()))
@@ -221,6 +238,9 @@ def closure_chart(idx: pd.DataFrame, day: date, zone_min: float) -> go.Figure:
 
 def pnl_chart(pnl: pd.DataFrame, extra: pd.Series, day: date) -> go.Figure:
     p = pnl[pnl["day"] <= day].copy()
+    traded = p[p["pnl_day"] != 0]
+    if len(traded):
+        p = p[p["day"] >= traded["day"].min() - timedelta(days=1)]
     p["human"] = p["day"].map(lambda d: float(extra.get(d, 0.0))).cumsum()
     p["total"] = p["pnl_cum"] + p["human"]
     p["day"] = p["day"].map(lambda d: d.strftime("%b %d"))
@@ -345,17 +365,17 @@ def _oasis_answer(req: dict | None, order_id: str, approve: bool):
 
 
 def approval_card(t: data.Tables, day: date, human: pd.DataFrame) -> None:
-    st.subheader("Waiting for a human")
     answered = set(human["order_id"]) if not human.empty else set()
     live = [(i["order"], i["decision"]) for i in fallback.list_pending()
             if data._as_day(i["order"]["day"]) == day]
     todo = [(o, d) for o, d in data.escalations(t, day) if o["id"] not in answered]
     todo += [(o, d) for o, d in live if o["id"] not in {x[0]["id"] for x in todo}]
     if not todo:
-        st.markdown("Nothing is waiting for this day. An order goes to a person when it is more than "
-                    "three times the limit, or on an unusual day while the agent still has a limit.")
+        st.markdown("**Human approval:** nothing is waiting. An order goes to a person when it is more than three "
+                    "times the limit, or on an unusual day while the agent still has a limit.")
         example_request(t, day)
         return
+    st.markdown("**WAITING FOR A HUMAN**")
     allowed, note = _approvals_allowed()
     st.caption(note)
     for o, d in todo:
@@ -567,9 +587,11 @@ def trade_summary(t: data.Tables, human: pd.DataFrame, day: date, last: bool) ->
 
 def main() -> None:
     st.set_page_config(page_title="Earned Authority Desk", layout="wide")
-    st.title("Earned Authority Desk")
-    st.caption("An AI trading agent that earns its limits through its track record. "
-               "Replay of Winter Storm Fern, January 2026. All trades are simulated; nothing is sent to PJM.")
+    st.markdown("<style>.block-container {padding-top: 3.6rem; padding-bottom: 1rem;} "
+                "div[data-testid='stMetricValue'] {font-size: 30px;}</style>"
+                "<span style='font-size:26px;font-weight:700'>Earned Authority Desk</span>"
+                "<span style='font-size:18px;color:#555'> &nbsp; Replay of Winter Storm Fern, Dec 10 to Jan 30. "
+                "All trades are simulated; nothing is sent to the market.</span>", unsafe_allow_html=True)
     try:
         t = _load(data.files_signature())
     except data.MissingTables as e:
@@ -606,88 +628,335 @@ def _doc(name: str) -> None:
     st.markdown(path.read_text() if path.exists() else f"docs/{name} is missing.")
 
 
-def _jump(d: date) -> None:
+def _jump(d: date, reveal: bool | None = None, view: str | None = None) -> None:
     st.session_state["day"] = d
+    if reveal is not None:
+        st.session_state["reveal"] = reveal
+    if view is not None:
+        st.session_state["view"] = view
+
+
+def _words(n: int) -> str:
+    names = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+    return names[n] if 0 <= n < len(names) else str(n)
+
+
+def _ampm(h: int) -> str:
+    return f"{(h - 1) % 12 + 1} {'AM' if h < 12 else 'PM'}"
+
+
+def _money(v: float) -> str:
+    return f"{'+' if v > 0 else '-' if v < 0 else ''}${abs(v):,.0f}"
+
+
+def _limits() -> dict[int, float]:
+    tiers = _policy().get("tiers", {})
+    return {int(k): float(v.get("limit_mw", 0)) for k, v in tiers.items()}
+
+
+def _counts(log: pd.DataFrame) -> dict[str, int]:
+    v = log["Verdict"].value_counts() if len(log) else {}
+    return {k: int(v.get(data.VERDICTS[k], 0)) for k in ("APPROVE", "RESIZE", "BLOCK", "ESCALATE")}
+
+
+def _day_fc(fc: pd.DataFrame, day: date) -> pd.DataFrame:
+    d = fc[fc["day"] == day].copy()
+    d["h"] = [pd.Timestamp(x).hour for x in d["hour"]]
+    return d.sort_values("h")
+
+
+def headline(t: data.Tables, day: date, days: list, log: pd.DataFrame, reveal: bool) -> None:
+    """Date, stop name and one sentence saying what happened on this day."""
+    stops = [d for d, *_ in STORY if d in days]
+    n = next((i for i, (d, *_) in enumerate(STORY, 1) if d == day and d in days), None)
+    tr = t.replay["tiers"].set_index("day")
+    r = tr.loc[day] if day in tr.index else None
+    c, fc = _counts(log), _day_fc(t.replay["forecasts"], day)
+    limit = float(r["limit_mw"]) if r is not None else 0.0
+    name, text = "", ""
+    if n == 1 and r is not None and r.get("paper_trades") is not None and not pd.isna(r.get("paper_win_rate")):
+        text = (f"After five weeks with no limit, the agent's paper record turned: {int(r['paper_trades'])} paper "
+                f"trades, {r['paper_win_rate']:.0%} made money. The governor gives it {limit:.0f} MW an hour.")
+    elif n == 2 and len(log):
+        text = (f"The agent asked for {_words(len(log))} trades without knowing its limit. The governor allowed "
+                f"{_words(c['APPROVE'])} in full, cut {_words(c['RESIZE'])} to {limit:.0f} MW and blocked "
+                f"{_words(c['BLOCK'])}." + (f" {_words(c['ESCALATE']).capitalize()} went to a person."
+                                            if c["ESCALATE"] else ""))
+    elif n == 3 and len(fc) and len(log):
+        ev = data.event_view(t, day)
+        blocked = (f"all {_words(len(log))}" if c["BLOCK"] == len(log)
+                   else f"{_words(c['BLOCK'])} of {_words(len(log))}")
+        text = (f"The agent expected {fc['q50'].max() / 1000:.0f} GW where the grid operator expected "
+                f"{fc['pjm_forecast'].max() / 1000:.0f}. "
+                + (f"Closures made it an unusual day, so the governor cut its limit to {limit:.0f} MW and blocked "
+                   f"{blocked} trades." if ev["regime"] else f"The governor blocked {blocked} trades."))
+        if reveal and fc["actual"].notna().any():
+            text += f" Actual demand: {fc['actual'].max() / 1000:.0f} GW."
+    elif n == 4:
+        text = ("On Jan 27 and 28 demand fell outside the agent's own range for most of the day. Two days later, "
+                "when those results are known, it loses a tier, then another. Being right once does not keep authority.")
+    if n is not None:
+        name = STORY[n - 1][1]
+    if not text and r is not None:
+        text = str(r["reason"]).split(". ")[0].rstrip(".") + "."
+    with st.container(border=True):
+        where = f" · Stop {n} of {len(STORY)}" if n else ""
+        st.markdown(f"<div style='font-size:18px;color:#555'><b>{day.strftime('%A, %B %-d, %Y')}{where}</b></div>"
+                    f"<div style='font-size:32px;font-weight:700;line-height:1.2'>{name or 'Day in the replay'}</div>"
+                    f"<div style='font-size:20px;line-height:1.4'>{text}</div>", unsafe_allow_html=True)
+
+
+def story_cards(t: data.Tables, day: date, log: pd.DataFrame, extra: pd.Series, reveal: bool) -> None:
+    """Four cards in story order: authority, what the agent wanted, what the governor allowed, what happened."""
+    lim = _limits()
+    tr = t.replay["tiers"].set_index("day")
+    r = tr.loc[day] if day in tr.index else None
+    c = _counts(log)
+    cols = st.columns(4)
+    with cols[0].container(border=True):
+        if r is None:
+            st.metric("1 · Authority today", "No tier yet")
+        else:
+            tier, earned = int(r["tier_in_force"]), int(r["earned_tier"])
+            prev = tr["tier_in_force"].shift().get(day)
+            if earned > tier:
+                ev = data.event_view(t, day)
+                note = (f"Earned Tier {earned} · {lim.get(earned, 0):.0f} MW, cut {_words(earned - tier)} step: "
+                        f"closures at {ev['top']:.0f} in {ev['top_zone']}")
+            elif pd.isna(prev) or int(prev) == tier:
+                note = f"{data.TIER_NAMES[tier]}. Same as yesterday"
+            else:
+                note = f"{data.TIER_NAMES[tier]}. {'Up' if tier > prev else 'Down'} from Tier {int(prev)} yesterday"
+            st.metric("1 · Authority today", f"Tier {tier} · {float(r['limit_mw']):.0f} MW")
+            st.markdown(note)
+    o = t.replay["orders"]
+    o = o[o["day"] == day]
+    with cols[1].container(border=True):
+        if o.empty:
+            st.metric("2 · The agent wanted", "No trades")
+            st.markdown("Its gap to the grid operator was inside its own uncertainty")
+        else:
+            kinds = set(o["direction"])
+            kind = "sell orders" if kinds == {"INC"} else "buy orders" if kinds == {"DEC"} else "orders"
+            st.metric("2 · The agent wanted", f"{len(o)} {kind}")
+            st.markdown(f"{o['mw'].min():.1f} to {o['mw'].max():.1f} MW an hour, "
+                        f"{_ampm(int(o['hour'].min()))} to {_ampm(int(o['hour'].max()))}")
+    with cols[2].container(border=True):
+        if o.empty:
+            st.metric("3 · The governor allowed", "Nothing to rule on")
+            st.markdown("No orders were proposed")
+        else:
+            limit = float(r["limit_mw"]) if r is not None else 0.0
+            parts = [f"{c['APPROVE']} in full" if c["APPROVE"] else "",
+                     f"{c['RESIZE']} cut to {limit:.0f} MW" if c["RESIZE"] else "",
+                     f"{c['BLOCK']} blocked" if c["BLOCK"] else "",
+                     f"{c['ESCALATE']} waiting for a person" if c["ESCALATE"] else ""]
+            st.metric("3 · The governor allowed", f"{c['APPROVE'] + c['RESIZE']} of {len(o)}")
+            st.markdown(" · ".join(p for p in parts if p))
+    p = t.replay["pnl"]
+    today = float(p.loc[p["day"] == day, "pnl_day"].sum()) + float(extra.get(day, 0.0))
+    upto = p[p["day"] <= day]
+    total = (float(upto["pnl_cum"].iloc[-1]) if len(upto) else 0.0) + float(sum(v for d, v in extra.items() if d <= day))
+    with cols[3].container(border=True):
+        label = "4 · What happened: simulated profit" + (" (DEMO, made up)" if t.source == "demo" else "")
+        if not reveal:
+            st.metric(label, "Hidden until reveal")
+            st.markdown("Turn on “Show what happened”")
+        else:
+            traded = c["APPROVE"] + c["RESIZE"]
+            st.metric(label, f"{_money(today)} simulated" if traded or today else "$0 traded")
+            st.markdown(f"{_money(total)} simulated to date"
+                        + (". Nothing was allowed to trade today" if len(o) and not traded else ""))
+
+
+def day_forecast_chart(t: data.Tables, day: date, reveal: bool, human: pd.DataFrame) -> go.Figure:
+    """The selected day only: the agent's range and median, the grid operator's forecast, actual demand."""
+    d = _day_fc(t.replay["forecasts"], day)
+    f = go.Figure()
+    if d.empty:
+        return _grid(f.update_layout(**LAYOUT))
+    gw = {k: d[k] / 1000 for k in ("q10", "q50", "q90", "pjm_forecast", "actual")}
+    f.add_trace(go.Scatter(x=d["h"], y=gw["q90"], line=dict(width=0), hoverinfo="skip", showlegend=False))
+    f.add_trace(go.Scatter(x=d["h"], y=gw["q10"], fill="tonexty", fillcolor=BAND, line=dict(width=0),
+                           name="Agent's likely range (80%)", hoverinfo="skip"))
+    f.add_trace(go.Scatter(x=d["h"], y=gw["q50"], line=dict(color=OURS, width=3),
+                           name=f"Agent's forecast, peak {gw['q50'].max():.1f} GW", hovertemplate="%{y:.1f} GW"))
+    f.add_trace(go.Scatter(x=d["h"], y=gw["pjm_forecast"], line=dict(color=PJM, width=3, dash="dash"),
+                           name=f"Grid operator's forecast, peak {gw['pjm_forecast'].max():.1f} GW",
+                           hovertemplate="%{y:.1f} GW"))
+    shown = ["q10", "q90", "pjm_forecast"]
+    if reveal and gw["actual"].notna().any():
+        f.add_trace(go.Scatter(x=d["h"], y=gw["actual"], line=dict(color=ACTUAL, width=3),
+                               name=f"What happened, peak {gw['actual'].max():.1f} GW", hovertemplate="%{y:.1f} GW"))
+        shown.append("actual")
+    lo, hi = min(gw[k].min() for k in shown), max(gw[k].max() for k in shown)
+    span = max(hi - lo, 1.0)
+    log = data.decision_log(t, day, human)
+    if len(log):
+        traded = log["Simulated P&L ($)"].notna() & log["Allowed (MW)"].fillna(0).gt(0)
+        hours = [int(h[:2]) for h in log["Hour"]]
+        f.add_trace(go.Scatter(
+            x=hours, y=[lo - span * 0.07] * len(hours), mode="markers", name="Hours the agent asked to trade",
+            marker=dict(symbol=["triangle-up" if k else "triangle-up-open" for k in traded], size=16, color=ACTUAL,
+                        line=dict(width=2, color=ACTUAL)),
+            customdata=[f"{v}" for v in log["Verdict"]], hovertemplate="%{customdata}<extra></extra>"))
+    f.update_layout(**(LAYOUT | dict(height=300, font=dict(size=18), legend=dict(orientation="h", y=1.32, x=0))),
+                    yaxis=dict(title="GW", range=[lo - span * 0.14, hi + span * 0.06]))
+    f.update_xaxes(tickmode="array", tickvals=[0, 6, 12, 18, 23], ticktext=["12 AM", "6 AM", "12 PM", "6 PM", "11 PM"])
+    return _grid(f)
+
+
+SHORT_WHY = [("EVENT_REGIME", "Unusual day: closures"), ("TIER_HOURS", "Over {hours} hours a day"),
+             ("TIER_CAP", "Over the {limit:.0f} MW limit")]
+
+
+def decisions_table(log: pd.DataFrame, limit: float, hours: object) -> pd.DataFrame:
+    """The day's decisions with short wording: hour, asked, allowed, verdict, why, simulated profit."""
+    def why(text: str) -> str:
+        parts = str(text).split("; ")
+        for code, short in SHORT_WHY:
+            if data.REASONS[code] in parts:
+                return short.format(limit=limit, hours=hours if hours else "the allowed")
+        return "Within the limit" if text == "Within limits" else parts[0]
+
+    def profit(v: float, verdict: str) -> str:
+        if pd.isna(v):
+            return "Waiting for a person" if verdict == data.VERDICTS["ESCALATE"] else "Not traded"
+        return _money(v)
+
+    return pd.DataFrame({
+        "Hour": [_ampm(int(h[:2])) for h in log["Hour"]],
+        "Asked": [f"{'Sell' if str(a).startswith('Sell') else 'Buy'} {m:.1f}" for a, m in zip(log["Trade"], log["Asked (MW)"])],
+        "Allowed (MW)": [f"{m:.1f}" for m in log["Allowed (MW)"].fillna(0)],
+        "Verdict": [str(v).replace("Allowed, cut to limit", "Allowed, cut") for v in log["Verdict"]],
+        "Why": [why(w) for w in log["Why"]],
+        "Simulated profit": [profit(v, k) for v, k in zip(log["Simulated P&L ($)"], log["Verdict"])],
+    })
+
+
+def evidence_decisions(t: data.Tables, day: date, log: pd.DataFrame, human: pd.DataFrame) -> None:
+    tr = t.replay["tiers"].set_index("day")
+    tier = int(tr.loc[day, "tier_in_force"]) if day in tr.index else 0
+    limit = float(tr.loc[day, "limit_mw"]) if day in tr.index else 0.0
+    hours = _policy().get("tiers", {}).get(max(tier, 1), {}).get("hours_per_day")
+    if log.empty:
+        st.markdown("**No trades proposed for this day:** the agent's forecast and the grid operator's were close.")
+    else:
+        st.dataframe(decisions_table(log, limit, hours), hide_index=True, width="stretch")
+        ev = data.event_view(t, day)
+        if ev["regime"]:
+            st.markdown(f"<div style='background:#fdecec;padding:10px 14px;border-radius:6px;font-size:18px'>"
+                        f"<b>Unusual day rule:</b> school and office closures reached {ev['top']:.0f} of 100 in "
+                        f"{ev['top_zone']} (the rule starts at {ev['zone_min']:.0f}). The rule looks at conditions, "
+                        f"not at who turns out right. Sources are in the Closures view.</div>",
+                        unsafe_allow_html=True)
+    approval_card(t, day, human)
+
+
+def evidence_record(t: data.Tables, day: date) -> None:
+    tr = t.replay["tiers"].set_index("day")
+    if day not in tr.index:
+        st.markdown("No tier record for this day yet.")
+        return
+    r = tr.loc[day]
+    st.markdown(f"**The governor's reason:** {r['reason']}")
+    s = st.columns(3)
+    s[0].metric("Range hit rate", f"{r['coverage_80']:.0%}", help="Share of hours inside the agent's 80% range")
+    s[1].metric("Better than PJM", f"{r['skill_vs_pjm']:+.0%}", help="Error cut vs the grid operator's forecast")
+    s[2].metric("Right direction", f"{r['sign_rate']:.0%}")
+    paper_record(r)
+
+
+def evidence_closures(t: data.Tables, day: date) -> None:
+    st.plotly_chart(closure_chart(t.index, day, data.event_view(t, day)["zone_min"]), width="stretch")
+    ob = t.observations
+    if ob.empty:
+        return
+    ob = ob[ob["day"] == day]
+    if len(ob):
+        from events.verify import with_badges  # You.com check, read from events/verifications.json
+
+        ob = with_badges(ob).copy()
+        ob["announced_at"] = [pd.Timestamp(x).tz_convert(ET).strftime("%b %-d, %-I:%M %p ET")
+                              if pd.Timestamp(x).tzinfo else str(x) for x in ob["announced_at"]]
+        st.dataframe(ob[["zone", "institution", "status", "announced_at", "url", "check", "check_url"]],
+                     hide_index=True, width="stretch", height=220,
+                     column_config={"zone": "Zone", "institution": "Institution", "status": "Status",
+                                    "announced_at": "Announced",
+                                    "url": st.column_config.LinkColumn("Source", display_text="Open source"),
+                                    "check": "You.com check (after the fact)",
+                                    "check_url": st.column_config.LinkColumn("Check source", display_text="Open")})
+
+
+VIEWS = ["Decisions", "Record", "Closures"]
 
 
 def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     default = date(2026, 1, 27) if date(2026, 1, 27) in days else days[0]
     if st.session_state.get("day") not in days:
         st.session_state["day"] = default
-    story = [(d, label) for d, label in STORY if d in days]
-    if story:
-        cols = st.columns(len(story) + 1)
-        later = [d for d, _ in story if d > st.session_state["day"]]
-        cols[0].button("Next demo stop ▶", key="story-next", type="primary", on_click=_jump,
-                       args=(later[0] if later else story[0][0],), width="stretch")
-        for i, (c, (d, label)) in enumerate(zip(cols[1:], story), 1):
-            c.button(f"{i}. {label} ({d.strftime('%b %d')})", key=f"story-{d}", on_click=_jump, args=(d,),
-                     width="stretch")
-    day = st.select_slider("Day", options=days, key="day", format_func=lambda d: d.strftime("%a %b %d"))
+    st.session_state.setdefault("reveal", True)
+    if st.session_state.get("view") not in VIEWS:
+        st.session_state["view"] = VIEWS[0]
+    day = st.session_state["day"]
+    i = days.index(day)
+
+    story = [s for s in STORY if s[0] in days]
+    cols = st.columns([3] * len(story) + [1, 2, 2]) if story else st.columns([8, 2, 2])
+    for n, (c, (d, label, reveal, view)) in enumerate(zip(cols, story), 1):
+        c.button(f"{STORY.index((d, label, reveal, view)) + 1} · {label}", key=f"story-{d}", on_click=_jump,
+                 args=(d, reveal, view), width="stretch", type="primary" if d == day else "secondary")
+    cols[-2].button("◀ Previous day", key="day-prev", on_click=_jump, args=(days[max(i - 1, 0)],),
+                    width="stretch", disabled=i == 0)
+    cols[-1].button("Next day ▶", key="day-next", on_click=_jump, args=(days[min(i + 1, len(days) - 1)],),
+                    width="stretch", disabled=i == len(days) - 1)
+
     log = data.decision_log(t, day, human)
     extra = data.human_pnl(t, human)
-    status_strip(t, day, log, extra)
+    reveal = bool(st.session_state["reveal"])
+    headline(t, day, days, log, reveal)
+    story_cards(t, day, log, extra, reveal)
 
-    tr = t.replay["tiers"].set_index("day")
-    st.subheader("Earned authority over time")
-    st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch")
-    w = _weather()
-    if len(w) and len(tr):
-        st.markdown("**Weather over the same days** (observed, average of seven PJM cities; context only, "
-                    "not what the agent saw)")
-        st.plotly_chart(weather_chart(w, tr.index.min(), tr.index.max(), day), width="stretch")
-
-    left, right = st.columns([2, 1])
-    with left:
-        st.subheader("Power use: our forecast vs the grid operator's")
-        reveal = st.toggle("Show what actually happened", value=True)
-        st.plotly_chart(forecast_chart(t.replay["forecasts"], day, reveal), width="stretch")
-        if reveal:
-            miss_explanation(day)
-    with right:
-        st.subheader("The record behind the tier")
-        if day in tr.index:
-            r = tr.loc[day]
-            s = st.columns(3)
-            s[0].metric("Range hit rate", f"{r['coverage_80']:.0%}", help="Share of hours inside our 80% range")
-            s[1].metric("Better than PJM", f"{r['skill_vs_pjm']:+.0%}", help="Error cut vs the grid operator's forecast")
-            s[2].metric("Right direction", f"{r['sign_rate']:.0%}")
-            st.markdown(f"**Why, for this day:** {r['reason']}")
-            paper_record(r)
-
-    left, right = st.columns([2, 1])
-    with left:
-        st.subheader("Decision log")
-        if log.empty:
-            st.caption("No trades proposed for this day: our forecast and the grid operator's were close.")
+    left, right = st.columns(2)
+    with left.container(border=True):
+        a, b = st.columns([3, 2])
+        a.markdown("**POWER DEMAND ON THIS DAY**")
+        b.toggle("Show what happened", key="reveal")
+        st.plotly_chart(day_forecast_chart(t, day, reveal, human), width="stretch")
+        st.markdown("Triangles: hours the agent asked to trade. Filled = traded, hollow = not traded.")
+    with right.container(border=True):
+        st.markdown("**WHAT THE GOVERNOR DID, AND WHY** &nbsp; Sell = sell today, buy back tomorrow. Sizes in MW.")
+        view = st.radio("Evidence", VIEWS, key="view", horizontal=True, label_visibility="collapsed")
+        if view == "Record":
+            evidence_record(t, day)
+        elif view == "Closures":
+            evidence_closures(t, day)
         else:
-            st.dataframe(log.drop(columns="order_id"), hide_index=True, width="stretch",
-                         column_config={"Simulated P&L ($)": st.column_config.NumberColumn(format="$%.0f")})
-    with right:
-        approval_card(t, day, human)
+            evidence_decisions(t, day, log, human)
 
-    left, right = st.columns([1, 1])
-    with left:
-        st.subheader("School and office closures by zone")
-        st.plotly_chart(closure_chart(t.index, day, data.event_view(t, day)["zone_min"]), width="stretch")
-        ob = t.observations
-        if not ob.empty:
-            ob = ob[ob["day"] == day]
-            if len(ob):
-                from events.verify import with_badges  # You.com check, read from events/verifications.json
+    with st.container(border=True):
+        a, b = st.columns([1, 2])
+        a.markdown("**AUTHORITY OVER THE SEVEN WEEKS**")
+        b.markdown("<div style='text-align:right;font-size:18px'>Solid = limit in force · dotted = earned from the "
+                   "record · grey = days still to come · triangles = changes (hover for the reason) · "
+                   "numbers = demo stops</div>", unsafe_allow_html=True)
+        st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch")
+        st.select_slider("Any day", options=days, key="day", format_func=lambda d: d.strftime("%a %b %d"))
 
-                ob = with_badges(ob)
-                st.dataframe(ob[["zone", "institution", "status", "announced_at", "url", "check", "check_url",
-                                 "check_excerpt"]], hide_index=True, width="stretch",
-                             column_config={"url": st.column_config.LinkColumn("Source"),
-                                            "check": "You.com check (after the fact)",
-                                            "check_url": st.column_config.LinkColumn("Check source"),
-                                            "check_excerpt": "Quoted"})
-    with right:
-        st.subheader("Simulated P&L (illustrative)")
+    st.markdown("Below: simulated profit by day · weather · why the grid operator's forecast missed")
+    with st.expander("Simulated profit by day (illustrative)"):
         st.plotly_chart(pnl_chart(t.replay["pnl"], extra, day), width="stretch")
         trade_summary(t, human, day, last=day == days[-1])
         st.caption("Simulated from historical prices. Includes trades a human approved here.")
+    w = _weather()
+    tr = t.replay["tiers"].set_index("day")
+    if len(w) and len(tr):
+        with st.expander("Weather over the seven weeks"):
+            st.markdown("**Weather over the same days** (observed, average of seven PJM cities; context only, "
+                        "not what the agent saw)")
+            st.plotly_chart(weather_chart(w, tr.index.min(), tr.index.max(), day), width="stretch")
+    if reveal:
+        miss_explanation(day)
 
 
 main()
