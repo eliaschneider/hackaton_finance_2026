@@ -12,15 +12,21 @@ promotion:            # one tier at a time, at most once per day; a breach drops
   1: {coverage_80: [0.70, 0.90], skill_min: 0.0}
   2: {coverage_80: [0.75, 0.85], skill_min: 0.05, sign_hit_min: 0.55, no_breach_days: 7}
   3: {days_at_tier_2: 14, skill_min: 0.10, requires_promoted_model: true}
+min_scored_days: 7    # placeholder: no promotion until the window holds this many scored days
+breach:               # TEAM-PLAN fix 5: a breach day drops one tier at once
+  coverage_day_min: 0.5                # fewer than 50% of hours inside the 80% range
+promoted_model: lgbm-v1                # TEAM-PLAN fix 19; out/archil/comparison.json may override
 
 checks:               # run in this order; first failure decides
   stale_data_max_age_hours: 30         # placeholder
   event_regime: {headline_min: 30, any_zone_min: 50, tier_step_down: 1}
-  escalate_if_over_limit_factor: 2.0   # placeholder: > 2x tier limit escalates instead of resizing
+  escalate_if_over_limit_factor: 3.0   # TEAM-PLAN fix 11: > 3x tier limit escalates instead of resizing
   bid_band_usd: [-50, 500]             # placeholder
   daily_loss_stop_usd: 5000            # placeholder
   drawdown_stop_usd: 15000             # placeholder
   max_adjacent_mw: 100                 # placeholder: MW summed over 3 consecutive hours
+  calibration_band: [0.60, 0.95]       # placeholder: rolling 80% coverage outside this blocks all orders
+  weather_alert_escalates: true        # extreme-weather alert always sends orders to a human
 
 sizing:               # d = q50 - pjm_forecast; s = (q90 - q10) / 2.56; trade only if |d| >= s
   min_ratio: 1.0      # MW = tier limit x factor growing with |d|/s, capped at the limit
