@@ -5,10 +5,13 @@ Freeze the data snapshot, run each model's backtest on its own fork of it, colle
     python -m archil_runner.run_forks --backend auto      # Archil if ARCHIL_API_KEY works, else local
     python -m archil_runner.run_forks --backend local     # same comparison, no Archil
     python -m archil_runner.run_forks --probe             # Archil hello-world only
+    python -m archil_runner.upload                        # upload step alone (run_forks does it too)
 
 Archil route (archil SDK 0.26; run against the live service on Dec 5, 2026, results identical
-to the local run): create one sandbox, upload the code and the parquet,
-install dependencies, pause it. The pause gives the checkpoint that is the frozen snapshot.
+to the local run): upload the parquet and the code to the Archil disk `ead-snapshot` and verify
+the hashes (archil_runner.upload), create one sandbox with that disk mounted read-only at /data,
+copy the files in, install dependencies, pause it. If disk staging fails, the files are sent
+straight to the sandbox as in the first live run (set ARCHIL_REQUIRE_DISK=1 to fail instead). The pause gives the checkpoint that is the frozen snapshot.
 Each model then gets `sandbox.fork()` of that checkpoint, runs the backtest command there, and
 its results.json is downloaded. compare.py turns the results into out/archil/comparison.json.
 """
@@ -65,6 +68,8 @@ class Snapshot:
     bytes: int
     checkpoint: str = ""
     sandbox_id: str = ""
+    disk_id: str = ""     # Archil disk the snapshot was uploaded to (archil_runner.upload)
+    staged_from: str = ""  # "disk" (mounted read-only) or "upload" (sent straight to the sandbox)
 
 
 class Backend(Protocol):
@@ -134,13 +139,33 @@ class LocalBackend:
         shutil.rmtree(self._tmp, ignore_errors=True)
 
 
+def _no_cache(t: tarfile.TarInfo) -> tarfile.TarInfo | None:
+    if "__pycache__" in t.name:
+        return None
+    t.mtime, t.uid, t.gid, t.uname, t.gname = 0, 0, 0, "", ""  # same code -> same hash, so re-uploads are skipped
+    return t
+
+
+def _add_code(tar: tarfile.TarFile) -> None:
+    for d in BUNDLE_DIRS:
+        for f in sorted((REPO / d).rglob("*")):
+            if f.is_file():
+                tar.add(f, arcname=str(f.relative_to(REPO)), filter=_no_cache)
+    for f in BUNDLE_FILES:
+        tar.add(REPO / f, arcname=f, filter=_no_cache)
+
+
+def make_code_bundle(dest: Path) -> Path:
+    """Code the backtest imports, as one tarball (uncompressed, so its hash depends on content only)."""
+    with tarfile.open(dest, "w") as tar:
+        _add_code(tar)
+    return dest
+
+
 def make_bundle(data: Path, dest: Path) -> Path:
-    """Code the backtest imports plus the snapshot, as one tarball to upload."""
+    """Code plus the snapshot, as one tarball to upload straight to a sandbox."""
     with tarfile.open(dest, "w:gz") as tar:
-        for d in BUNDLE_DIRS:
-            tar.add(REPO / d, arcname=d, filter=lambda t: None if "__pycache__" in t.name else t)
-        for f in BUNDLE_FILES:
-            tar.add(REPO / f, arcname=f)
+        _add_code(tar)
         tar.add(data, arcname=f"snapshot/{data.name}")
     return dest
 
@@ -157,28 +182,59 @@ class ArchilBackend:
         self._archil, self._keep, self._live = archil, keep, []
         self._base = None
 
-    def _exec(self, sb, cmd: str, timeout: int = CMD_TIMEOUT_S) -> str:
-        r = sb.exec(cmd, cwd=REMOTE_ROOT, timeout_seconds=timeout)
+    def _exec(self, sb, cmd: str, timeout: int = CMD_TIMEOUT_S, cwd: str = REMOTE_ROOT) -> str:
+        r = sb.exec(cmd, cwd=cwd, timeout_seconds=timeout)
         if r.status != "completed" or r.exit_code != 0:
             raise RuntimeError(f"archil exec failed ({r.status}, exit {r.exit_code}): {cmd}\n{r.stderr[-800:]}")
         return r.stdout
 
-    def freeze(self, data: Path) -> Snapshot:
+    def _new_sandbox(self, mounts=None):
         sb = self._archil.create_sandbox(
             name="ead-snapshot", base_image=os.environ.get("ARCHIL_BASE_IMAGE", "python:3.11"),
-            labels={"project": "earned-authority-desk", "role": "snapshot"}, max_ttl_seconds=1800)
+            labels={"project": "earned-authority-desk", "role": "snapshot"}, max_ttl_seconds=3600,
+            mounts=mounts)
         self._live.append(sb)
+        return sb
+
+    def _stage_from_disk(self, data: Path) -> tuple[object, str]:
+        """Upload step (archil_runner.upload), then mount that disk read-only at /data and copy in."""
+        from archil import SandboxMountSpec
+
+        from archil_runner.upload import BUNDLE_KEY, snapshot_key, upload
+
+        rec = upload(data, archil=self._archil)
+        print(f"upload: disk {rec['disk_id']} {'uploaded' if rec['uploaded'] else 'already current'}, verified")
+        sb = self._new_sandbox(mounts=[SandboxMountSpec(disk=rec["disk_id"], path="/data", read_only=True)])
+        self._exec(sb, f"mkdir -p {REMOTE_ROOT}/out {REMOTE_ROOT}/snapshot && cd {REMOTE_ROOT} "
+                       f"&& cp /data/{snapshot_key(data)} snapshot/ && tar xf /data/{BUNDLE_KEY}", cwd="/")
+        return sb, rec["disk_id"]
+
+    def _stage_by_upload(self, data: Path):
+        """Route used in the first live run: send code and data straight to the sandbox."""
+        sb = self._new_sandbox()
         with tempfile.TemporaryDirectory() as tmp:
             bundle = make_bundle(data, Path(tmp) / "bundle.tgz")
             sb.exec(f"mkdir -p {REMOTE_ROOT}/out")
             sb.files.upload_file(bundle, f"{REMOTE_ROOT}/bundle.tgz")
-        self._exec(sb, f"tar xzf bundle.tgz && rm bundle.tgz && pip install -q {PIP_DEPS}")
+        self._exec(sb, "tar xzf bundle.tgz && rm bundle.tgz")
+        return sb
+
+    def freeze(self, data: Path) -> Snapshot:
+        try:
+            sb, disk_id, staged = *self._stage_from_disk(data), "disk"
+        except Exception as e:
+            if os.environ.get("ARCHIL_REQUIRE_DISK"):
+                raise
+            print(f"warning: disk staging failed ({type(e).__name__}: {e}); sending files to the sandbox instead",
+                  file=sys.stderr)
+            sb, disk_id, staged = self._stage_by_upload(data), "", "upload"
+        self._exec(sb, f"pip install -q {PIP_DEPS}")
         digest = self._exec(sb, f"sha256sum snapshot/{data.name}").split()[0]
         if digest != sha256(data):
             raise RuntimeError("snapshot in the sandbox does not match the local file")
         self._base = sb = sb.pause()  # pause returns the checkpoint that forks start from
         return Snapshot(path=str(data), sha256=digest, bytes=data.stat().st_size,
-                        checkpoint=sb.checkpoint or "", sandbox_id=sb.id)
+                        checkpoint=sb.checkpoint or "", sandbox_id=sb.id, disk_id=disk_id, staged_from=staged)
 
     def run_fork(self, model: str, snap: Snapshot, out_dir: Path) -> ForkRun:
         t0 = time.monotonic()

@@ -21,7 +21,7 @@ Acceptance for the demo:
 |---|---|
 | A1 to A5: data, model, scoring and backtest, governor and tiers, replay | Done |
 | B1 MongoDB seed, B2 closure index, B4 You.com, B6 dashboard | Done |
-| B3 Archil | Runner and gate built; committed comparison is the **local** fallback |
+| B3 Archil | Runner and gate built; first live fork run worked. **New step: upload the data snapshot to an Archil disk** (`python -m archil_runner.upload`) before the fork run |
 | B5 Approval | Dashboard button works; **Oasis untested** |
 | B7 Cognee | Cut |
 
@@ -30,7 +30,7 @@ Remaining, in order:
 | Task | Owner | Decide by (ET) | Brief |
 |---|---|---|---|
 | **C2 Real Oasis approval**: probe, one live approval in the app, capture on video | Elia | **2:30 PM**, else dashboard button | [tasks/C2-real-oasis.md](tasks/C2-real-oasis.md) |
-| **C1 Real Archil fork run**: probe, `--backend archil`, replace `out/archil/comparison.json`, capture console | Elia | **2:45 PM**, else keep local record | [tasks/C1-real-archil.md](tasks/C1-real-archil.md) |
+| **C1 Real Archil fork run**, in this order: **1. upload** data and code to the Archil disk `ead-snapshot` and verify (`python -m archil_runner.upload --exec-check`), **2. probe** (`--probe`), **3. fork run** (`--backend archil --keep`, forks start from the uploaded disk), replace `out/archil/comparison.json`, capture console | Elia | **2:45 PM**, else keep local record | [tasks/C1-real-archil.md](tasks/C1-real-archil.md) |
 | Update README sponsor rows to match what actually ran | whoever finishes C1/C2 | 3:15 PM | README "Sponsor tools" |
 | Dashboard chart opens on the storm week, not the December warm-up | B | 3:15 PM | `app/dashboard.py` |
 | Record video (walkthrough in [docs/walkthrough.md](docs/walkthrough.md)), submit | both | 3:40 to 4:25 PM | |
@@ -124,7 +124,7 @@ Never cut: governor, tier logic, one model comparison, one human approval.
 
 - Model may show no skill vs PJM → agent stays at low tier; demo shows governor withholding authority.
 - Oasis may not let an outside agent message a human → fallback button.
-- Archil setup time; free plan is 1 hour of sandbox compute per month.
+- Archil setup time. We have 24 hours of unlimited Archil access for the event, so the free-plan 1-hour compute limit no longer applies; the 5-minute limit per command still does.
 - Exact gridstatus calls for PJM forecast history; PJM API key needed.
 - Closure dates in seed data come from search excerpts; recheck each.
 - `policy.yaml` placeholders (stale data, bid band, loss stops, adjacent MW, approval timeout) need real values.
