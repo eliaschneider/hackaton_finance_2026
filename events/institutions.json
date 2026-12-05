@@ -1,0 +1,27 @@
+{
+  "_note": "Tracked institutions per zone. The closure index denominator is every tracked institution in the zone; an institution with no observation for a day counts as open. Headcounts are rough public figures (enrollment plus staff for school districts, employees for governments) and are NOT verified. Federal and Maryland state headcounts are split across zones by rough share.",
+  "institutions": [
+    {"zone": "DOM", "institution": "Federal offices, DC area (Virginia share)", "headcount": 150000, "headcount_verified": false},
+    {"zone": "DOM", "institution": "Fairfax County Public Schools", "headcount": 206000, "headcount_verified": false},
+    {"zone": "DOM", "institution": "Loudoun County Public Schools", "headcount": 94000, "headcount_verified": false},
+    {"zone": "DOM", "institution": "Prince William County Public Schools", "headcount": 102000, "headcount_verified": false},
+    {"zone": "DOM", "institution": "Virginia state offices (Northern Virginia share)", "headcount": 20000, "headcount_verified": false},
+
+    {"zone": "PEPCO", "institution": "Federal offices, DC area (DC and Maryland share)", "headcount": 220000, "headcount_verified": false},
+    {"zone": "PEPCO", "institution": "Montgomery County Public Schools", "headcount": 184000, "headcount_verified": false},
+    {"zone": "PEPCO", "institution": "Prince George's County Public Schools", "headcount": 151000, "headcount_verified": false},
+    {"zone": "PEPCO", "institution": "DC Public Schools", "headcount": 58000, "headcount_verified": false},
+    {"zone": "PEPCO", "institution": "DC government offices", "headcount": 38000, "headcount_verified": false},
+    {"zone": "PEPCO", "institution": "Maryland state offices (Pepco share)", "headcount": 10000, "headcount_verified": false},
+
+    {"zone": "BGE", "institution": "Baltimore City Public Schools", "headcount": 85000, "headcount_verified": false},
+    {"zone": "BGE", "institution": "Baltimore County Public Schools", "headcount": 130000, "headcount_verified": false},
+    {"zone": "BGE", "institution": "Maryland state offices (BGE share)", "headcount": 30000, "headcount_verified": false},
+
+    {"zone": "PECO", "institution": "School District of Philadelphia", "headcount": 217000, "headcount_verified": false},
+    {"zone": "DUQ", "institution": "Pittsburgh Public Schools", "headcount": 23000, "headcount_verified": false},
+    {"zone": "AEP", "institution": "Columbus City Schools", "headcount": 53000, "headcount_verified": false},
+    {"zone": "DEOK", "institution": "Cincinnati Public Schools", "headcount": 40000, "headcount_verified": false},
+    {"zone": "COMED", "institution": "Chicago Public Schools", "headcount": 360000, "headcount_verified": false}
+  ]
+}
