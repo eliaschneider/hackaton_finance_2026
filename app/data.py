@@ -32,7 +32,7 @@ ACTIONS = {"INC": "Sell today, buy back tomorrow", "DEC": "Buy today, sell back 
 ACTION_WHY = {"INC": "we expect less power use than the grid operator does",
               "DEC": "we expect more power use than the grid operator does"}
 
-VERDICTS = {"APPROVE": "✅ Allowed", "RESIZE": "✂️ Cut to limit", "BLOCK": "⛔ Blocked",
+VERDICTS = {"APPROVE": "✅ Allowed", "RESIZE": "✅ Allowed, cut to limit", "BLOCK": "⛔ Blocked",
             "ESCALATE": "🙋 Needs a human"}
 
 REASONS = {
