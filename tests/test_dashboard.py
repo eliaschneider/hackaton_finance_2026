@@ -246,3 +246,16 @@ def test_demo_week_without_paper_fields_still_renders(demo):
     assert at.select_slider[0].value == date(2026, 1, 30)
     [b for b in at.button if b.key == "story-next"][0].click().run()  # wraps to the first stop
     assert at.select_slider[0].value == date(2026, 1, 25)
+
+
+def test_committed_index_is_used_not_the_seed_fallback(monkeypatch):
+    # out/index/ is part of the committed demo snapshot, so a fresh clone (and the Archil-hosted
+    # copy) reads the exported index and shows no "computed from the local seed" note.
+    idx = ROOT / "out" / "index"
+    assert (idx / "index.parquet").exists() and (idx / "observations.parquet").exists()
+    monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
+    monkeypatch.setenv("INDEX_DIR", str(idx))
+    t = data.load()
+    assert t.index_source == "index" and not any("local seed" in n for n in t.notes)
+    days = set(map(str, t.index["day"]))
+    assert {"2026-01-22", "2026-01-27", "2026-01-30"} <= days
