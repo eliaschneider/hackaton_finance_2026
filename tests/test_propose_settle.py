@@ -55,3 +55,8 @@ def test_pnl_rows_ignore_pending_and_track_drawdown():
     c = settle(o2, _dec(o2, "APPROVE", 5.0), 100.0, 160.0)           # -300 on the 28th
     rows = pnl_rows([a, b, c], [date(2026, 1, 26), date(2026, 1, 27), date(2026, 1, 28)])
     assert [(r.pnl_day, r.pnl_cum, r.drawdown) for r in rows] == [(0.0, 0.0, 0.0), (500.0, 500.0, 0.0), (-300.0, 200.0, 300.0)]
+
+
+def test_cost_is_charged_per_mw_on_both_directions():
+    assert pnl(Direction.INC, 5, 200.0, 150.0, cost=3.0) == 235.0
+    assert pnl(Direction.DEC, 5, 200.0, 150.0, cost=3.0) == -265.0

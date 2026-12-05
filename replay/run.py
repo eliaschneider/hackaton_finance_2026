@@ -27,6 +27,7 @@ from forecast.score import day_scores
 from governor import checks, tiers
 from governor import log as audit
 from governor.types import DayScore, GovernorState, TierState
+from replay.settle import pnl as pnl_per_mw
 from replay.settle import pnl_rows, settle
 
 ET = ZoneInfo(MARKET_TZ)
@@ -90,6 +91,7 @@ def run(
     index = {(r.day, r.zone): r for r in index_rows}
     champion = promoted_model(policy)
     stop = policy["checks"]["daily_loss_stop_usd"]
+    cost = float(policy.get("costs", {}).get("uplift_usd_per_mwh", 0.0))
 
     state = TierState()
     orders_out: list[Order] = []
@@ -123,18 +125,23 @@ def run(
         orders = propose(rows, policy)
         decisions = checks.evaluate_day(orders, gstate, policy)
         day_pnl = 0.0
+        paper = []                                                   # every proposal at 1 MW, whatever the verdict
         for o, dec in zip(orders, decisions):
             if audit_path:
                 audit.append(audit_path, o, dec, gstate)
             da, rt = px.get(datetime.combine(d, time(o.hour)), (float("nan"), float("nan")))
-            s = settle(o, dec, da, rt)
+            s = settle(o, dec, da, rt, cost)
             if s:
                 settlements.append(s)
                 day_pnl += s.pnl if s.status.value == "FILLED" else 0.0
+            if da == da and rt == rt:
+                paper.append(pnl_per_mw(o.direction, 1.0, da, rt, cost))
         orders_out += orders
         decisions_out += decisions
-        if day_pnl <= -stop and d in scores:                         # becomes visible to the tier two days later
-            scores[d] = dataclasses.replace(scores[d], loss_stop_hit=True)
+        if d in scores:                                              # becomes visible to the tier two days later
+            scores[d] = dataclasses.replace(
+                scores[d], loss_stop_hit=day_pnl <= -stop,
+                paper_n=len(paper), paper_wins=sum(x > 0 for x in paper), paper_pnl=round(sum(paper), 2))
 
     return {
         "forecasts": [r for d in days for r in sorted(by_day.get(d, []), key=lambda r: r.hour)],

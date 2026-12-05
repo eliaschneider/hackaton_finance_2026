@@ -22,6 +22,9 @@ def window_stats(scores: list[DayScore]) -> dict:
         "skill_vs_pjm": 1 - sum(s.abs_err_ours for s in scores) / pjm if pjm else None,
         "sign_rate": sum(s.sign_hits for s in scores) / sign_n if sign_n else None,
         "n_days": len(scores),
+        "paper_trades": (pn := sum(s.paper_n for s in scores)),
+        "paper_win_rate": sum(s.paper_wins for s in scores) / pn if pn else None,
+        "paper_pnl_per_mw": sum(s.paper_pnl for s in scores) if pn else None,
     }
 
 
@@ -49,6 +52,8 @@ def _failures(tier: int, stats: dict, recent_breach: bool, days_at_tier: int, mo
             fails.append(f"coverage {_pct(cov)} outside {lo:.0%}-{hi:.0%}")
     if skill is None or skill < p[tier]["skill_min"]:
         fails.append(f"skill {_pct(skill)} against PJM below {p[tier]['skill_min']:.0%}")
+    if tier in (1, 2) and "paper_trades_min" in p[tier]:
+        fails += _paper_failures(p[tier], stats)
     if tier == 2:
         if sign is None or sign < p[2]["sign_hit_min"]:
             fails.append(f"direction right {_pct(sign)} of the time, below {p[2]['sign_hit_min']:.0%}")
@@ -63,8 +68,29 @@ def _failures(tier: int, stats: dict, recent_breach: bool, days_at_tier: int, mo
     return fails
 
 
+def _paper_failures(rule: dict, stats: dict) -> list[str]:
+    """The price record: paper trades must be enough in number, win often enough and make money after costs."""
+    n, win, pnl = stats["paper_trades"], stats["paper_win_rate"], stats["paper_pnl_per_mw"]
+    if n < rule["paper_trades_min"]:
+        return [f"only {n} of {rule['paper_trades_min']} paper trades needed"]
+    fails = []
+    if win < rule["paper_win_min"]:
+        fails.append(f"paper trades right {_pct(win)} of the time, below {rule['paper_win_min']:.0%}")
+    if pnl <= rule["paper_pnl_min"]:
+        fails.append(f"paper trades lost ${-pnl:,.0f} per MW after costs")
+    return fails
+
+
+def _paper_text(stats: dict) -> str:
+    if not stats["paper_trades"]:
+        return "no paper trades yet"
+    pnl = stats["paper_pnl_per_mw"]
+    return (f"{stats['paper_trades']} paper trades, {_pct(stats['paper_win_rate'])} right, "
+            f"{'+' if pnl >= 0 else '-'}${abs(pnl):,.0f} per MW after costs")
+
+
 def _summary(tier: int, stats: dict, policy: dict, promoted: bool = False) -> str:
-    parts = [f"coverage {_pct(stats['coverage_80'])}", f"skill {_pct(stats['skill_vs_pjm'])} against PJM"]
+    parts = [f"coverage {_pct(stats['coverage_80'])}", f"skill {_pct(stats['skill_vs_pjm'])} against PJM", _paper_text(stats)]
     if tier >= 2:
         parts.append(f"direction right {_pct(stats['sign_rate'])}")
         if promoted:
@@ -113,5 +139,6 @@ def step(state: TierState, scores_by_day: dict[date, DayScore], day: date, polic
                           breach_days=breach_days)
     row = TierRow(day=day, earned_tier=new, tier_in_force=new, limit_mw=float(policy["tiers"][new]["limit_mw"]),
                   coverage_80=stats["coverage_80"], skill_vs_pjm=stats["skill_vs_pjm"], sign_rate=stats["sign_rate"],
-                  breach=breach_now, reason=reason)
+                  breach=breach_now, reason=reason, paper_trades=stats["paper_trades"],
+                  paper_win_rate=stats["paper_win_rate"], paper_pnl_per_mw=stats["paper_pnl_per_mw"])
     return new_state, row

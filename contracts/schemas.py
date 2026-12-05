@@ -308,6 +308,10 @@ class TierRow(_Record):
     sign_rate: float | None
     breach: bool
     reason: str
+    # Paper record over the same window: proposals settled at 1 MW net of cost, whatever the governor said.
+    paper_trades: int = 0
+    paper_win_rate: float | None = None
+    paper_pnl_per_mw: float | None = None  # USD per MW, summed over the window
 
     def __post_init__(self) -> None:
         _normalise_day(self)
@@ -346,7 +350,8 @@ class SettlementStatus(str, Enum):
 
 @dataclass(frozen=True)
 class Settlement(_Record):
-    """One per order that is filled or could be. INC pnl = (da - rt) x mw; DEC = (rt - da) x mw.
+    """One per order that is filled or could be. INC pnl = (da - rt) x mw; DEC = (rt - da) x mw,
+    less the trading cost per MWh in policy.yaml (costs.uplift_usd_per_mwh).
     For PENDING_HUMAN, mw = min(order.mw, limit in force)."""
 
     order_id: str
