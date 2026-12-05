@@ -1,0 +1,9 @@
+{
+ "model_id": "lgbm-v1",
+ "pinball_loss": 1450.2,
+ "coverage_80": 0.79,
+ "mape": 0.021,
+ "pjm_mape": 0.024,
+ "skill_vs_pjm": 0.125,
+ "n_days": 60
+}

@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Hackathon: never commit data cache, replay output or model weights
+data/cache/
+out/
+*.safetensors
+*.bin
+*.ckpt
+models/weights/

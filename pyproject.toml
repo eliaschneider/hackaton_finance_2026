@@ -1,0 +1,28 @@
+[project]
+name = "earned-authority-desk"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "gridstatus>=0.37.0",
+  "pandas>=2.2",
+  "pyarrow",
+  "requests",
+  "lightgbm",
+  "scikit-learn",
+  "pymongo",
+  "pyyaml",
+  "streamlit",
+  "plotly",
+  "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+challenger = ["chronos-forecasting"]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
