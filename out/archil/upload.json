@@ -3,7 +3,7 @@
   "disk_name": "ead-snapshot",
   "created": false,
   "uploaded": false,
-  "exec_checked": false,
+  "exec_checked": true,
   "data_key": "snapshot/hourly_eia_20241101_20260131.parquet",
   "bundle_key": "code/bundle.tgz",
   "manifest": {
