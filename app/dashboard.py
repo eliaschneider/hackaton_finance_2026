@@ -112,10 +112,20 @@ def authority_chart(tiers: pd.DataFrame, applied: pd.Series, day: date) -> go.Fi
             hovertemplate="<b>%{x|%a %b %d}</b><br>%{customdata}<extra></extra>"))
     if len(t) and t["day"].min() <= day <= t["day"].max():
         f.add_vline(x=pd.Timestamp(day), line=dict(color=ACTUAL, width=1, dash="dash"))
-    f.update_layout(**(LAYOUT | dict(height=300, hovermode="closest", font=dict(size=18),
+    f.update_layout(**(LAYOUT | dict(height=230, hovermode="closest", font=dict(size=18), margin=TIMELINE_MARGIN,
                                      hoverlabel=dict(font_size=16))))
-    f.update_yaxes(tickmode="array", tickvals=list(data.TIER_NAMES), ticktext=names, range=[-0.3, 3.3])
+    f.update_yaxes(tickmode="array", tickvals=list(data.TIER_NAMES), ticktext=names, range=[-0.3, 3.3],
+                   automargin=False)
+    if len(t):
+        f.update_xaxes(range=_span(t["day"].min(), t["day"].max()))
     return _grid(f)
+
+
+TIMELINE_MARGIN = dict(l=170, r=80, t=40, b=10)  # same on both timelines so their days line up
+
+
+def _span(first: date, last: date) -> list:
+    return [pd.Timestamp(first) - pd.Timedelta(hours=12), pd.Timestamp(last) + pd.Timedelta(hours=12)]
 
 
 def _weather() -> pd.DataFrame:
@@ -141,15 +151,17 @@ def weather_chart(w: pd.DataFrame, first: date, last: date, day: date) -> go.Fig
     if a0 <= a1:
         f.add_vrect(x0=pd.Timestamp(a0) - pd.Timedelta(hours=12), x1=pd.Timestamp(a1) + pd.Timedelta(hours=12),
                     fillcolor=BAD, opacity=0.10, line_width=0)
-        f.add_annotation(x=pd.Timestamp(a0), y=1.0, yref="paper", xanchor="right", showarrow=False,
-                         text="Winter Storm Fern: PJM cold weather alert ▶", font=dict(size=16, color=BAD))
+        f.add_annotation(x=pd.Timestamp(a0) - pd.Timedelta(hours=18), y=0.97, yref="paper", xanchor="right",
+                         showarrow=False, text="Winter Storm Fern: PJM cold weather alert ▶",
+                         font=dict(size=18, color=BAD))
     if first <= day <= last:
         f.add_vline(x=pd.Timestamp(day), line=dict(color=ACTUAL, width=1, dash="dash"))
-    f.update_layout(**(LAYOUT | dict(height=260, hovermode="closest", font=dict(size=18),
+    f.update_layout(**(LAYOUT | dict(height=220, hovermode="closest", font=dict(size=18), margin=TIMELINE_MARGIN,
                                      hoverlabel=dict(font_size=16))),
-                    yaxis=dict(title="°F"), bargap=0.2,
-                    yaxis2=dict(title="Snow (in)", overlaying="y", side="right", showgrid=False,
-                                range=[0, max(6.0, float(w["snow_in"].max()) * 1.2)]))
+                    yaxis=dict(title="Temperature (°F)", automargin=False), bargap=0.2,
+                    yaxis2=dict(title="Snow (in)", overlaying="y", side="right", showgrid=False, dtick=2,
+                                automargin=False, range=[0, max(6.0, float(w["snow_in"].max()) * 1.2)]))
+    f.update_xaxes(range=_span(first, last))
     return _grid(f)
 
 
@@ -439,6 +451,15 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     extra = data.human_pnl(t, human)
     status_strip(t, day, log, extra)
 
+    tr = t.replay["tiers"].set_index("day")
+    st.subheader("Earned authority over time")
+    st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch")
+    w = _weather()
+    if len(w) and len(tr):
+        st.markdown("**Weather over the same days** (observed, average of seven PJM cities; context only, "
+                    "not what the agent saw)")
+        st.plotly_chart(weather_chart(w, tr.index.min(), tr.index.max(), day), width="stretch")
+
     left, right = st.columns([2, 1])
     with left:
         st.subheader("Power use: our forecast vs the grid operator's")
@@ -447,14 +468,7 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
         if reveal:
             miss_explanation(day)
     with right:
-        st.subheader("Earned authority")
-        st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch")
-        tr = t.replay["tiers"].set_index("day")
-        w = _weather()
-        if len(w) and len(tr):
-            st.markdown("**Weather over the same days** (observed, average of seven PJM cities; context only, "
-                        "not what the agent saw)")
-            st.plotly_chart(weather_chart(w, tr.index.min(), tr.index.max(), day), width="stretch")
+        st.subheader("The record behind the tier")
         if day in tr.index:
             r = tr.loc[day]
             s = st.columns(3)
