@@ -8,6 +8,11 @@ Limits to state in the demo:
 - EIA gives one day-ahead forecast per hour and no publish time. We ASSUME it was available before
   11:00 ET on the day before delivery and stamp pjm_published_at = 10:00 ET D-1. Not verified.
 - EIA "demand" is the balancing authority's reported demand, not PJM's metered settlement load.
+- EIA's forecast series runs about 1.4 GW below its demand series in every month, which looks like
+  a difference in definition, not a forecasting miss. `debias` removes it: pjm_forecast = EIA
+  forecast + mean (demand - forecast) over the 28 days ending two days before delivery (known at
+  11:00 ET on D-1). The untouched series is kept as pjm_forecast_raw. Without this, "skill against
+  PJM" and every trade would mostly be that offset.
 
 Prices are not in EIA. Western Hub day-ahead and real-time prices come from two CSV exports of
 PJM Data Miner (feeds da_hrl_lmps and rt_hrl_lmps, pnode WESTERN HUB), read by `prices_from_csv`.
@@ -65,6 +70,21 @@ def parse_eia(raw: pd.DataFrame, ba: str = "PJM") -> pd.DataFrame:
     return out.drop_duplicates("hour").sort_values("hour").reset_index(drop=True)
 
 
+BIAS_DAYS = 28
+BIAS_LAG_DAYS = 2  # the newest day whose demand is fully known at 11:00 ET on D-1
+
+
+def debias(df: pd.DataFrame, days: int = BIAS_DAYS, lag: int = BIAS_LAG_DAYS) -> pd.DataFrame:
+    """Shift the forecast by its trailing mean error, using only days <= D - lag. Adds pjm_forecast_raw."""
+    out = df.copy()
+    day = out["hour"].dt.tz_localize(None).dt.normalize()
+    daily = (out["load_mw"] - out["pjm_forecast"]).groupby(day).mean().asfreq("D")
+    bias = daily.rolling(days, min_periods=7).mean().shift(lag)
+    out["pjm_forecast_raw"] = out["pjm_forecast"]
+    out["pjm_forecast"] = out["pjm_forecast"] + day.map(bias).fillna(0.0).to_numpy()
+    return out
+
+
 def load_eia(start: str, end: str) -> pd.DataFrame:
     cols = ["Balancing Authority", "UTC Time at End of Hour", "Demand Forecast (MW)", "Demand (MW)"]
     raw = pd.concat([pd.read_csv(_file(y, h), usecols=cols, low_memory=False) for y, h in _halves(start, end)])
@@ -94,7 +114,7 @@ def _weather(start: str, end: str) -> pd.DataFrame:
 
 
 def build_hourly(start: str, end: str, da_csv: str | None = None, rt_csv: str | None = None) -> pd.DataFrame:
-    df = load_eia(start, end)
+    df = debias(load_eia(start, end))
     if da_csv and rt_csv:
         df = df.merge(prices_from_csv(da_csv, rt_csv), on="hour", how="left")
     else:
