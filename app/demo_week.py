@@ -14,6 +14,8 @@ closure index on the local seed. Used by the dashboard only with DEMO=1.
 
 from __future__ import annotations
 
+import dataclasses
+
 import argparse
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
@@ -183,9 +185,11 @@ def event_levels(idx: pd.DataFrame) -> dict[date, tuple[float, float, str]]:
     from contracts.schemas import IndexRow
     from replay.run import event_level, zone_weights
 
+    names = {f.name for f in dataclasses.fields(IndexRow)}  # the export carries extra columns
     rows = {}
     for r in idx.to_dict("records"):
-        row = IndexRow.from_dict({**r, "day": date.fromisoformat(str(r["day"])[:10])})
+        row = IndexRow.from_dict({**{k: v for k, v in r.items() if k in names},
+                                  "day": date.fromisoformat(str(r["day"])[:10])})
         rows[(row.day, row.zone)] = row
     w = zone_weights()
     return {d: event_level(rows, d, w) for d in days()}
