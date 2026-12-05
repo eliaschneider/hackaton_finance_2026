@@ -46,8 +46,8 @@ SUBJECTS: dict[str, tuple[str, list[str], list[str]]] = {
                                         ["baltimore county public schools", "bcps", "baltimore county schools"],
                                         ["bcps.org"]),
     "Maryland state offices": ("Maryland state government offices",
-                               ["state of maryland", "maryland state", "state employees", "state offices",
-                                "state government"],
+                               ["state of maryland", "state employees", "state offices", "state agencies",
+                                "maryland state government", "maryland state offices"],
                                ["maryland.gov", "governor.maryland.gov", "dbm.maryland.gov"]),
     "Cincinnati Public Schools": ("Cincinnati Public Schools", ["cincinnati public schools"], ["cps-k12.org"]),
     "Fairfax County Public Schools": ("Fairfax County Public Schools", ["fairfax county public schools", "fcps",
@@ -138,6 +138,12 @@ def is_official(url: str, domains: list[str]) -> bool:
 
 
 def supporting_sentence(hit: Hit, names: list[str], day: date, status: str, seed_url: str) -> str | None:
+    found = supporting_passage(hit, names, day, status, seed_url)
+    return found[1] if found else None
+
+
+def supporting_passage(hit: Hit, names: list[str], day: date, status: str,
+                       seed_url: str) -> tuple[tuple, str] | None:
     """The passage of `hit` that supports the observation, or None.
     The name may come from the title or URL (pages rarely repeat it), but date and status must
     appear in one sentence (or two adjacent ones), so 'closed Monday' on a page about Tuesday does
@@ -157,7 +163,7 @@ def supporting_sentence(hit: Hit, names: list[str], day: date, status: str, seed
             rank = (not any(n in s for n in names), not explicit, len(c) > 300, len(c))
             if best is None or rank < best[0]:
                 best = (rank, c)
-    return best[1][:400] if best else None
+    return (best[0], best[1][:400]) if best else None
 
 
 def judge(obs: list[Observation], hits: list[Hit], query: str, freshness: str) -> list[Check]:
@@ -165,8 +171,9 @@ def judge(obs: list[Observation], hits: list[Hit], query: str, freshness: str) -
     o = obs[0]
     _, names, domains = SUBJECTS[subject_of(o.institution)]
     names = [_norm(n) for n in names]
-    found = [(h, s) for h in hits if (s := supporting_sentence(h, names, o.day, o.status, o.url))]
-    found.sort(key=lambda hs: not is_official(hs[0].url, domains))
+    found = [(h, p) for h in hits if (p := supporting_passage(h, names, o.day, o.status, o.url))]
+    found.sort(key=lambda hp: (not is_official(hp[0].url, domains), hp[1][0]))  # official, then best passage
+    found = [(h, p[1]) for h, p in found]
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if found:
         h, s = found[0]

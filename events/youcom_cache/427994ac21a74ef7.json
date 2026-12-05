@@ -1,0 +1,24 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "DC Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:33:32+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://snow.dc.gov/release/dc-public-schools-closed-tuesday-january-27-dc-government-open-10-am",
+     "title": "DC Public Schools Closed on Tuesday, January 27, DC Government ...",
+     "description": "(Washington, DC) – Today, Mayor Muriel Bowser announced DC Public Schools will be closed on Tuesday, January 27. Families with students enrolled at a public charter school should expect to hear directly from their school and can also check here to see if their school has changes to their ...",
+     "snippets": [],
+     "page_age": "2026-01-26T00:00:00"
+    }
+   ]
+  }
+ }
+}

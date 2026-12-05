@@ -1,0 +1,36 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Baltimore City Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:33:32+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.wmar2news.com/local/school-closings-for-tuesday-january-27-2026",
+     "title": "School closings for Tuesday, January 27, 2026",
+     "description": "School closings are already rolling in for Tuesday, January 27, 2026 following Maryland's major Sunday snow storm.",
+     "snippets": [
+      "Baltimore County Public Schools - Due to inclement weather, all BCPS schools and offices will be closed on Tuesday, January 27. The January 27 Board of Education meeting has been rescheduled to February 2 at 6:30pm. Bowie State University - Closed Tuesday, January 27, 2026.",
+      "Prince George's County Public Schools - Closed Tuesday, January 27 through Thursday, January 29, 2026."
+     ],
+     "page_age": "2026-01-27T13:32:07"
+    },
+    {
+     "url": "https://www.baltimorecity.gov/mayor/news-media/press-releases/2026-01-28-city-of-baltimore-evening-update-on-winter-storm-management",
+     "title": "City of Baltimore Evening Update on Winter Storm Management | ...",
+     "description": "Baltimore City's Emergency Declaration Remains In Effect as the Emergency Operations Center moves to Partial Activation, Frigid Temperatures to ContinueBALTIMORE, MD (Tuesday, January 27, 2026) - This evening, Mayor Brandon M. Scott issued the following update regarding snow accumulation, icy ...",
+     "snippets": [
+      "Baltimore City Public Schools will be closed tomorrow Wednesday, January 28, 2026. For schools this is the third day of three traditional winter weather closures that are identified in the district calendar in June as make up days."
+     ],
+     "page_age": "2026-01-27T00:00:00"
+    }
+   ]
+  }
+ }
+}

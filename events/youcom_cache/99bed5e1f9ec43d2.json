@@ -1,0 +1,33 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Cincinnati Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:33:32+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.wlwt.com/article/greater-cincinnati-schools-closing-snow-ice-tuesday-jan-27/70141004",
+     "title": "LIST: Schools closing, moving to virtual learning Tuesday as cold ...",
+     "description": "School districts across Greater Cincinnati, including Cincinnati Public Schools, have announced school is either canceled or moving to virtual instruction Tuesday due to impacts from a major winter storm.",
+     "snippets": [],
+     "page_age": "2026-01-27T12:03:32"
+    },
+    {
+     "url": "https://www.cincinnati.com/live-story/weather/2026/01/26/snow-storm-live-updates-see-ohio-snow-emergency-level-road-conditions-snow-levels-news-today/88352875007/",
+     "title": "Snow storm live updates. See travel impact, road conditions, news ...",
+     "description": "High snow emergency levels remain on roads as Ohio and Kentucky dig out from a foot of snow.",
+     "snippets": [
+      "Several school districts, including Cincinnati Public Schools and Lakota Local Schools, are closed for the second day in a row on Tuesday, Jan. 27, due to the effects of the winter storm."
+     ],
+     "page_age": "2026-01-27T12:44:42"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Fairfax County Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:33:32+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.ffxnow.com/2026/01/26/fairfax-county-facilities-stay-closed-local-council-meetings-canceled-due-to-weather/",
+     "title": "UPDATED: Fairfax County facilities, schools to stay closed on Tuesday ...",
+     "description": "Fairfax County government offices and schools will remain closed tomorrow (Tuesday), as work continues to clean up roads after yesterday's Winter Storm Fern. In addition to closing schools for a second day, Fairfax County Public Schools is canceling all activities on school grounds, including ...",
+     "snippets": [],
+     "page_age": "2026-01-27T00:44:50"
+    },
+    {
+     "url": "https://content.govdelivery.com/accounts/VAEDUFCPS/bulletins/40624e5",
+     "title": "Schools and Offices Closed Tuesday, January 27",
+     "description": "Having trouble viewing this email? View it as a Web page · All FCPS schools and central offices are closed Tuesday, January 27. The following activities in schools and on school grounds are canceled:",
+     "snippets": [
+      "Fairfax County Public Schools sent this bulletin at 01/26/2026 02:24 PM EST"
+     ],
+     "page_age": "2026-01-26T00:00:00"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Prince George's County Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:34:20+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.wmar2news.com/local/school-closings-for-tuesday-january-27-2026",
+     "title": "School closings for Tuesday, January 27, 2026",
+     "description": "School closings are already rolling in for Tuesday, January 27, 2026 following Maryland's major Sunday snow storm.",
+     "snippets": [
+      "McDonogh School - Closed Tuesday, January 27, 2026 · Montgomery County Public Schools - All MCPS schools and offices are closed Tuesday, January 27 under Code Red. Emergency personnel report as directed · Prince George's County Public Schools - Closed Tuesday, January 27 through Thursday, January 29, 2026."
+     ],
+     "page_age": "2026-01-27T13:32:07"
+    },
+    {
+     "url": "https://www.nbcwashington.com/weather/weather-stories/dc-stalled-in-snow-and-ice-schools-closed-transit-limited-as-some-services-resume/4049213/",
+     "title": "DC stalled in snow & ice: Schools closed, transit limited Tuesday ...",
+     "description": "The D.C.-area remains stalled on the second day of cleanup after a winter storm. Here's what to know about closures, transit and road conditions",
+     "snippets": [
+      "Prince George's County canceled waste collection on Tuesday and slid collection dates back. Arlington County canceled Tuesday's trash pickups and won’t do make-up runs."
+     ],
+     "page_age": "2026-01-27T17:16:16"
+    }
+   ]
+  }
+ }
+}

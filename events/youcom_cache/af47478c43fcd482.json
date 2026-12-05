@@ -1,0 +1,33 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Loudoun County Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:34:20+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.loudounnow.com/news/education/school-government-closures-stretch-into-tuesday/article_586047e4-9201-417e-94c6-543b07d287ed.html",
+     "title": "School, Government Closures Stretch Into Tuesday | Education | ...",
+     "description": "Loudoun County Public Schools will remain closed Tuesday, Jan. 27, as school crews work to clear campuses and contractors work to clear neighborhood streets and sidewalks following Winter Storm Fern.",
+     "snippets": [],
+     "page_age": "2026-01-26T19:32:00"
+    },
+    {
+     "url": "https://patch.com/virginia/ashburn/loudoun-county-public-schools-decide-classes-jan-27",
+     "title": "Loudoun County Public Schools Decide On Classes For Jan. 27 | ...",
+     "description": "Cleanup from the weekend winter storm has forced Loudoun County Public Schools to make a schedule decision for Tuesday classes.",
+     "snippets": [
+      "ASHBURN, VA — As poor road conditions linger in Virginia in the aftermath of the snowstorm, all Loudoun County Public Schools and administrative offices will be closed on Tuesday, Jan."
+     ],
+     "page_age": "2026-01-26T20:59:49"
+    }
+   ]
+  }
+ }
+}
