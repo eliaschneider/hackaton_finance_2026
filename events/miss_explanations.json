@@ -7,7 +7,66 @@
   "label": "After the fact: written from sources that may postdate the trade. Not used by the agent or the governor.",
   "provider": "you.com research (standard)",
   "question": "On Wednesday, January 28, 2026, actual PJM RTO electricity load averaged about 5,019 MW below PJM's day-ahead load forecast, during and after Winter Storm Fern. What explains the gap? Consider school and government closures, telework, business closures, temperatures versus forecast, power outages, demand response and PJM emergency procedures. Cite sources.",
-  "status": "not_fetched"
+  "primary_cause": "The gap was mainly caused by demand being softer than PJM expected because actual temperatures were warmer than forecast and widespread school/government closures reduced normal weekday consumption; telework, business closures, and PJM demand-response/emergency actions likely added to the reduction. Outages appear to have been secondary and mostly localized, not the main driver of the regional load shortfall.",
+  "load_direction": "lower",
+  "confidence": "high",
+  "evidence": [
+   {
+    "claim": "PJM said the lower-than-forecast load was driven by lower-than-expected temperatures, plus school and government closings that muted electricity use during the storm period.",
+    "url": "https://insidelines.pjm.com/jan-29-operations-update-cold-weather-thru-feb-2/"
+   },
+   {
+    "claim": "On Jan. 27, PJM likewise reported electricity demand was below forecast because of warmer temperatures and continued school and government closings, showing those same factors were already suppressing load before Jan. 28.",
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/"
+   },
+   {
+    "claim": "PJM had also activated pre-emergency demand response in parts of the Mid-Atlantic and said load-management action could be declared, which would directly reduce metered load when called.",
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/"
+   },
+   {
+    "claim": "PJM issued a DOE-backed emergency order and described it as a last-resort tool to avoid or mitigate load-shed events by allowing backup generation and maximum output from units, indicating emergency procedures were in place to preserve reliability rather than to increase measured load.",
+    "url": "https://www.energy.gov/articles/energy-secretary-secures-mid-atlantic-grid-amid-winter-storm-fern"
+   },
+   {
+    "claim": "Separately, PJM said it was requesting an order to deploy customer-owned backup generation if needed to avoid or mitigate any load-shed event, again showing that emergency operations were intended to prevent shortages rather than raise demand.",
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/"
+   },
+   {
+    "claim": "Public reports during Fern also noted widespread closures and remote/at-home learning days in multiple affected areas, consistent with reduced daytime commercial and institutional demand.",
+    "url": "https://www.wmar2news.com/local/school-closings-delays-for-wednesday-january-28-2026"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.publicpower.org/periodical/article/public-power-utilities-work-restore-power-wake-winter-storm-fern",
+    "title": "Public Power Utilities Work to Restore Power in Wake of Winter Storm Fern"
+   },
+   {
+    "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+    "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403"
+   },
+   {
+    "url": "https://www.wmar2news.com/local/school-closings-delays-for-wednesday-january-28-2026",
+    "title": "School closings & delays for Wednesday, January 28, 2026"
+   },
+   {
+    "url": "https://www.reuters.com/business/energy/record-electricity-demand-tests-largest-us-power-grid-blackout-chances-rise-2026-01-28/",
+    "title": "Forecast record electricity demand to test largest US power grid, blackout chances rise"
+   },
+   {
+    "url": "https://www.publicpower.org/periodical/article/pjm-miso-ercot-nyiso-and-spp-detail-plans-respond-winter-storm-fern",
+    "title": "PJM, MISO, ERCOT, NYISO and SPP Detail Plans to Respond to Winter Storm Fern"
+   },
+   {
+    "url": "https://insidelines.pjm.com/jan-29-operations-update-cold-weather-thru-feb-2/",
+    "title": "Jan. 29 Operations Update: Cold Weather Thru Feb. 2"
+   },
+   {
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+    "title": "Jan. 27 PJM Cold Weather Operations Update"
+   }
+  ],
+  "status": "ok"
  },
  {
   "day": "2026-01-27",
@@ -17,7 +76,38 @@
   "label": "After the fact: written from sources that may postdate the trade. Not used by the agent or the governor.",
   "provider": "you.com research (standard)",
   "question": "On Tuesday, January 27, 2026, actual PJM RTO electricity load averaged about 4,917 MW below PJM's day-ahead load forecast, during and after Winter Storm Fern. What explains the gap? Consider school and government closures, telework, business closures, temperatures versus forecast, power outages, demand response and PJM emergency procedures. Cite sources.",
-  "status": "not_fetched"
+  "primary_cause": "The load was lower than PJM’s day-ahead forecast mainly because temperatures were warmer than forecast and closures remained in effect—especially continued school, government, and some business closures after Winter Storm Fern reduced daytime demand. PJM’s emergency procedures and demand-response actions were precautionary reliability steps, not the primary explanation for the forecast miss.",
+  "load_direction": "lower",
+  "confidence": "high",
+  "evidence": [
+   {
+    "claim": "PJM said electricity demand on Tuesday morning, Jan. 27, was about 137,000 MW, lower than forecast because temperatures were warmer than expected and school and government closings continued.",
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/"
+   },
+   {
+    "claim": "Reporting on Jan. 27 quoted a PJM spokesperson saying demand came in lower than expected due to slightly warmer temperatures than forecast, coupled with continued school and other closures from Winter Storm Fern; school and business closures mean less demand on the system.",
+    "url": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/012726-us-wholesale-power-prices-reach-record-highs-in-winter-storm-retail-electricity-outages-continue"
+   },
+   {
+    "claim": "PJM had already activated precautionary actions during Winter Storm Fern, including a Maximum Generation/Load Management Alert, Conservative Operations, and pre-emergency demand response in parts of the Mid-Atlantic, but those were reliability measures rather than the stated reason for the lower-than-forecast load.",
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+    "title": "Jan. 27 PJM Cold Weather Operations Update"
+   },
+   {
+    "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+    "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403"
+   },
+   {
+    "url": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/012726-us-wholesale-power-prices-reach-record-highs-in-winter-storm-retail-electricity-outages-continue",
+    "title": "US wholesale power prices reach record highs in winter storm, retail electricity outages continue"
+   }
+  ],
+  "status": "ok"
  },
  {
   "day": "2026-01-29",
@@ -27,7 +117,46 @@
   "label": "After the fact: written from sources that may postdate the trade. Not used by the agent or the governor.",
   "provider": "you.com research (standard)",
   "question": "On Thursday, January 29, 2026, actual PJM RTO electricity load averaged about 3,594 MW below PJM's day-ahead load forecast, during and after Winter Storm Fern. What explains the gap? Consider school and government closures, telework, business closures, temperatures versus forecast, power outages, demand response and PJM emergency procedures. Cite sources.",
-  "status": "not_fetched"
+  "primary_cause": "The gap was mainly caused by weaker-than-forecast demand: PJM attributed it to lower-than-expected temperatures plus school and government closures, with demand response and other conservation-oriented emergency actions likely contributing secondary load reductions. Power outages and PJM emergency procedures were part of the storm response, but the cited materials frame them as reliability measures rather than the main explanation for the shortfall.",
+  "load_direction": "lower",
+  "confidence": "high",
+  "evidence": [
+   {
+    "claim": "PJM said on Jan. 29 that lower-than-expected temperatures and school and government closings had muted electricity use that week, explaining why peak demand fell short of forecast.",
+    "url": "https://insidelines.pjm.com/jan-29-operations-update-cold-weather-thru-feb-2/"
+   },
+   {
+    "claim": "PJM had also called pre-emergency demand response in parts of the Mid-Atlantic earlier in the storm to reduce load and preserve generators, which would further lower realized demand relative to forecast.",
+    "url": "https://www.publicpower.org/periodical/article/pjm-miso-ercot-nyiso-and-spp-detail-plans-respond-winter-storm-fern"
+   },
+   {
+    "claim": "PJM’s emergency procedures were precautionary operating measures: Cold Weather Alerts, Conservative Operations, maintenance outage recalls, and later emergency-order authority for backup generation were aimed at reliability, not to explain the load shortfall itself.",
+    "url": "https://insidelines.pjm.com/jan-29-operations-update-cold-weather-thru-feb-2/"
+   },
+   {
+    "claim": "PJM’s DOE emergency-order request described extraordinary system conditions, including rising outages and the need to maintain reliability during Winter Storm Fern, indicating the procedures were a response to stress on the grid rather than a driver of lower demand.",
+    "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+    "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403"
+   },
+   {
+    "url": "https://insidelines.pjm.com/jan-29-operations-update-cold-weather-thru-feb-2/",
+    "title": "Jan. 29 Operations Update: Cold Weather Thru Feb. 2"
+   },
+   {
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+    "title": "Jan. 27 PJM Cold Weather Operations Update"
+   },
+   {
+    "url": "https://www.publicpower.org/periodical/article/pjm-miso-ercot-nyiso-and-spp-detail-plans-respond-winter-storm-fern",
+    "title": "PJM, MISO, ERCOT, NYISO and SPP Detail Plans to Respond to Winter Storm Fern"
+   }
+  ],
+  "status": "ok"
  },
  {
   "day": "2026-01-26",
@@ -37,6 +166,45 @@
   "label": "After the fact: written from sources that may postdate the trade. Not used by the agent or the governor.",
   "provider": "you.com research (standard)",
   "question": "On Monday, January 26, 2026, actual PJM RTO electricity load averaged about 2,410 MW below PJM's day-ahead load forecast, during and after Winter Storm Fern. What explains the gap? Consider school and government closures, telework, business closures, temperatures versus forecast, power outages, demand response and PJM emergency procedures. Cite sources.",
-  "status": "not_fetched"
+  "primary_cause": "The most plausible explanation is that actual PJM load came in below the day-ahead forecast because temperatures were warmer than expected and school/government closures kept normal weekday load from materializing; reduced activity from telework/business closures likely added to that effect. PJM also had pre-emergency demand response in some areas, which would further lower realized load, while outages and PJM emergency procedures were more about reliability management than the main cause of the forecast miss.",
+  "load_direction": "lower",
+  "confidence": "medium",
+  "evidence": [
+   {
+    "claim": "PJM’s own update said Tuesday, Jan. 27 demand was lower than forecast because of warmer temperatures and continued school and government closings, indicating weather and closures were key drivers of the shortfall relative to forecast.",
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/"
+   },
+   {
+    "claim": "PJM had activated pre-emergency demand response in parts of the Mid-Atlantic, and that program is specifically intended to reduce load during critical periods and preserve generator run-time.",
+    "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/"
+   },
+   {
+    "claim": "PJM’s emergency procedures during Winter Storm Fern included Maximum Generation/Load Management alerts, Conservative Operations, and maintenance outage recalls, which support supply reliability but do not explain a lower-than-forecast load by themselves; they mainly show PJM was managing an extreme system event.",
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/"
+   },
+   {
+    "claim": "Winter Storm Fern caused widespread outages in the broader region, but the available sources describe outages mainly as a restoration problem and do not show them as the primary cause of the PJM load gap on Jan. 26.",
+    "url": "https://www.publicpower.org/periodical/article/pjm-miso-ercot-nyiso-and-spp-detail-plans-respond-winter-storm-fern"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.energy.gov/articles/energy-secretary-issues-emergency-orders-deploy-backup-generation-mid-atlantic-and",
+    "title": "Energy Secretary Issues Emergency Orders to Deploy Backup Generation in the Mid-Atlantic and Carolinas Following Winter Storm Fern"
+   },
+   {
+    "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/",
+    "title": "Winter peak demand could hit new highs, prompting DOE emergency orders"
+   },
+   {
+    "url": "https://www.publicpower.org/periodical/article/pjm-miso-ercot-nyiso-and-spp-detail-plans-respond-winter-storm-fern",
+    "title": "PJM, MISO, ERCOT, NYISO and SPP Detail Plans to Respond to Winter Storm Fern"
+   },
+   {
+    "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+    "title": "Jan. 27 PJM Cold Weather Operations Update"
+   }
+  ],
+  "status": "ok"
  }
 ]

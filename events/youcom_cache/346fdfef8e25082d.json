@@ -1,0 +1,22 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Baltimore County Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "bcps.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:27+00:00",
+ "response": {
+  "results": {},
+  "metadata": {
+   "query": "Baltimore County Public Schools closed Tuesday January 27 2026 winter storm",
+   "search_uuid": "47d8fe04-8337-42cc-8be9-60bcbf77fd77",
+   "latency": 0.2845310819975566
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "OPM federal offices Washington DC area operating status delayed opening Wednesday January 28 2026 winter storm",
+  "freshness": "2026-01-24to2026-01-29",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "opm.gov"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:33+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.opm.gov/news/secrets-of-opm/making-the-call/",
+     "title": "Making the Call",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "page_age": "2026-01-27T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "By Scott Kupor, Director, U.S. Office of Personnel Management January 27, 2026",
+      "When severe weather or other emergencies threaten the National Capital Region, one of the most common questions federal employees and their families ask is simple: Who decides the operating status—and how? Now, this most recent storm we probably all saw coming.",
+      "If a change appears likely, OPM convenes with the Metropolitan Washington Council of Governments regional group that includes more than 200 partners, such as the National Weather Service, WMATA, regional transportation and public works agencies, school districts, and local law enforcement.",
+      "Welcome to opm.gov"
+     ]
+    },
+    {
+     "url": "https://www.opm.gov/about-us/open-government/reference-materials/contingency-plan-for-the-suspension-of-operations-in-the-absence-of-appropriations/",
+     "title": "Contingency Plan for the Suspension of Operations in the Absence ...",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "page_age": "2026-01-27T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "Welcome to opm.gov"
+     ]
+    },
+    {
+     "url": "https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/rule-of-many-questions-and-answers-clinic.pdf",
+     "title": "Merit Hiring Rule of Many Part 3: Q&A Clinic January 2026",
+     "description": "The Merit Hiring Plan (MHP) Learning Series · Hiring Experience (HX) Group",
+     "page_age": "2026-01-28T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": []
+    }
+   ]
+  },
+  "metadata": {
+   "query": "OPM federal offices Washington DC area operating status delayed opening Wednesday January 28 2026 winter storm",
+   "search_uuid": "b56282b1-8166-454e-b8b6-4ba7fa466b59",
+   "latency": 0.33141474903095514
+  }
+ }
+}

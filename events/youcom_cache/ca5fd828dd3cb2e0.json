@@ -1,0 +1,122 @@
+{
+ "endpoint": "https://api.you.com/v1/research",
+ "body": {
+  "input": "On Monday, January 26, 2026, actual PJM RTO electricity load averaged about 2,410 MW below PJM's day-ahead load forecast, during and after Winter Storm Fern. What explains the gap? Consider school and government closures, telework, business closures, temperatures versus forecast, power outages, demand response and PJM emergency procedures. Cite sources.",
+  "research_effort": "standard",
+  "source_control": {
+   "freshness": "2026-01-20to2026-01-29",
+   "country": "US"
+  },
+  "output_schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "primary_cause",
+    "load_direction",
+    "confidence",
+    "evidence"
+   ],
+   "properties": {
+    "primary_cause": {
+     "type": "string"
+    },
+    "load_direction": {
+     "type": "string",
+     "enum": [
+      "higher",
+      "lower",
+      "unclear"
+     ]
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "claim",
+       "url"
+      ],
+      "properties": {
+       "claim": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:55:33+00:00",
+ "response": {
+  "output": {
+   "content": {
+    "confidence": "medium",
+    "evidence": [
+     {
+      "claim": "PJM’s own update said Tuesday, Jan. 27 demand was lower than forecast because of warmer temperatures and continued school and government closings, indicating weather and closures were key drivers of the shortfall relative to forecast.",
+      "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/"
+     },
+     {
+      "claim": "PJM had activated pre-emergency demand response in parts of the Mid-Atlantic, and that program is specifically intended to reduce load during critical periods and preserve generator run-time.",
+      "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/"
+     },
+     {
+      "claim": "PJM’s emergency procedures during Winter Storm Fern included Maximum Generation/Load Management alerts, Conservative Operations, and maintenance outage recalls, which support supply reliability but do not explain a lower-than-forecast load by themselves; they mainly show PJM was managing an extreme system event.",
+      "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/"
+     },
+     {
+      "claim": "Winter Storm Fern caused widespread outages in the broader region, but the available sources describe outages mainly as a restoration problem and do not show them as the primary cause of the PJM load gap on Jan. 26.",
+      "url": "https://www.publicpower.org/periodical/article/pjm-miso-ercot-nyiso-and-spp-detail-plans-respond-winter-storm-fern"
+     }
+    ],
+    "load_direction": "lower",
+    "primary_cause": "The most plausible explanation is that actual PJM load came in below the day-ahead forecast because temperatures were warmer than expected and school/government closures kept normal weekday load from materializing; reduced activity from telework/business closures likely added to that effect. PJM also had pre-emergency demand response in some areas, which would further lower realized load, while outages and PJM emergency procedures were more about reliability management than the main cause of the forecast miss."
+   },
+   "content_type": "object",
+   "sources": [
+    {
+     "url": "https://www.energy.gov/articles/energy-secretary-issues-emergency-orders-deploy-backup-generation-mid-atlantic-and",
+     "title": "Energy Secretary Issues Emergency Orders to Deploy Backup Generation in the Mid-Atlantic and Carolinas Following Winter Storm Fern",
+     "snippets": [
+      "# Energy Secretary Issues Emergency Orders to Deploy Backup Generation in the Mid-Atlantic and Carolinas Following Winter Storm Fern\nSecretary Wright issues two emergency orders to stabilize the grid in the Mid-Atlantic and Carolinas to save lives and lower costs after Winter Storm Fern\n\nJanuary 26, 2026\n\n***Secretary Wright issues two emergency orders to stabilize the grid in the Mid-Atlantic and Carolinas to save lives and lower costs after Winter Storm Fern.***\n**WASHINGTON**—The U.S. Department of Energy (DOE) today issued two emergency orders authorizing the deployment of backup generation resources to mitigate blackouts in the Mid-Atlantic and Carolinas following Winter Storm Fern.\nToday’s action follows a letter Secretary Wright sent Thursday to grid operators asking them to be prepared to use backup generation if needed to mitigate the risk of blackouts from the storm. DOE estimates more than 35 GW of unused backup generation remains available nationwide. The order will help PJM and Duke respond to extreme temperatures and storm damage across the Mid-Atlantic and Carolinas and reduce costs for Americans in the days following the storm.\nThese actions mark the second set of emergency orders issued to PJM and Duke during Winter Storm Fern, following earlier orders to run specified resources located within the PJM and Duke regions, regardless of limits established by environmental permits or state law.\nThese orders will help mitigate power outages in the Mid-Atlantic and Carolinas and highlights the commonsense policies of the Trump Administration to ensure Americans have access to affordable, reliable and secure electricity.\n\nThe PJM order is in effect from January 26—January 31, 2026.\nThe Duke order is in effect from January 26—January 30, 2026.\n\n**BACKGROUND**\n\nIn its 2025–2026 Winter Reliability Assessment, NERC forecasts that PJM will have the fourth largest peak demand increase in the nation this winter. According to NERC, above-normal winter peak and outage conditions could result in the need for operating mitigations and Energy Emergency Alerts (EEAs).\nOrders such as these are in accordance with President Trump’s Executive Order: Declaring a National Energy Emergency and will ensure the availability of generation needed to meet high electricity demand and minimize the risk of blackouts.\n\nEnergy Secretary Strengthens New York’s Grid Following Winter Storm Fern\n\nJanuary 26, 2026\n\nEnergy Secretary Secures Carolinas’ Grid Following Winter Storm Fern"
+     ]
+    },
+    {
+     "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/",
+     "title": "Winter peak demand could hit new highs, prompting DOE emergency orders",
+     "snippets": [
+      "# Winter peak demand could hit new highs, prompting DOE emergency orders\nGrid operators that sought permission to run generators at maximum capacity said they have adequate power supplies, but they made their requests in light of potentially record-high winter peak demand.\n\nPublished Jan. 26, 2026\nThe U.S. Department of Energy has authorized PJM Interconnection, New England ISO and the Electric Reliability Council of Texas to operate power plants at maximum levels “notwithstanding air quality or other permit limitations.”\n### Dive Brief:\n- The U.S. Department of Energy on Saturday and Sunday issued a series of emergency orders intended to help grid operators in New England, Texas and the Mid-Atlantic meet higher anticipated electricity demand during and after Winter Storm Fern.\n- The 202(c) waivers, requested by PJM Interconnection, ISO New England and the Electric Reliability Council of Texas, allow generators to operate at maximum levels “notwithstanding air quality or other permit limitations.”\n### Dive Insight:\nAll three grid operators that sought permission to run generators at maximum capacity said they had adequate power supplies, but made their requests in light of potentially record-high winter peak demand this week as frigid temperatures grip the country.\n\nDespite almost a million homes without power Monday morning, most service disruptions have remained at the local distribution level, and utilities say they are working quickly to bring the lights back on.\n“Our system continues to perform well, but tonight and tomorrow are forecasted to be hard freezes hovering around 20 degrees, which may impact our equipment in some places,” CenterPoint Vice President of Resilience and Capital Delivery Nathan Brownell said in a statement.\n\nCold weather is forecast to remain across much of the country.\nThe New England grid operator on Sunday told DOE that while it was not currently experiencing emergency conditions, “given the forecasted long-duration extreme cold weather event, ISO-NE foresees the need to maximize the availability of all the generating resources in the New England region.”\n\nDOE issued an order authorizing ISO NE’s request through the end of Saturday.\nPJM on Saturday told DOE it was forecasting temperatures reaching the single digits throughout its entire footprint and potentially below zero in some areas. The grid operator projected peak load of approximately 147,000 MW on the morning of Tuesday, potentially surpassing last year’s all-time high winter peak load of 143,700 MW set on Jan. 22, 2025.\nDOE’s order “allows PJM to run all electric generating units located within the PJM region to operate up to their maximum generation output levels, notwithstanding air quality or other permit limitations or fuel shortages while the emergency lasts,” the grid operator said in a statement. The order is effective through Jan. 31.\n\n“PJM currently has sufficient resources to serve load but may implement the order as appropriate given the record electricity demand expect this week,” the operator said.\nAnd as a precautionary measure, PJM said it activated demand response customers in parts of the Mid-Atlantic on Sunday. The operator called on pre-emergency demand response in some areas “to address localized transmission constraints and to preserve the run-time of generators that will be needed for  colder weather and higher electricity demand later in the week.”"
+     ]
+    },
+    {
+     "url": "https://www.publicpower.org/periodical/article/pjm-miso-ercot-nyiso-and-spp-detail-plans-respond-winter-storm-fern",
+     "title": "PJM, MISO, ERCOT, NYISO and SPP Detail Plans to Respond to Winter Storm Fern",
+     "snippets": [
+      "# PJM, MISO, ERCOT, NYISO and SPP Detail Plans to Respond to Winter Storm Fern\nJanuary 23, 2026\n\nPaul Ciampoli\n\nThe PJM Interconnection, the Midcontinent ISO, the Electric Reliability Council of Texas, the New York ISO and the Southwest Power Pool are taking steps to prepare for the arrival of Winter Storm Fern.\n\n**PJM**\nPJM on Jan. 22 said it has issued precautionary alerts ahead of the storm that is expected to hit two-thirds of the country and an extended period of frigid weather expected for the region PJM serves, spanning 13 states and the District of Columbia.\n\nBetween Jan. 23 and 27, and possibly extending through Jan. 30, temperatures are expected to reach single digits throughout the RTO and potentially below zero in PJM’s Western Region.\nPeak demand has the potential to exceed 130,000 MW for seven straight days next week, a winter streak that PJM has never experienced.\n\nDepending on temperatures, PJM could set a new all-time winter peak load on Tuesday, January 27.\n“This is a formidable arctic cold front coming our way, and it will impact our neighboring systems as much as it affects PJM,” said Mike Bryson, Sr. Vice President – Operations. “We will be relying on our generation fleet to perform as well as they did during last year’s record winter peak.”\n\n**Cold Weather Alerts and Advisories Issued**\nPJM has issued a Cold Weather Alert for its Western Region for Jan. 23, with the alert expanding to encompass the entire region PJM serves for Jan. 24–27.\n\nA Cold Weather Alert is a routine procedure PJM issues in advance of significantly cold weather conditions expected for all or parts of the region PJM serves.\nIn addition, PJM has issued a Cold Weather Advisory for the PJM footprint for Jan. 24 through Jan. 30. When PJM expects significantly cold weather to impact all or parts of the PJM footprint, it issues a Cold Weather Advisory to provide a two-to-five-day notice that forecast temperatures may call for a Cold Weather Alert.\nThis is meant to give generation owners ample time to proactively prepare their units to operate during pending cold weather and to provide information to PJM about their operating availability, capabilities and limitations to help PJM operators plan for the extreme weather.\n\nThe Western Region in PJM is made up of the following transmission zones and control areas:\n**Maintenance Outage Recall**\n\nAdditionally, PJM issued a generator maintenance outage recall on Jan. 21, requesting for all maintenance outages to be returned to service by Jan. 24 in order to increase the amount of generation available to meet customer demand. The generator maintenance outage recall is expected to remain in place until further notice. Forecast Peaks\nAs of Jan. 21, PJM is expecting to serve the following approximate peak loads for Friday, Jan. 23, through Friday, Jan. 30:\n- Friday, Jan. 23: 125,900 MW\n- Saturday, Jan. 24: 138,300 MW\n- Sunday, Jan. 25: 131,500 MW\n- Monday, Jan. 26: 138,300 MW\n- Tuesday, Jan. 27: 147,300 MW\nThese numbers are official as of 1:30 p.m. Jan. 22. They are subject to change and will be updated daily. Load forecasts can be viewed on the PJM Now application, PJM Data Viewer (72 hours) and PJM Data Miner (seven days).\nPJM expects to have 180,800 MW of winter operational capacity to serve its seasonal forecasted peak demand for this winter. This expectation is based on PJM and the PJM resources continuing to take operational steps to improve generator performance during extreme winter conditions.\nPJM and stakeholders take a number of actions to prepare for cold weather, outlined in its Cold Weather Preparation Guideline and Checklist, contained in Manual 14D (PDF) Attachment N. These protocols incorporate lessons learned from past severe events, including Winter Storm Elliott (2022), Winter Storm Uri (2021) and Winter Storm Enzo (2025).\n\n**ERCOT Issues Weather Watch**\nERCOT on Jan. 21 said it had issued a Weather Watch from January 24-27 due to forecasted below-freezing temperatures with the possibility of frozen precipitation, higher electrical demand, and the potential for lower reserves. Grid conditions are expected to be normal during an ERCOT Weather Watch, it said.\n\nERCOT President and CEO Pablo Vegas joined Governor Greg Abbott and state officials this week to discuss ongoing preparations for the cold weather moving across Texas over the weekend.\nERCOT is monitoring weather conditions closely and will deploy all available tools to manage the grid, continuing a reliability-first approach to operations. In anticipation of the extreme cold weather, ERCOT is coordinating preparation efforts with the Texas Energy Reliability Council, the Public Utility Commission of Texas, the Texas Division of Emergency Management, and other state agencies, as well as with Market Participants.\n\nAn ERCOT Weather Watch is an advance notification of forecasted significant weather with higher electrical demand and the potential for lower reserves.\n“MISO works behind the scenes to keep power flowing across the region. Our team is prepared and will be working around the clock to monitor conditions and manage the grid as weather conditions evolve,” it said.\n\n**NYISO**\n\nAdequate generating capacity is in place to meet electricity demand under forecasted extreme winter conditions for the period of Saturday, January 24 through Thursday, January 29, according to the NYISO.\n“Our assessment finds there are adequate resources to serve demand on the grid under forecasted conditions, but we’ve also seen generators in recent winters challenged with accessing adequate fuel capacity during very cold conditions,” said Aaron Markham, Vice President of Operations for the New York Independent System Operator. “We continue to work closely with power producers, utility companies, and neighboring grid operators to assess the status of generating and transmission capacity in advance of the cold snap.”\nAs of Friday, January 23, the forecasted peak demand during the cold snap is as follows: • Saturday, January 24: 23,230 megawatts • Sunday, January 25: 23,090 megawatts • Monday, January 26: 23,600 megawatts • Tuesday, January 27: 24,180 megawatts • Wednesday, January 28:\nAccording to NYISO’s 2025-2026 Winter Assessment, 29,893 megawatts (MW) of power resources are available to serve load across the state. That analysis also forecasted peak winter demand to reach 24,200 MW. If necessary, NYISO operators can dispatch up to an additional 2,159 MW through emergency operating procedures to maintain reliability during the cold snap.\nOn Jan. 23, SPP said it was issuing a Conservative Operations Advisory for the entire SPP Balancing Authority (BA) area, effective Saturday, January 24, at 12:00 a.m. CT until an anticipated end time of Monday, January 26, at 12:00 p.m. CT.\n\nConservative Operations Advisories are considered stable operating conditions and do not require the public to conserve energy or take any action."
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+     "title": "Jan. 27 PJM Cold Weather Operations Update",
+     "snippets": [
+      "# Jan. 27 PJM Cold Weather Operations Update\nJanuary 26, 2026\n\n***UPDATED 6 p.m., Tuesday, Jan. 27***\n\nPJM continues to operate through the extreme cold temperatures and corresponding high electricity use brought to the PJM region by Winter Storm Fern.\nDepending on temperatures, PJM could set a new all-time winter peak load this week in the area it serves, which includes 13 states and the District of Columbia.\n\nElectricity demand on Tuesday morning (Jan. 27) was approximately 137,000 MW, lower than forecast due to warmer temperatures and continued school and government closings.\n# Latest Actions\n### Maximum Generation Alert and Load Management Alert\nA Maximum Generation Alert and Load Management Alert currently in effect will expire 11:59 p.m. Jan. 27.\n\nThe alert is targeted at transmission/generation owners, who then determine if any maintenance or testing on equipment can be deferred or canceled. By deferring maintenance, the units stay online and continue to produce energy that is needed.\nPJM issues this alert at the same time as a Load Management Alert, which gives advance notification that load management action may be declared, including non-Emergency and Emergency Demand Response.\n### Low Voltage Alert\nA  Low Voltage Alert remains in effect across its footprint through Jan. 31. A Low Voltage Alert is an additional precautionary alert that does not require any action from customers.\n\nThe alert is issued to heighten awareness and increase planning, analysis and preparation efforts when heavy loads and low voltages are possible in upcoming operating periods, allowing Transmission Owners ample time to take actions to increase voltages resulting in increased transfer capability across the RTO.\n### U.S. Department of Energy Expedited Process for Running Backup Generation\n26), in response to a DOE letter of Jan. 22, 2026, PJM requested an order under section 202(c) of the Federal Power Act authorizing PJM in collaboration with its Transmission Owners to direct the deployment of customer-owned backup generation facilities if needed to avoid or mitigate any load shed event during the current extreme winter weather.\n# Forecast Peaks\nAs of Jan. 27, PJM is expecting to serve the following approximate peak loads through Sunday, Feb. 1:\nDate · Forecast Peak Load\nWednesday, Jan. 28 · 144,400 MW\nThursday, Jan. 29 · 145,300 MW\nFriday, Jan. 30 · 148,000 MW\nSaturday, Jan. 31 · 133,000 MW\nSunday, Feb. 1 · 127,700 MW\nLoad forecasts can be viewed on the PJM Now application, PJM Data Viewer (72 hours) and PJM Data Miner (seven days).\n# Additional Actions\n### U.S. DOE 202c Order Regarding Operating Limits\nPJM currently has sufficient resources to serve load but may implement the order as appropriate given the record electricity demand expected this week.\n### Pre-Emergency Demand Response Called in BGE, DOM, PEPCO\nAlso as a precautionary measure, PJM activated Demand Response customers in parts of the Mid-Atlantic on Sunday, Jan. 25. PJM called on Pre-Emergency Demand Response for BGE, Dominion and Pepco areas for Sunday afternoon/evening to address localized transmission constraints and to preserve the run-time of generators that will be needed for colder weather and higher electricity demand later in the week.\n\nDemand response or load management customers are paid to reduce their electricity consumption to ease load during critical periods.\n### Cold Weather Alert and Conservative Operations Continue Through Feb. 1\nA Cold Weather Alert can also be used to defer or reschedule planned generation maintenance outages and/or transmission outages and/or recall transmission/generator outages, if necessary.\n\nPJM has also issued a Conservative Operations declaration for Jan. 24 through Feb. 1 for advance unit commitments.\n### Maintenance Outage Recall\nAdditionally, PJM issued a generator maintenance outage recall on Jan. 21, requesting for all maintenance outages to be returned to service by Jan. 24 in order to increase the amount of generation available to meet customer demand. The generator maintenance outage recall is expected to remain in place until further notice.\n\nFacebook\n\nX\n\nPinterest\n\nWhatsApp\n\nPrevious article Jan. 25 Update on PJM Cold Weather Operations\n\nNext article PJM Begins Discussion on Creating a Backstop Auction\n\nJason McGovern"
+     ]
+    }
+   ]
+  },
+  "warnings": []
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Chicago Public Schools open Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "cps.edu"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:16+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.cps.edu/media/community-updates/2026/january/schools-reopen-january-26/",
+     "title": "CPS Schools and Offices to Reopen on Monday, January 26 | Chicago ...",
+     "description": "In a letter to families, CPS announces that CPS schools and offices will reopen on Monday, January 26, 2026.",
+     "page_age": "2026-01-25T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.cps.edu&size=128",
+     "snippets": [
+      "Chicago is also operating several warming centers that can be accessed throughout the winter months."
+     ]
+    },
+    {
+     "url": "https://www.cps.edu/media/community-updates/2026/january/classes-canceled-january-23/",
+     "title": "Classes and After-School Activities Canceled on Friday, January ...",
+     "description": "In a letter to families, CPS announces that classes and after-school programming will be canceled on Friday, January 23, 2026.",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.cps.edu&size=128",
+     "snippets": [
+      "We expect that classes will resume for all students on Monday, January 26. Here are some tips to help everyone stay warm during these very cold days: ... All Chicago Park District buildings and Chicago Public Library locations will be open during their normal business hours on Friday, January 23 as options for taking shelter from the cold.",
+      "Anticipamos que las clases se reanudarán para todos los estudiantes el lunes, 26 de enero. Compartimos aquí algunos consejos para ayudar a todos a mantenerse cálidos durante estos días muy fríos · Eviten los viajes al exterior innecesarios. Lleven varias capas de ropa suelta y cálida. Presten particular atención a mantener sus manos, cabeza, orejas, y pies cálidos y secos. Todos los edificios del Distrito de Parques de Chicago y sucursales de la Biblioteca Pública de Chicago estarán abiertos y operando durante sus horarios regulares el viernes, 23 de enero, y son opciones para refugiarse del frío.",
+      "The We Got You Illinois website, which includes a comprehensive list of food pantries, meal programs, and food distribution partners throughout Chicago and Cook County.",
+      "Chicago también está operando varios centros de calefacción que pueden ser accesados durante los meses de invierno."
+     ]
+    },
+    {
+     "url": "https://www.cps.edu/media/community-updates/2026/january/community-letter-01-23-26/",
+     "title": "End of Week Message: Updates for a Frigid Friday | Chicago Public ...",
+     "description": "In a letter to families and staff, Interim Superintendent/CEO Dr. Macquline King shares up-to-date information from across CPS.",
+     "page_age": "2026-01-23T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.cps.edu&size=128",
+     "snippets": [
+      "You can share your feedback by completing this very brief survey by the deadline of Tuesday, January 27, 2026, at noon. The survey provides three options for the 2026–27 calendar and asks you to choose the one you prefer most.",
+      "CPS high school students are encouraged to unlock their potential with real-world experience through an internship this summer! This opportunity is open to all students ages 16 and older, including soon-to-be graduates from the Class of 2026.",
+      "Winter programs are happening (Spots still remain). Find something to get you out and active over winter! There is something for every age group throughout the city, and classes are very affordable. Most programs run January 5 through March 15, 2026.",
+      "The Chicago Board of Education is currently considering what CPS’ academic calendars should look like for the next two school years (SY 2026–27 and SY 2027–28), and they need your feedback!"
+     ]
+    },
+    {
+     "url": "https://www.cps.edu/press-releases/2026/january/chicago-public-schools-cps-closed-tomorrow-friday-123-due-to-severe-weather/",
+     "title": "Chicago Public Schools (CPS) Closed Tomorrow, Friday, 1/23, Due ...",
+     "description": "Phone: 773-553-1620 Website: www.cps.edu Twitter: @chipubschools Facebook: chicagopublicschools · All Chicago Public Schools (CPS) will be closed on Friday January 23, 2026 due to severe weather. Classes will not be in session and CPS buildings will be closed to the public",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.cps.edu&size=128",
+     "snippets": [
+      "In addition to the cancellation of classes, all extracurricular activities, including athletic practices, games and events scheduled for Friday will be canceled. There will be no remote learning for students on Friday, January 23. CPS expects that classes will resume for all students on Monday, January 26 and any missed athletic competitions will be rescheduled."
+     ]
+    },
+    {
+     "url": "https://www.cps.edu/media/community-updates/2026/january/winter-survey/",
+     "title": "Make Your Voice Heard: Respond to the CPS Winter Survey by Feb. ...",
+     "description": "In a letter to families and staff, CPS shares the SY26 winter survey.",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.cps.edu&size=128",
+     "snippets": [
+      "Pueden completar la encuesta de invierno del AE 26 en cps.edu/wintersurvey y obtener más detalles en cps.edu/survey. Como recordatorio, la encuesta terminará el 20 de febrero de 2026 a las 11:59 p. m. Cada sección de la encuesta debe tomar unos cinco a diez minutos en completar.",
+      "En las Escuelas Públicas de Chicago estamos dedicados a asegurar que nuestras familias y personal tengan una voz en nuestro proceso de tomar decisiones sobre asuntos importantes que impactan el Distrito. Una de las maneras que pedimos sus contribuciones es por medio de nuestras encuestas estacionales, y nos complace anunciar que ¡ya está disponible nuestra encuesta de invierno del AE 26! Esta encuesta terminará a las 11:59 p. m. el 20 de febrero de 2026.",
+      "As a reminder, the survey will close on February 20, 2026 at 11:59 p.m. Each section of the survey should take 5–10 minutes to complete. Please note that each section should be done in one sitting, because your data won’t be saved if you close your browser.",
+      "At Chicago Public Schools, we are committed to making sure our families and staff have a voice in our decision-making process around important topics impacting the District. One of the ways we ask for your input is through our seasonal surveys, and we are excited to announce that our SY26 Winter Survey is available now! The survey will close on February 20, 2026 at 11:59 p.m."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Chicago Public Schools open Monday January 26 2026 winter storm",
+   "search_uuid": "97df5b0e-705b-42ae-ada5-bc11a3e07e9e",
+   "latency": 0.3088386870222166
+  }
+ }
+}

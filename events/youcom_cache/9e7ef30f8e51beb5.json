@@ -1,0 +1,96 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "School District of Philadelphia schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "phila.gov",
+   "philasd.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:26+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.phila.gov/2026-01-23-city-of-philadelphia-prepares-for-winter-storm/",
+     "title": "City of Philadelphia Prepares for Winter Storm | Department of ...",
+     "description": "Official website of the City of Philadelphia, includes information on municipal services, permits, licenses, and records for citizens and businesses.",
+     "thumbnail_url": "https://www.phila.gov/media/20160715133810/phila-gov.jpg",
+     "original_thumbnail_url": "https://www.phila.gov/media/20160715133810/phila-gov.jpg",
+     "page_age": "2026-01-23T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.phila.gov&size=128",
+     "snippets": [
+      "Philadelphia Department of Public Health: All City Health Centers will be closed on Monday, January 26, 2026. Patients who have appointments for that day will be contacted by Health Center staff to reschedule those appointments. School District of Philadelphia: The School District of Philadelphia announced that all schools (including the District’s Early Childhood Centers) and the Constance E.",
+      "Clayton Education Center (Central Office) will be closed on Monday, January 26, 2026. All after-school activities including all athletic programs and professional development sessions scheduled for Monday are canceled as well. All students are being sent home today with Chromebooks since schools will be closed on Monday. After Monday, if schools need to remain closed due to inclement weather, students will participate in remote learning from home. District employees will work remotely as well.",
+      "First Judicial District: All courts and offices of the First Judicial District of Pennsylvania (FJD) will be closed on Monday, January 26, 2026, due to inclement weather.",
+      "City Buildings and Services: All City of Philadelphia administrative office buildings will be closed to the public on Monday, January 26, 2026."
+     ]
+    },
+    {
+     "url": "https://www.phila.gov/2026-01-26-updates-on-january-24th-snow-emergency/",
+     "title": "Updates on January 24th Snow Emergency | Department of Streets ...",
+     "description": "City departments and partner agencies updates on Philadelphia’s ongoing response to a major winter storm.",
+     "thumbnail_url": "https://www.phila.gov/media/20260126113245/Winter-Weather-Op-F-01-25-2025-WEB-00030-1050x700.jpg",
+     "original_thumbnail_url": "https://www.phila.gov/media/20260126113245/Winter-Weather-Op-F-01-25-2025-WEB-00030-1050x700.jpg",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.phila.gov&size=128",
+     "snippets": [
+      "January 26, 2026 Allison Miller, Jada McCurry, Sharon Gallagher, and Jeffrey Kolakowski Office of Clean and Green Initiatives, Managing Director’s Office, Department of Streets, Office of the Mayor, Office of Emergency Management · The Philadelphia region has experienced approximately 9.3 inches of total snowfall, along with sleet, ice, and freezing rain, all within a span of less than 12 hours.",
+      "Due to the winter storm, in-person visitations of incarcerated individuals have been canceled at all Philadelphia Department of Prisons facilities on Tuesday, January 27, 2026.",
+      "Second trash collection is suspended in areas of the city that typically receive it during the week of January 26. There will be one collection for trash and recycling throughout the week. With extended periods of below-freezing temperatures in the forecast, the Philadelphia Water Department is deploying additional staff for emergency preparedness and to increase response to reported leaks, water main repairs, and other weather-related issues.",
+      "Read all about frozen pipes from the Philadelphia Water Department. The 24-hour Emergency Hotline will remain open for emergency calls. At any time, all gas leaks or gas-related emergencies should be immediately reported by calling (215) 235-1212. While PECO works to prevent as many outages as possible, severe storms can cause damage and power outages."
+     ]
+    },
+    {
+     "url": "https://www.phila.gov/2026-02-22-city-declares-snow-emergency-for-february-22-storm/",
+     "title": "City declares Snow Emergency for February 22 storm | Office of ...",
+     "description": "With another significant winter storm forecast to impact the region, a Snow Emergency will go into effect Sunday at 4 p.m.",
+     "thumbnail_url": "https://www.phila.gov/media/20260222063341/dd585d89-77db-49ed-a069-1284dbbd61a7.jpg",
+     "original_thumbnail_url": "https://www.phila.gov/media/20260222063341/dd585d89-77db-49ed-a069-1284dbbd61a7.jpg",
+     "favicon_url": "https://you.com/favicon?domain=www.phila.gov&size=128",
+     "snippets": [
+      "February 22, 2026 7 a.m. PHILADELPHIA – With another significant winter storm forecast to impact the region, Mayor Cherelle L.",
+      "Dr. Tony Watlington, Superintendent announced that all school buildings are closed on Monday, February 23, 2026. All School District of Philadelphia schools and Early Childhood Centers, as well as the Constance E. Clayton Education Center (Central Office) will operate virtually.",
+      "If you have been summoned to report for Jury Duty on Monday, February 23, 2026, you are excused and do not need to report. All critical services are expected to remain operational. That includes: Preliminary Arraignment Court, OJR Bail Acceptance, and filings of Emergency Protection from Abuse Petitions at the Stout Center for Criminal Justice (1301 Filbert Street). The Philadelphia Fire Department reminds everyone to clear snow from around the fire hydrants near you.",
+      "In response to the City’s Snow Emergency, the Philadelphia Parking Authority (PPA) will offer a flat 24-hour $5 discounted parking rate at the following Center City garages, beginning at 9 AM on Sunday, February 22, 2026, and continuing until the Snow Emergency is lifted."
+     ]
+    },
+    {
+     "url": "https://www.philasd.org/blog/2026/01/27/virtualjan28/",
+     "title": "All Schools and Offices to Operate Virtually Tomorrow January 28 ...",
+     "description": "Dear School District of Philadelphia Families, · This weekend’s snowstorm and the resulting snow and ice across the region, has continued to yield hazardous travel conditions and ongoing impacts for drivers and commuters",
+     "page_age": "2026-01-27T20:38:54",
+     "favicon_url": "https://you.com/favicon?domain=www.philasd.org&size=128",
+     "snippets": [
+      "Posted on January 27, 2026 Categories: News from SDP",
+      "Based on the conditions due to the inclement weather, out of an abundance of caution and in order to ensure the safety of our entire school community, including our valued staff members who commute from various counties across the region, tomorrow all School District of Philadelphia schools and Early Childhood Centers, as well as the Constance E.",
+      "While the School District of Philadelphia is eager to re-open schools open for in-person learning, the safety and well-being of our students, staff, and families remains our top priority. In accordance with the District’s Inclement Weather Protocol, we are closely monitoring weather conditions across our region.",
+      "Tony B. Watlington Sr., Ed.D. Superintendent The School District of Philadelphia"
+     ]
+    },
+    {
+     "url": "https://www.philasd.org/blog/2026/01/22/proposedfacilitiesmasterplan/",
+     "title": "Announcing the Proposed Facilities Master Plan - The School District ...",
+     "description": "All School District Schools and Offices will be CLOSED Thursday and Friday, November 26th and 27th, in observance of Thanksgiving · SHQIP | العربية | 汉语 | Español | Français | Kreyòl Ayisyen | ខ្មែរ | Português | Pусский | O’zbek tili | українська ...",
+     "page_age": "2026-01-22T16:50:37",
+     "favicon_url": "https://you.com/favicon?domain=www.philasd.org&size=128",
+     "snippets": [
+      "All School District Schools and Offices will be CLOSED Thursday and Friday, November 26th and 27th, in observance of Thanksgiving.",
+      "You can also review the facilities decision-making process, which explains how each school was evaluated and assessed before a recommendation was made.The recommendations will result in many significant investments in the future of education here in Philadelphia.",
+      "The guiding themes were overwhelmingly validated through a citywide survey that received more than 8,000 responses in November and December 2025. Families, staff, and community members from every Philadelphia zip code participated, with more than 70 percent of respondents rating each theme as important or very important, underscoring broad, citywide support for our direction.",
+      "Modernizing South Philadelphia High School’s CTE spaces to be a state-of-the-art CTE hub and add a fifth through eighth grade CTE program."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "School District of Philadelphia schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "ff0c5064-30c9-4dd9-9db8-7b6ba851d3c6",
+   "latency": 0.3587407449958846
+  }
+ }
+}

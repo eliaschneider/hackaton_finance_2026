@@ -1,0 +1,94 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "OPM federal offices Washington DC area operating status unscheduled telework Friday January 30 2026 winter storm",
+  "freshness": "2026-01-26to2026-01-31",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:37+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.popville.com/2026/01/opm-makes-the-call-for-friday/",
+     "title": "OPM Makes the Call for Friday: “Status: Open With Option for ...",
+     "description": "photo by kristenstake From OPM: \"Washington, DC Area Applies to: Friday, January 30, 2026 Status: Open With Option for Unscheduled Leave or Unscheduled Telework Federal agencies in the Washington, DC area are Open and employees have the Option for Unscheduled Leave or Unscheduled Telework.",
+     "thumbnail_url": "https://www.popville.com/wp-content/uploads/2026/01/opm-call-friday-popville.jpg",
+     "original_thumbnail_url": "https://www.popville.com/wp-content/uploads/2026/01/opm-call-friday-popville.jpg",
+     "page_age": "2026-01-29T22:28:19",
+     "favicon_url": "https://you.com/favicon?domain=www.popville.com&size=128",
+     "snippets": [
+      "Telework Employees Not Scheduled to Telework must report to the office on time or notify their supervisor of their intent to use unscheduled leave or unscheduled telework. Employees who request unscheduled telework must be prepared to telework, take unscheduled leave or other paid time off, or a combination-thereby accounting for the entire workday.",
+      "Remote Workers and Telework Employees Scheduled to Telework are expected to begin their workday on time unless requesting unscheduled leave.",
+      "Non-Telework Employees must report to the office on time or notify their supervisor of their intent to use unscheduled leave."
+     ]
+    },
+    {
+     "url": "https://federalnewsnetwork.com/workforce/2026/01/opm-makes-the-call-early-fed-offices-in-dc-closed-on-monday/",
+     "title": "OPM makes the call early: Fed offices in DC closed on Monday - ...",
+     "description": "Most federal employees in the DC metro area will be granted weather and safety leave, with emergency employees, remote and telework employees expected to work.",
+     "page_age": "2026-01-26T16:49:14",
+     "favicon_url": "https://you.com/favicon?domain=federalnewsnetwork.com&size=128",
+     "snippets": [
+      "Most federal employees in the DC metro area will be granted weather and safety leave, with emergency employees, remote and telework employees expected to work. ... With an impending winter storm expected to dump as much as 10 inches of snow — and then freezing rain on top of that — in the Washington, D.C.",
+      "Of those employees who were eligible to telework, 1 million, or 40%, participated in some form of telework, routine or situational. OPM said this was a decrease of 3.6% over 2023. ... Jason Miller is executive editor of Federal News Network and directs news coverage on the people, policy and programs of the federal government. ... Sign up for our daily newsletter and breaking news alerts. Subscribe Now · Federal Executive Forum Artificial Intelligence Strategies in Government Progress and Best Practices 2026",
+      "Federal Executive Forum Secure Cloud Computing Strategies in Government Progress and Best Practices 2026 More",
+      "The number of federal employees able to participate in situational telework or who are full-time teleworkers or remote workers is unclear."
+     ]
+    },
+    {
+     "url": "https://www.reddit.com/r/fednews/comments/1qqn6rv/just_in_opm_for_january_30_2026_open_w_option_for/",
+     "title": "r/fednews on Reddit: Just In: OPM for January 30, 2026 Open w/ ...",
+     "description": "234 votes, 28 comments. Status: Open With Option for Unscheduled Leave or Unscheduled Telework Federal agencies in the Washington, DC area are Open…",
+     "thumbnail_url": "https://share.redd.it/preview/post/1qqn6rv",
+     "original_thumbnail_url": "https://share.redd.it/preview/post/1qqn6rv",
+     "page_age": "2026-01-29T22:26:36",
+     "favicon_url": "https://you.com/favicon?domain=www.reddit.com&size=128",
+     "snippets": [
+      "Status: Open With Option for Unscheduled Leave or Unscheduled Telework Federal agencies in the Washington, DC area are Open and employees have the Option for Unscheduled Leave or Unscheduled Telework. Share ... I’m still snowed in and really my area has not done a good job clearing roads and at night that’s all ice. I don’t have money for repairs ... At this rate with no real melt forecasted until next week I will check OPM Sunday night before waking up early on Monday.",
+      "Ours had explicitly written multiple times this week that unscheduled telework taken when OPM allows unscheduled telework doesn't count towards our cap.",
+      "It is why I didn’t sign a new telework agreement. So I got Monday and Tuesday off this week. More replies ... I wish SSA would post unscheduled telework ... we just say \"we're open\" and if you really can't come in, you can ask your boss for an episodic day but just make sure you don't ask too many times.",
+      "We’re told if teleworking due to weather to not state it’s due to weather. More replies ... One more day. I expect a furlough for Monday! ... probably optimistic, but i think this is extending until at least through next wednesday. the sidewalks in dc looks simply unwalkable"
+     ]
+    },
+    {
+     "url": "https://federalnewsnetwork.com/workforce/2026/01/opm-to-delay-dc-federal-offices-opening-by-1-hour-for-wednesday/",
+     "title": "OPM to delay DC federal offices opening by 1 hour for Wednesday ...",
+     "description": "The Office of Personnel Management determined federal offices would open with employees having the option to take unscheduled leave or unscheduled telework.",
+     "thumbnail_url": "https://federalnewsnetwork.com/wp-content/uploads/2025/01/Winter_Blasts_Washington_66840-scaled.jpg",
+     "original_thumbnail_url": "https://federalnewsnetwork.com/wp-content/uploads/2025/01/Winter_Blasts_Washington_66840-scaled.jpg",
+     "page_age": "2026-01-28T01:05:30",
+     "favicon_url": "https://you.com/favicon?domain=federalnewsnetwork.com&size=128",
+     "snippets": [
+      "Federal employees in the Washington, D.C. area are expected to return to the office Wednesday, albeit with a one-hour delayed opening. The Office of Personnel Management determined federal offices would open with employees having the option to take unscheduled leave or unscheduled telework.",
+      "Agency-issued operating status announcements should include procedures concerning telework, arrival and departure times, and leave requests.” ... Jason Miller is executive editor of Federal News Network and directs news coverage on the people, policy and programs of the federal government. ... Sign up for our daily newsletter and breaking news alerts. Subscribe Now · Federal Executive Forum Secure Cloud Computing Strategies in Government Progress and Best Practices 2026",
+      "OK – final call for Wed. The government will be open, but with a 1-hour delayed start time and with the option for unscheduled telework or unscheduled leave. We realize that many of you are dealing with highly different conditions depending on where you live.",
+      "Federal offices in the DC region had been closed for the last two days except for emergency workers and those who routinely telework or are remote workers."
+     ]
+    },
+    {
+     "url": "https://latest-headlines.com/article/17607/federal-government-in-dc-status-update-amid-winter-storm",
+     "title": "Federal Government in DC: Status Update Amid Winter Storm | Headlines",
+     "description": "As of Monday, January 27, 2026, federal offices in the Washington, DC, area are closed due to an impending winter storm that is expected to bring significant…",
+     "thumbnail_url": "https://latest-headlines.com/images/articles/2026/01/opm-status-dcopm-operating-statusfederal-government-status.jpg",
+     "original_thumbnail_url": "https://latest-headlines.com/images/articles/2026/01/opm-status-dcopm-operating-statusfederal-government-status.jpg",
+     "page_age": "2026-01-27T00:14:22",
+     "favicon_url": "https://you.com/favicon?domain=latest-headlines.com&size=128",
+     "snippets": [
+      "As of Monday, January 27, 2026, federal offices in the Washington, DC, area are closed due to an impending winter storm that is expected to bring significant snowfall and freezing rain. The Office of Personnel Management (OPM) announced the closure on Friday night, implementing a maximum telework policy for the day.",
+      "The OPM's decision to close federal offices and encourage telework comes as part of a broader strategy to manage weather-related disruptions. Federal employees who are telework-eligible are expected to work from home, while non-telework employees are generally granted administrative leave.",
+      "Federal employees and the public can stay informed about the operating status of federal offices through various channels, including the OPM's official website and social media platforms. The OPM's Twitter account and other online resources provide timely updates on office closures, telework policies, and other relevant information.",
+      "As the region continues to face the challenges posed by the winter storm, the OPM's decision to close federal offices and implement a maximum telework policy ensures that the federal government remains resilient and responsive to the needs of its employees and the public."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "OPM federal offices Washington DC area operating status unscheduled telework Friday January 30 2026 winter storm",
+   "search_uuid": "5c850c35-0560-4de1-b83d-2fb289072927",
+   "latency": 0.44468057400081307
+  }
+ }
+}

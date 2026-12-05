@@ -1,0 +1,85 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Baltimore County Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:15+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://patch.com/maryland/perryhall/baltimore-co-schools-make-snow-decision-jan-26-27",
+     "title": "Baltimore Co. Schools Make Snow Decision For Jan. 26, 27 | Perry ...",
+     "description": "The snow and sleet covering the region forced Baltimore County Public Schools to make a schedule decision for Monday and Tuesday classes.",
+     "thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260125/010253/styles/patch_image/public/shutterstock-16828438___25125517965.jpg",
+     "original_thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260125/010253/styles/patch_image/public/shutterstock-16828438___25125517965.jpg",
+     "page_age": "2026-01-25T18:25:15",
+     "favicon_url": "https://you.com/favicon?domain=patch.com&size=128",
+     "snippets": [
+      "27 Board of Education meeting will be rescheduled to Monday, Feb. 2, at 6:30 p.m. Student report cards will be posted in Focus on Feb. 3 at 4 p.m. Staff will receive additional details on the revised grading timeline. ... Sleet fell across Maryland Sunday after 4 to 6 inches of snow covered much of the Baltimore region, causing dangerous travel conditions. A winter storm warning remains in place across all of Maryland through 4 a.m.",
+      "BCPS collaborates with county transportation officials as well as neighboring school systems to confirm weather reports, track the progress of a storm, and determine the condition of streets and sidewalks.",
+      "BALTIMORE COUNTY, MD — All Baltimore County Public Schools buildings and offices will be closed on Monday, Jan. 26, and Tuesday, Jan."
+     ]
+    },
+    {
+     "url": "https://www.wmar2news.com/local/school-closings-for-january-26-2026",
+     "title": "School closings for January 26, 2026",
+     "description": "With snow, sleet, and freezing rain blanketing Maryland on Sunday, schools are making the early call to close on Monday. Here are the district closings.",
+     "thumbnail_url": "https://ewscripps.brightspotcdn.com/dims4/default/402fe33/2147483647/strip/true/crop/1280x672+0+24/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2F77%2F1c%2Fb0de5d2641f497d78ad13688f93a%2Fschool-closed.jpg",
+     "original_thumbnail_url": "https://ewscripps.brightspotcdn.com/dims4/default/402fe33/2147483647/strip/true/crop/1280x672+0+24/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2F77%2F1c%2Fb0de5d2641f497d78ad13688f93a%2Fschool-closed.jpg",
+     "page_age": "2026-01-25T19:45:19",
+     "favicon_url": "https://you.com/favicon?domain=www.wmar2news.com&size=128",
+     "snippets": [
+      "Anne Arundel County: All Anne Arundel County Public Schools buildings will be closed on Monday, January 26. A Code Red is in effect for employees. Unit III Facilities, Operations, and Maintenance personnel must follow the terms of their negotiated agreement and report as required. Baltimore City: Due to inclement weather, Baltimore City Public Schools and the Central Office will be closed on Monday, January 26, 2026. For schools, this is the first day of three traditional winter weather closures, identified in the District calendar in June as make-up days.",
+      "Baltimore County: Due to inclement weather, all BCPS schools and offices will be closed on Monday, January 26, and Tuesday, January 27. The January 27 Board of Education meeting will be rescheduled to Monday, February 2, at 6:30 p.m. Carroll County: Closed Monday, January 26, 2026, for school employees and students. Any scheduled activities for students tomorrow, as well as any community use of school facilities, are canceled. Cecil County: Due to inclement weather, all schools and offices will be closed for students and all staff on Monday, January 26.",
+      "Harford County: Harford County Public Schools will be closed Monday, January 26, 2026, and Tuesday, January 27, 2026. No after-school or evening activities.",
+      "Howard County: All Howard County public schools and office buildings are closed on Monday, January 26, 2026. Schools were already scheduled to be closed for students."
+     ]
+    },
+    {
+     "url": "https://x.com/BaltCoPS/status/2015488659240210529?lang=en",
+     "title": "Baltimore County Public Schools on X: \"WEATHER ALERT: Due to ...",
+     "description": "WEATHER ALERT: Due to inclement weather, all BCPS schools and offices will be closed on Monday, January 26, and Tuesday, January 27. The Jan. 27 Board of Education meeting will be rescheduled to Monday, February 2, at 6:30 p.m.",
+     "thumbnail_url": "https://pbs.twimg.com/media/G_h0HZwWgAAGWB7.jpg:large",
+     "original_thumbnail_url": "https://pbs.twimg.com/media/G_h0HZwWgAAGWB7.jpg:large",
+     "page_age": "2026-01-25T18:15:16",
+     "favicon_url": "https://you.com/favicon?domain=x.com&size=128",
+     "snippets": []
+    },
+    {
+     "url": "https://nottinghammd.com/2026/01/25/baltimore-county-public-schools-to-close-monday-tuesday-due-to-winter-storm/",
+     "title": "Baltimore County Public Schools to close Monday & Tuesday due to ...",
+     "description": "TOWSON, MD—As a major winter storm bears down on Maryland, Baltimore County Public Schools officials are announcing extended closures. All BCPS schools and offices will be closed on Monday, January 26, and Tuesday, January 27. The Jan. 27 Board of Education meeting will be rescheduled to ...",
+     "thumbnail_url": "https://nottinghammd.com/wp-content/uploads/2016/03/cropped-NottinghamMD-logo.jpg",
+     "original_thumbnail_url": "https://nottinghammd.com/wp-content/uploads/2016/03/cropped-NottinghamMD-logo.jpg",
+     "page_age": "2026-01-26T02:20:04",
+     "favicon_url": "https://you.com/favicon?domain=nottinghammd.com&size=128",
+     "snippets": [
+      "TOWSON, MD—As a major winter storm bears down on Maryland, Baltimore County Public Schools officials are announcing extended closures. All BCPS schools and offices will be closed on Monday, January 26, and Tuesday, January 27. The Jan. 27 Board of Education meeting will be rescheduled to Monday, February 2, at 6:30 p.m. Student report cards […]",
+      "Maryland Economic Development Association announces 2026 annual award winners",
+      "Governor Moore delivers 2026 State of the State address [FULL TEXT]"
+     ]
+    },
+    {
+     "url": "https://baltimorecountymd.gov/departments/county-executive/news/baltimore-county-government-announces-monday-closure-due-weather",
+     "title": "Baltimore County Government Announces Monday Closure Due to Weather ...",
+     "description": "Baltimore County Government Announces Monday Closure Due to Weather Conditions",
+     "page_age": "2026-01-25T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=baltimorecountymd.gov&size=128",
+     "snippets": [
+      "Baltimore County government will be closed on Monday, January 26 due to ongoing inclement weather. “The safety of our residents and employees comes first, and with today’s weather, we’ve decided to close Baltimore County government,” said Baltimore County Executive Kathy Klausmeier."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Baltimore County Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "630662ac-99c9-49cd-8230-215d298d4559",
+   "latency": 0.4632015810057055
+  }
+ }
+}

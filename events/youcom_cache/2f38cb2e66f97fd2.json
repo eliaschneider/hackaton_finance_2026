@@ -1,0 +1,22 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Baltimore City Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "baltimorecityschools.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:14+00:00",
+ "response": {
+  "results": {},
+  "metadata": {
+   "query": "Baltimore City Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "cb26fd12-7a77-4062-b9ee-d1cdba267cf9",
+   "latency": 0.3510535310488194
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Cincinnati Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "cps-k12.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:27+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.cps-k12.org/calendar",
+     "title": "Calendar - Cincinnati Public Schools",
+     "description": "Understanding the 2025-26 Report Card · For all U.S. holidays and observances click the link here: https://www.timeanddate.com/holidays/us/",
+     "favicon_url": "https://you.com/favicon?domain=www.cps-k12.org&size=128",
+     "snippets": [
+      "Sunday Monday Tuesday Wednesday Thursday Friday Saturday · Sunday, November 29 · Monday, November 30 · Midterm Week - Dec. 4 · All Day · Tuesday, December 1 · Wednesday, December 2 · Thursday, December 3 · Friday, December 4 · Saturday, December 5 ·",
+      "Sunday Monday Tuesday Wednesday Thursday Friday Saturday · Sunday, November 29 · Monday, November 30 · Tuesday, December 1 · Wednesday, December 2 · Thursday, December 3 · Friday, December 4 · Saturday, December 5 · Sunday, December 6 ·",
+      "Calendar - Cincinnati Public Schools"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Cincinnati Public Schools closed Tuesday January 27 2026 winter storm",
+   "search_uuid": "0a64c865-9def-46c4-a690-9575ceac27d8",
+   "latency": 0.2700836560106836
+  }
+ }
+}

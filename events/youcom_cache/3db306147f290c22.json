@@ -1,0 +1,66 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "OPM federal offices Washington DC area operating status closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "opm.gov"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:20+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/status-archives/26/1/23/Office-Closure_3149/",
+     "title": "US OPM - DC area Federal Government Operating Status : Office Closure",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "page_age": "2026-01-23T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "Applies to: Monday, January 26, 2026 · Federal Offices in the Washington, DC area are Closed. Maximum Telework is in effect. Telework Employees are expected to work. Generally, telework employees may not receive weather and safety leave. Remote Workers are expected to work.",
+      "Employees on Preapproved Leave (paid or unpaid) or other paid time off generally should continue to be charged leave or other paid time off and should not receive weather and safety leave. If you have the OPM DC Status app installed on your mobile device, please note that the app will not send a push notification when OPM changes the Washington, DC area operating status.",
+      "Welcome to opm.gov"
+     ]
+    },
+    {
+     "url": "https://www.opm.gov/news/secrets-of-opm/making-the-call/",
+     "title": "Making the Call",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "page_age": "2026-01-27T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "By Scott Kupor, Director, U.S. Office of Personnel Management January 27, 2026",
+      "When severe weather or other emergencies threaten the National Capital Region, one of the most common questions federal employees and their families ask is simple: Who decides the operating status—and how? Now, this most recent storm we probably all saw coming.",
+      "If a change appears likely, OPM convenes with the Metropolitan Washington Council of Governments regional group that includes more than 200 partners, such as the National Weather Service, WMATA, regional transportation and public works agencies, school districts, and local law enforcement.",
+      "Welcome to opm.gov"
+     ]
+    },
+    {
+     "url": "https://www.opm.gov/about-us/open-government/reference-materials/contingency-plan-for-the-suspension-of-operations-in-the-absence-of-appropriations/",
+     "title": "Contingency Plan for the Suspension of Operations in the Absence ...",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "original_thumbnail_url": "https://www.opm.gov/img/global/opm-seal-share.png",
+     "page_age": "2026-01-27T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.opm.gov&size=128",
+     "snippets": [
+      "Welcome to opm.gov"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "OPM federal offices Washington DC area operating status closed Monday January 26 2026 winter storm",
+   "search_uuid": "3d695f68-4c5a-43a7-b6be-42ad3728b8e2",
+   "latency": 0.3026533620432019
+  }
+ }
+}

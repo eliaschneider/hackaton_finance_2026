@@ -1,0 +1,22 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Pittsburgh Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "pghschools.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:24+00:00",
+ "response": {
+  "results": {},
+  "metadata": {
+   "query": "Pittsburgh Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "a5c6742d-8933-4485-a5a6-69e8fa496b1d",
+   "latency": 0.276184263988398
+  }
+ }
+}

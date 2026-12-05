@@ -1,0 +1,55 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Montgomery County Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "montgomeryschoolsmd.org"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:31+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://ww2.montgomeryschoolsmd.org/departments/publicinfo/community/school-year-2025-2026/Community-Update-20260129-port.html",
+     "title": "Atualização Semanal de MCPS",
+     "description": "29 de janeiro de 2026 · Código Vermelho para sexta, 30 de janeiro – escolas e escritórios permanecem fechados Alguns Locais de Cuidados Infantis Disponíveis | Locais de Distribuição Emergencial de Refeições Ampliados",
+     "page_age": "2026-01-28T18:30:28",
+     "favicon_url": "https://you.com/favicon?domain=ww2.montgomeryschoolsmd.org&size=128",
+     "snippets": []
+    },
+    {
+     "url": "https://ww2.montgomeryschoolsmd.org/press/?id=3865",
+     "title": "MCPS Public Announcements - Montgomery County Public Schools, ...",
+     "description": "Montgomery County Public Schools and all administrative offices are closed tomorrow due to emergency weather conditions. All school, childcare and community activities in school buildings are canceled",
+     "thumbnail_url": "https://www.montgomeryschoolsmd.org/global/mobile/images/facebook_mcps_logo.jpg",
+     "original_thumbnail_url": "https://www.montgomeryschoolsmd.org/global/mobile/images/facebook_mcps_logo.jpg",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=ww2.montgomeryschoolsmd.org&size=128",
+     "snippets": []
+    },
+    {
+     "url": "https://www.montgomeryschoolsmd.org/emergency/closings/",
+     "title": "School Closing and Other Emergency Procedures - Montgomery County ...",
+     "description": "Emergency Information → MCPS Operating Status & Color Codes · Note: The decision to close schools because of weather (or other widespread situation impacting safety) is always for the entire system. A uniform procedure to close all schools is maintained so that the school system can respond ...",
+     "favicon_url": "https://you.com/favicon?domain=www.montgomeryschoolsmd.org&size=128",
+     "snippets": [
+      "The 2025-2026 MCPS traditional school year calendar has one day built in for emergency closures.",
+      "Emergency Closure #2 and beyond: MCPS will identify the \"in person\" make-up days for schools based on those designated in our 2025-2026 school year calendar if necessary.",
+      "The 2025-2026 school year calendar has 11 \"in person\" make-up days identified throughout the year, including 6 at the end of the school year.",
+      "As part of a multi-day inclement weather event (i.e. blizzard, ice storm, etc.)"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Montgomery County Public Schools closed Tuesday January 27 2026 winter storm",
+   "search_uuid": "a3ee5893-3138-463b-9fa3-d3c365ff4adc",
+   "latency": 0.3213203630002681
+  }
+ }
+}

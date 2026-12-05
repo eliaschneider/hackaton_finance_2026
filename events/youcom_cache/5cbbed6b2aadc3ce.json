@@ -1,0 +1,89 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Fairfax County Public Schools closed Wednesday January 28 2026 winter storm",
+  "freshness": "2026-01-24to2026-01-29",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:33+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.ffxnow.com/2026/01/27/fairfax-county-schools-to-close-wednesday-due-to-snow-meal-kits-available/",
+     "title": "Fairfax County schools to close Wednesday due to snow, meal kits ...",
+     "description": "Fairfax County Public Schools has once again canceled classes in the aftermath of Winter Storm Fern. With an abundance of ice and frigid temperatures slowing road and sidewalk cleanups, FCPS announced that schools will be closed tomorrow (Wednesday), though this time, central administrative ...",
+     "thumbnail_url": "https://www.ffxnow.com/files/2026/01/Fairfax-County-school-bus-in-snow-during-Winter-Storm-Fern.jpeg",
+     "original_thumbnail_url": "https://www.ffxnow.com/files/2026/01/Fairfax-County-school-bus-in-snow-during-Winter-Storm-Fern.jpeg",
+     "page_age": "2026-01-29T00:29:07",
+     "favicon_url": "https://you.com/favicon?domain=www.ffxnow.com&size=128",
+     "snippets": [
+      "Fairfax County Public Schools has once again canceled classes in the aftermath of Winter Storm Fern. With an abundance of ice and frigid temperatures slowing road and sidewalk cleanups, FCPS announced that schools will be closed tomorrow (Wednesday), though this time, central administrative offices will open on a two-hour delay.",
+      "In an effort to support students who may be experiencing food insecurity while our schools are closed, Fairfax County Public Schools Food and Nutrition Services (FNS) will be providing meal kits for students tomorrow, Wednesday, January 28, through Friday, January 30. The Food and Nutrition webpage has additional details about the meal kits and where they can be collected. No proof of eligibility or identification is required. Families and staff can refer to the Weather Resources on the FCPS website for additional details about community resources during winter storms, and where to get the latest snow information from Fairfax County and VDOT.",
+      "— Town of Vienna, VA (@TownofViennaVA) January 27, 2026",
+      "— VDOT Northern VA (@VaDOTNOVA) January 27, 2026"
+     ]
+    },
+    {
+     "url": "https://patch.com/virginia/fairfaxcity/fairfax-county-public-schools-updates-wednesday-schedule",
+     "title": "Fairfax County Public Schools Make Decision On Jan. 28 Schedule ...",
+     "description": "Fairfax County Public Schools has made a decision on whether schools and offices will reopen on Wednesday, Jan. 28.",
+     "thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260127/033611/styles/patch_image/public/shutterstock-16828438___27153446957.jpg",
+     "original_thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260127/033611/styles/patch_image/public/shutterstock-16828438___27153446957.jpg",
+     "page_age": "2026-01-27T20:40:50",
+     "favicon_url": "https://you.com/favicon?domain=patch.com&size=128",
+     "snippets": [
+      "In an effort to support students who may be experiencing food insecurity while our schools are closed, FCPS Food and Nutrition Services will be providing meal kits for students on Wednesday, Jan. 28, through Friday, Jan. 30. The Food and Nutrition webpage has additional details about the meal kits and where they can be collected. No proof of eligibility or identification is required. Families and staff can refer to the Weather Resources on the FCPS website for additional details about community resources during winter storms, and where to get the latest snow information from Fairfax County and VDOT.",
+      "FAIRFAX COUNTY, VA — Fairfax County Public Schools decided Tuesday afternoon that schools will be closed on Wednesday, Jan."
+     ]
+    },
+    {
+     "url": "https://x.com/fcpsnews/status/2016244699246264468",
+     "title": "Fairfax Schools 🌟 (@fcpsnews) on X",
+     "description": "❄️ WEATHER ALERT FOR WEDNESDAY, JANUARY 28, 2026 All Fairfax County public schools are closed on WEDNESDAY, JANUARY 28, 2026. Central and school offices will open 2 hours late. Details: https://…",
+     "thumbnail_url": "https://pbs.twimg.com/media/G_sj3rEXUAAZi0b?format=webp&amp;name=large",
+     "original_thumbnail_url": "https://pbs.twimg.com/media/G_sj3rEXUAAZi0b?format=webp&amp;name=large",
+     "page_age": "2026-01-27T20:19:30",
+     "favicon_url": "https://you.com/favicon?domain=x.com&size=128",
+     "snippets": [
+      "❄️ WEATHER ALERT FOR WEDNESDAY, JANUARY 28, 2026 All Fairfax County public schools are closed on WEDNESDAY, JANUARY 28, 2026. Central and school offices will open 2 hours late. Details: https://t.co/zNBBMjWGwr"
+     ]
+    },
+    {
+     "url": "https://www.ffxnow.com/2026/01/26/fairfax-county-facilities-stay-closed-local-council-meetings-canceled-due-to-weather/",
+     "title": "UPDATED: Fairfax County facilities, schools to stay closed on Tuesday ...",
+     "description": "Fairfax County government offices and schools will remain closed tomorrow (Tuesday), as work continues to clean up roads after yesterday's Winter Storm Fern. In addition to closing schools for a second day, Fairfax County Public Schools is canceling all activities on school grounds, including ...",
+     "thumbnail_url": "https://www.ffxnow.com/files/2026/01/Vienna-Town-Hall-in-snow.jpeg",
+     "original_thumbnail_url": "https://www.ffxnow.com/files/2026/01/Vienna-Town-Hall-in-snow.jpeg",
+     "page_age": "2026-01-27T00:44:50",
+     "favicon_url": "https://you.com/favicon?domain=www.ffxnow.com&size=128",
+     "snippets": [
+      "Fairfax County government offices and schools will remain closed tomorrow (Tuesday), as work continues to clean up roads after yesterday's Winter Storm Fern. In addition to closing schools for a second day, Fairfax County Public Schools is canceling all activities on school grounds, including extracurricular programs, team practices, field trips, middle school after-school programs, and",
+      "Vienna Town Hall during Winter Storm Fern on Jan. 25, 2026 (staff photo by Angela Woolsey)",
+      "If the snow-related closures extend to Wednesday (Jan. 28), FCPS students will have an entire week off.",
+      "UPDATE 1/26/2026: All Fairfax County Park Authority facilities will be closed on Tue., Jan. 27. Includes parks, rec centers, golf courses & historic sites. All FCPA camps, programs, classes, events & preschool programs are canceled."
+     ]
+    },
+    {
+     "url": "https://www.newsweek.com/storm-fern-update-list-schools-closed-wednesday-11427746",
+     "title": "Storm Fern Update: List of Schools Closed Wednesday - Newsweek",
+     "description": "In the storm’s aftermath, states across the U.S. have been working to clear snow and ice.",
+     "thumbnail_url": "https://assets.newsweek.com/wp-content/uploads/2026/01/GettyImages-2257952113.jpg?w=1200&amp;crop=1",
+     "original_thumbnail_url": "https://assets.newsweek.com/wp-content/uploads/2026/01/GettyImages-2257952113.jpg?w=1200&amp;crop=1",
+     "page_age": "2026-01-28T12:02:49",
+     "favicon_url": "https://you.com/favicon?domain=www.newsweek.com&size=128",
+     "snippets": [
+      "These include Stafford County Public Schools, Spotsylvania County Public Schools, Loudoun County Public Schools, Arlington Public Schools, Fauquier County Public Schools, Fairfax County Public Schools, and Prince William County Public Schools, as per the outlet."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Fairfax County Public Schools closed Wednesday January 28 2026 winter storm",
+   "search_uuid": "3b16c2f5-00a1-42ee-ba01-df4aa83f1ca5",
+   "latency": 0.4337909940513782
+  }
+ }
+}

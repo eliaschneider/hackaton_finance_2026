@@ -1,0 +1,95 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Cincinnati Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:17+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://eu.cincinnati.com/story/news/education/2026/01/25/cincinnati-public-schools-other-district-closed-monday-jan-26/88349403007/",
+     "title": "Cincinnati Public Schools, other district closed Monday, Jan. 26",
+     "description": "Cincinnati Public School and other area districts have announced they'll be closed Monday, Jan. 26, due to the inclement weather.",
+     "thumbnail_url": "https://www.gannett-cdn.com/presto/2021/02/10/PCIN/7c13de8c-bca3-443a-bf2f-34339cc9ca5f-SchoolBus2.JPG?auto=webp&crop=6277,3531,x0,y358&format=pjpg&width=1200",
+     "original_thumbnail_url": "https://www.gannett-cdn.com/presto/2021/02/10/PCIN/7c13de8c-bca3-443a-bf2f-34339cc9ca5f-SchoolBus2.JPG?auto=webp&crop=6277,3531,x0,y358&format=pjpg&width=1200",
+     "page_age": "2026-01-25T22:34:24",
+     "favicon_url": "https://you.com/favicon?domain=eu.cincinnati.com&size=128",
+     "snippets": [
+      "Downtown Cincinnati is quiet after storm moves through. Here's the latest ... Many school districts across Greater Cincinnati will be closed on Monday after a major winter storm brought several inches of snow and frigid temperatures over the weekend.",
+      "Cincinnati Public Schools, the largest district in the region, announced all of its schools will be closed Monday, Jan. 26, due to the snow and ice from the winter storm."
+     ]
+    },
+    {
+     "url": "https://www.wlwt.com/article/greater-cincinnati-schools-closing-snow-storm-fern-ice-list/70128253",
+     "title": "LIST: Schools closing, moving to virtual learning Monday after ...",
+     "description": "Schools and school districts across Greater Cincinnati have either canceled class Monday or are moving to virtual learning to begin the week as a result of a major winter weather system.",
+     "thumbnail_url": "https://kubrick.htvapps.com/htv-prod/ibmig/cms/image/wlwt/37403146-37403146.jpg?crop=1.00xw:1.00xh;0,0&amp;resize=1200:*",
+     "original_thumbnail_url": "https://kubrick.htvapps.com/htv-prod/ibmig/cms/image/wlwt/37403146-37403146.jpg?crop=1.00xw:1.00xh;0,0&amp;resize=1200:*",
+     "page_age": "2026-01-26T14:01:12",
+     "favicon_url": "https://you.com/favicon?domain=www.wlwt.com&size=128",
+     "snippets": [
+      "Updated: 9:00 AM EST Jan 26, 2026 Editorial Standards ⓘ ... Schools and school districts across Greater Cincinnati have either canceled class Monday or are moving to virtual learning to begin the week as a result of a major winter weather system.SEE CLOSURES LIST HERE // SEE LATEST FORECAST HEREA Winter Storm Warning has been issued for our entire region through Monday afternoon.Our area's biggest district, Cincinnati Public Schools, has canceled class Monday.",
+      "The University of Cincinnati (in-person classes), Northern Kentucky University (remote/virtual) and Xavier University (operating remotely) are also impacted Monday.See full list of closures below:Schools closed Monday Achievepoint Career AcademyAldersgate Christian AcademyAlliance Academy of CincinnatiAll Saints SchoolATA College (Schedule B, Monday 1/26)Banyan High SchoolBatavia Local SchoolsBeckfield College - Florence (moved to remote)Bellevue Independent Schools (Monday closed NTI day)Bethel Tate Local SchoolsBishop Brossart High SchoolBlanchester Local SchoolsBlessed Sacrament SchoolBoone",
+      "Schools and school districts across Greater Cincinnati have either canceled class Monday or are moving to virtual learning to begin the week as a result of a major winter weather system. SEE CLOSURES LIST HERE // SEE LATEST FORECAST HERE ... A Winter Storm Warning has been issued for our entire region through Monday afternoon.",
+      "AND WHEN YOU FACTOR IN THE WINDS, WIDESPREAD WIND CHILLS NOW BELOW ZERO. SO SEVEN BELOW IS THE WIND IN CINCINNATI, SIX BELOW IN SPRINGBORO. SAME THING IN FLORENCE. AND FOR TODAY WE ARE UNDER A COLD WEATHER ADVISORY THAT GOES UNTIL 6:00 TONIGHT. AND THEN IT GETS UPGRADED TO THE EXTREME COLD WARNING FOR THE OVERNIGHT WINDCHILLS AS LOW AS 15 TO 25 BELOW."
+     ]
+    },
+    {
+     "url": "https://www.cincinnati.com/live-story/weather/2026/01/26/snow-storm-live-updates-see-ohio-snow-emergency-level-road-conditions-snow-levels-news-today/88352875007/",
+     "title": "Snow storm live updates. See travel impact, road conditions, news ...",
+     "description": "High snow emergency levels remain on roads as Ohio and Kentucky dig out from a foot of snow.",
+     "thumbnail_url": "https://www.cincinnati.com/gcdn/authoring/authoring-images/2026/01/26/PCIN/88369500007-012626-drone-snow-downtown-15.JPG?crop=7161,4028,x0,y0&width=3200&height=1800&format=pjpg&auto=webp",
+     "original_thumbnail_url": "https://www.cincinnati.com/gcdn/authoring/authoring-images/2026/01/26/PCIN/88369500007-012626-drone-snow-downtown-15.JPG?crop=7161,4028,x0,y0&width=3200&height=1800&format=pjpg&auto=webp",
+     "page_age": "2026-01-27T12:44:42",
+     "favicon_url": "https://you.com/favicon?domain=www.cincinnati.com&size=128",
+     "snippets": [
+      "Jan. 26, 2026Updated Jan. 27, 2026, 7:44 a.m.",
+      "The tristate area is under a cold weather advisory due to a prolonged arctic outbreak until 6 p.m. Jan. 26. Starting at 6 p.m., the advisory will be upgraded to an extreme cold warning through noon Tuesday, Jan.",
+      "The city was serving about 200 people at the daytime shelter at St. Anthony Center at 1615 Republic St. on Monday, Jan. 26, officials said.",
+      "CPS and most other schools were also closed Monday, Jan. 26, as Winter Storm Fern brought record snowfall over the weekend."
+     ]
+    },
+    {
+     "url": "https://www.hindustantimes.com/world-news/us-news/cincinnati-school-closings-on-jan-26-see-list-of-schools-closing-after-winter-storm-101769421110673.html",
+     "title": "Cincinnati school closings on Jan 26: See list of schools closing ...",
+     "description": "Greater Cincinnati schools adjust schedules as winter storm impacts region, causing many to cancel in-person classes or shift to virtual learning.",
+     "thumbnail_url": "https://www.hindustantimes.com/ht-img/img/2026/01/26/1600x900/logo/photo-1755448546227-934c05a91d63_1769424247327_1769424270721.jpg",
+     "original_thumbnail_url": "https://www.hindustantimes.com/ht-img/img/2026/01/26/1600x900/logo/photo-1755448546227-934c05a91d63_1769424247327_1769424270721.jpg",
+     "page_age": "2026-01-26T10:49:53",
+     "favicon_url": "https://you.com/favicon?domain=www.hindustantimes.com&size=128",
+     "snippets": [
+      "The storm is expected to significantly impact travel, with road conditions likely to be most dangerous on Sunday and Monday. ... I write interesting scoops related to Hollywood, entertainment, K-pop, K dramas and US news. ... Stay updated with US News covering politics, crime, weather, local events, and sports highlights. Get the latest on Donald Trump and American politics along with Horoscope 2026.",
+      "Schools and districts across Greater Cincinnati are adjusting schedules to start the week as a major winter storm impacts the region. A winter storm warning remains in effect through Monday afternoon in the region. This resulted in many schools canceling in-person classes or shifting to virtual learning.",
+      "Cincinnati Public Schools has canceled classes for Monday, while Miami University in Oxford also announced it will not hold classes on what was supposed to be the first day of the spring semester, as reported by WLWT. Schools in Greater Cincinnati are responding to a major winter storm with schedule changes.",
+      "The following is a list of schools that have announced closures for Monday due to the ongoing winter storm, as reported by WLWT."
+     ]
+    },
+    {
+     "url": "https://www.usatoday.com/story/news/nation/2026/01/25/snowstorm-canceled-classes-from-nyc-ohio-tennessee/88351910007/",
+     "title": "Schools close due to massive winter storm in NYC, Ohio, Georgia, more",
+     "description": "The massive snowstorm that has blanketed large swaths of the country has caused shools to cancel classes. See where.",
+     "thumbnail_url": "https://www.usatoday.com/gcdn/authoring/authoring-images/2026/01/25/USAT/88352686007-usatsi-27889043.jpg?crop=4560,2566,x0,y237&width=3200&height=1801&format=pjpg&auto=webp",
+     "original_thumbnail_url": "https://www.usatoday.com/gcdn/authoring/authoring-images/2026/01/25/USAT/88352686007-usatsi-27889043.jpg?crop=4560,2566,x0,y237&width=3200&height=1801&format=pjpg&auto=webp",
+     "page_age": "2026-01-25T22:12:30",
+     "favicon_url": "https://you.com/favicon?domain=www.usatoday.com&size=128",
+     "snippets": [
+      "Updated Jan. 25, 2026, 5:12 p.m. ET ... The massive winter storm that has blanketed a wide swath of the country has caused school districts to cancel classes for at least Monday, Jan. 26.",
+      "Other area districts that will be closed Jan. 26 include Northwest Local School District, Sycamore Community Schools and North College Hill City Schools. Cincinnati closures: Districts closed Monday due to snowstorm",
+      "26-27 as the multi-day storm began to comb through the region on Jan. 24, followed by Clarksville-Montgomery County School System, Metro Nashville Public Schools, Williamson County Schools and several others. Nashville school closures: What schools are closed next week as winter storm hits Tennessee · Cincinnati Public Schools, the largest district in the region, announced all of its schools will close Monday, Jan.",
+      "26, but faculty may still hold classes remotely, according to the school. Essential campus personnel in facilities, dining services and public safety are all still asked to report to campus if possible, according to the university. This is a developing story that will be updated as more closures are announced. Contributing: Rachel Wegner, Nashville Tennessean; Aaron Valdez, Cincinnati Enquirer; The Columbus Dispatch"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Cincinnati Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "34305b11-e3c4-4652-9ec9-b8bf2ba6d76d",
+   "latency": 0.4863266450120136
+  }
+ }
+}

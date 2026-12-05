@@ -205,3 +205,14 @@ def test_index_export_with_extra_columns(tmp_path, monkeypatch):
     ev = data.event_view(t, date(2026, 1, 27))
     assert 0 <= ev["headline"] <= 100
     demo_week.event_levels(df)
+
+
+def test_miss_explanation_shows_under_the_chart_on_storm_days(demo):
+    # The cached You.com Research answers (events/miss_explanations.json) belong to the forecast
+    # miss, not to escalations: they must show on Jan 27 whether or not an order is waiting.
+    from events.explain import explanation_for
+
+    if not explanation_for(date(2026, 1, 27)):
+        pytest.skip("no cached explanation for Jan 27")
+    at = AppTest.from_file(DASH, default_timeout=60).run()  # opens on Jan 27
+    assert any("forecast miss" in e.label for e in at.expander)

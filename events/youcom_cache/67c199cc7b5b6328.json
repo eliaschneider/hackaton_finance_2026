@@ -1,0 +1,93 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Montgomery County Public Schools closed Wednesday January 28 2026 winter storm",
+  "freshness": "2026-01-24to2026-01-29",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:35+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://patch.com/maryland/rockville/montgomery-co-schools-county-offices-make-snow-decision-jan-28-29",
+     "title": "Montgomery Co. Schools Make Snow Decision For Jan. 28, 29 | ...",
+     "description": "The weekend winter storm forced Montgomery County school officials to make schedule decisions for classes on Wednesday and Thursday.",
+     "thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260127/041012/styles/patch_image/public/shutterstock-16828438___27160351250.jpg",
+     "original_thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260127/041012/styles/patch_image/public/shutterstock-16828438___27160351250.jpg",
+     "page_age": "2026-01-27T21:15:21",
+     "favicon_url": "https://you.com/favicon?domain=patch.com&size=128",
+     "snippets": [
+      "As of Tuesday afternoon, cleanup and restoration efforts across Montgomery County are still underway following Sunday’s snow and ice storm. Frigid temperatures are slowing snow and ice removal.",
+      "Updates about make-up days will be shared as soon as school officials have a fuller picture of the impact as a result of this week's storm.",
+      "For the latest snow operation status, visit the Winter Storm Information Portal.",
+      "MCPS has prioritized cleanup at schools identified as school meal distribution sites. On Wednesday, these nine schools will be open for meal pickup between noon and 2 p.m. Families will receive two days worth of meals for Wednesday and Thursday."
+     ]
+    },
+    {
+     "url": "https://bethesdamagazine.com/2026/01/27/mcps-closed-wednesday-thursday/",
+     "title": "MCPS: Schools closed Wednesday and Thursday",
+     "description": "MCPS announced that its offices and schools will remain closed Wednesday and Thursday as low temperatures slow snow and ice removal.",
+     "thumbnail_url": "https://bethesdamagazine.com/wp-content/uploads/2026/01/Image-5.jpeg",
+     "original_thumbnail_url": "https://bethesdamagazine.com/wp-content/uploads/2026/01/Image-5.jpeg",
+     "page_age": "2026-01-28T15:02:33",
+     "favicon_url": "https://you.com/favicon?domain=bethesdamagazine.com&size=128",
+     "snippets": [
+      "January 27, 2026 4:26 p.m. | Updated: January 28, 2026 10:02 a.m. ... A snow plow clears roads in Germantown. Photo credit: Mariam Bukhari · Montgomery County Public Schools (MCPS) announced Tuesday afternoon that its offices and schools will remain closed Wednesday and Thursday as low temperatures slow snow and ice removal following last weekend’s winter storm Fern.",
+      "State law requires school districts to have at least 180 days of instruction each school year. In its 2025-2026 calendar, MCPS included 181 days. This means of the three snow days so far, only two will need to be made up. The calendar also includes several contingency days available for the district to add to the calendar if additional closures occur, several of which have already passed.",
+      "Copyright © 2026 Today Media.",
+      "Our 2026 Primary Election Voters Guide is here!"
+     ]
+    },
+    {
+     "url": "https://mocoshow.com/2026/01/27/frigid-temperatures-delay-reopening-as-additional-two-day-closure-is-announced/",
+     "title": "Frigid Temperatures Delay Reopening as Additional Two-Day Closure ...",
+     "description": "Montgomery County Public Schools announced Tuesday afternoon that all schools and offices will remain closed on Wednesday, January 28, and Thursday, January 29, as cleanup efforts continue following Sunday’s snow […]",
+     "thumbnail_url": "https://mocoshow.com/wp-content/uploads/2026/01/IMG_3574.jpeg",
+     "original_thumbnail_url": "https://mocoshow.com/wp-content/uploads/2026/01/IMG_3574.jpeg",
+     "page_age": "2026-01-27T21:15:48",
+     "favicon_url": "https://you.com/favicon?domain=mocoshow.com&size=128",
+     "snippets": [
+      "Montgomery County Public Schools announced Tuesday afternoon that all schools and offices will remain closed on Wednesday, January 28, and Thursday, January 29, as cleanup efforts continue following Sunday’s snow and ice storm."
+     ]
+    },
+    {
+     "url": "https://mocoshow.com/2026/01/26/school-closing-delay-prediction-for-wednesday-jan-28th/",
+     "title": "School Closing/Delay Prediction For Wednesday, Jan. 28th - The ...",
+     "description": "The region continues digging out from a winter storm that dropped between 5 and 10 inches of snow and sleet across most of the county, with a few isolated areas […]",
+     "thumbnail_url": "https://mocoshow.com/wp-content/uploads/2026/01/IMG_3663.jpeg",
+     "original_thumbnail_url": "https://mocoshow.com/wp-content/uploads/2026/01/IMG_3663.jpeg",
+     "page_age": "2026-01-27T00:40:36",
+     "favicon_url": "https://you.com/favicon?domain=mocoshow.com&size=128",
+     "snippets": [
+      "With roughly 36 hours remaining for the county and school system to make significant progress, conditions remain questionable. Based on the current pace of cleanup and lingering impacts from the storm, the outlook is not especially optimistic. Pencil Prediction for Wednesday, January 28: 4 Pencils ✏️✏️✏️✏️",
+      "The region continues digging out from a winter storm that dropped between 5 and 10 inches of snow and sleet across most of the county, with a few isolated areas reporting even higher totals (or 29 inches if you have an iPhone 😊). On Sunday, Montgomery County Public Schools (MCPS) announced the decision to close schools and offices on Monday, a day that was already scheduled as a no school day for students, and Tuesday as well.",
+      "October 10 & 11, 2026 The MoCo Epic is a festival celebrating mountain biking, natural surface trails, and the community that makes this region..."
+     ]
+    },
+    {
+     "url": "https://www.wmar2news.com/local/school-closings-delays-for-wednesday-january-28-2026",
+     "title": "School closings & delays for Wednesday, January 28, 2026",
+     "description": "School closings are already rolling in for Wednesday, January 28, 2026 following Maryland's major Sunday snow storm.",
+     "thumbnail_url": "https://ewscripps.brightspotcdn.com/dims4/default/e2c456d/2147483647/strip/true/crop/1280x672+0+24/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Ffc%2Fb4%2F163623cb498f81caca66eccfcde3%2Fschool-closings-web.jpg",
+     "original_thumbnail_url": "https://ewscripps.brightspotcdn.com/dims4/default/e2c456d/2147483647/strip/true/crop/1280x672+0+24/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Ffc%2Fb4%2F163623cb498f81caca66eccfcde3%2Fschool-closings-web.jpg",
+     "page_age": "2026-01-28T13:04:09",
+     "favicon_url": "https://you.com/favicon?domain=www.wmar2news.com&size=128",
+     "snippets": [
+      "BALTIMORE — School closings are already rolling in for Wednesday, January 28, 2026 following Maryland's major Sunday snow storm. Anne Arundel County Public Schools - All AACPS buildings will be closed on Wednesday, January 28. A Code Red is in effect for employees.",
+      "Montgomery County Public Schools - All Montgomery County Public Schools and offices are closed on Wednesday, January 28. A code red is in effect. Prince George's County Public Schools - Code Yellow. All schools and offices are closed. Emergency personnel only must report to work. Queen Anne's County Public Schools- Schools will be closed on Wednesday January 28, 2026.",
+      "Baltimore County Public Schools - All BCPS schools and offices will be closed on Wednesday, January 28, due to the ongoing impact of the winter storm and hazardous road conditions.",
+      "Talbot County Public Schools - All Talbot County Public Schools and administrative offices will be closed on Wednesday, January 28. Employees: Code Orange. See Also: School closings for Tuesday, January 27, 2026"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Montgomery County Public Schools closed Wednesday January 28 2026 winter storm",
+   "search_uuid": "3f6e01ad-1358-4253-8f22-bd843f5cbb3a",
+   "latency": 0.3985697379685007
+  }
+ }
+}

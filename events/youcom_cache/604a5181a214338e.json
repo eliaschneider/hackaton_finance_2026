@@ -1,0 +1,82 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "DC government offices operating status delayed opening Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "dc.gov",
+   "mayor.dc.gov"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:28+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://mayor.dc.gov/release/dc-government-operate-modified-posture-monday-january-26",
+     "title": "DC Government to Operate in Modified Posture on Monday, January ...",
+     "description": "(Washington, DC) – This evening, Mayor Muriel Bowser announced that DC Government will operate in a modified posture on Monday, January 26. Essential employees should report to work as regularly scheduled. Non-essential employees who can perform their job duties remotely will work remotely.",
+     "page_age": "2026-01-25T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=mayor.dc.gov&size=128",
+     "snippets": [
+      "There will be no trash, recycling, and food waste collection on Monday, January 26 and residents may experience delays throughout the week due to the amount of ice and snow in some alleys. DPW will work throughout the week to restore normal collection operations as quickly as possible. Leaf collection remains suspended. Residents are encouraged to sign up for free email and text alerts and updates through AlertDC, the District’s emergency public notification system, at alert.dc.gov. The snow emergency remains in effect through Tuesday, January 27 at 9:30 am.",
+      "Hypothermia Shelters The following hypothermia shelters are currently open around the clock through Tuesday, January 27 at 7 am:",
+      "The community is asked to wait until eight hours after the end of the storm to request snow removal through 311.",
+      "DPW recommends that restaurant owners bring in all furniture and other elements within the outdoor dining areas, except for the barriers. Failure to do so may result in damage to the furniture or other materials. Business owners should clear their sidewalks of snow within eight daylight hours of the storm’s end."
+     ]
+    },
+    {
+     "url": "https://dpw.dc.gov/release/dc-government-operate-modified-posture-monday-january-26",
+     "title": "DC Government to Operate in Modified Posture on Monday, January ...",
+     "description": "(Washington, DC) – This evening, Mayor Muriel Bowser announced that DC Government will operate in a modified posture on Monday, January 26. Essential employees should report to work as regularly scheduled. Non-essential employees who can perform their job duties remotely will work remotely.",
+     "page_age": "2026-01-25T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=dpw.dc.gov&size=128",
+     "snippets": [
+      "There will be no trash, recycling, and food waste collection on Monday, January 26 and residents may experience delays throughout the week due to the amount of ice and snow in some alleys. DPW will work throughout the week to restore normal collection operations as quickly as possible. Leaf collection remains suspended. Residents are encouraged to sign up for free email and text alerts and updates through AlertDC, the District’s emergency public notification system, at alert.dc.gov. The snow emergency remains in effect through Tuesday, January 27 at 9:30 am.",
+      "Hypothermia Shelters The following hypothermia shelters are currently open around the clock through Tuesday, January 27 at 7 am:",
+      "The community is asked to wait until eight hours after the end of the storm to request snow removal through 311.",
+      "DPW recommends that restaurant owners bring in all furniture and other elements within the outdoor dining areas, except for the barriers. Failure to do so may result in damage to the furniture or other materials. Business owners should clear their sidewalks of snow within eight daylight hours of the storm’s end."
+     ]
+    },
+    {
+     "url": "https://snow.dc.gov/release/dc-public-schools-closed-tuesday-january-27-dc-government-open-10-am",
+     "title": "DC Public Schools Closed on Tuesday, January 27, DC Government ...",
+     "description": "(Washington, DC) – Today, Mayor Muriel Bowser announced DC Public Schools will be closed on Tuesday, January 27. Families with students enrolled at a public charter school should expect to hear directly from their school and can also check here to see if their school has changes to their ...",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=snow.dc.gov&size=128",
+     "snippets": [
+      "(Washington, DC) – Today, Mayor Muriel Bowser announced DC Public Schools will be closed on Tuesday, January 27. Families with students enrolled at a public charter school should expect to hear directly from their school and can also check here to see if their school has changes to their operating posture."
+     ]
+    },
+    {
+     "url": "https://dpw.dc.gov/release/dc-public-schools-closed-tuesday-january-27-dc-government-open-10-am",
+     "title": "DC Public Schools Closed on Tuesday, January 27, DC Government ...",
+     "description": "(Washington, DC) – Today, Mayor Muriel Bowser announced DC Public Schools will be closed on Tuesday, January 27. Families with students enrolled at a public charter school should expect to hear directly from their school and can also check here to see if their school has changes to their ...",
+     "page_age": "2026-01-27T03:15:05",
+     "favicon_url": "https://you.com/favicon?domain=dpw.dc.gov&size=128",
+     "snippets": [
+      "(Washington, DC) – Today, Mayor Muriel Bowser announced DC Public Schools will be closed on Tuesday, January 27. Families with students enrolled at a public charter school should expect to hear directly from their school and can also check here to see if their school has changes to their operating posture."
+     ]
+    },
+    {
+     "url": "https://mayor.dc.gov/release/dc-public-schools-closed-wednesday-january-28-dc-government-open-10am",
+     "title": "DC Public Schools Closed on Wednesday, January 28, DC Government ...",
+     "description": "(Washington, DC) – Today, Mayor Muriel Bowser announced DC Public Schools will be closed on Wednesday, January 28. Families with students enrolled at a public charter school should expect to hear directly from their school and can also check here to see if their school has changes to their ...",
+     "page_age": "2026-01-27T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=mayor.dc.gov&size=128",
+     "snippets": [
+      "(Washington, DC) – Today, Mayor Muriel Bowser announced DC Public Schools will be closed on Wednesday, January 28. Families with students enrolled at a public charter school should expect to hear directly from their school and can also check here to see if their school has changes to their operating posture."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "DC government offices operating status delayed opening Tuesday January 27 2026 winter storm",
+   "search_uuid": "3ce4cd63-32aa-4492-a36f-3943452c3eca",
+   "latency": 0.34921478608157486
+  }
+ }
+}

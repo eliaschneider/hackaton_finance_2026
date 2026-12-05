@@ -1,0 +1,93 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Prince William County Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:26+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://patch.com/virginia/woodbridge-va/prince-william-co-public-schools-decide-classes-jan-26",
+     "title": "Prince William Co. Public Schools Decide On Classes For Jan. 26 ...",
+     "description": "The winter storm has forced Prince William County Public Schools to make a schedule decision for Monday classes.",
+     "thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260125/023824/styles/patch_image/public/shutterstock-16828438___25143155343.jpg",
+     "original_thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260125/023824/styles/patch_image/public/shutterstock-16828438___25143155343.jpg",
+     "page_age": "2026-01-25T20:12:04",
+     "favicon_url": "https://you.com/favicon?domain=patch.com&size=128",
+     "snippets": [
+      "MANASSAS, VA — Due to the state of emergency in Virginia and the forecast for snow and sleet through Monday morning, all Prince William County Public Schools and offices will be closed on Monday, Jan.",
+      "Teaching staff may voluntarily elect, but are not required, to employ \"telework\" or other work-at-home strategies to enter data, grade student papers, or otherwise supplement their normal work efforts. Time spent in this manner is strictly voluntary and shall not be counted against contract hours or otherwise compensated."
+     ]
+    },
+    {
+     "url": "https://www.bristowbeat.com/stories/prince-william-county-schools-calls-code-red-for-monday-jan-26,148145",
+     "title": "Prince William County Schools: Code Red, Monday, Jan. 26 - Bristow ...",
+     "description": "Prince William County Schools has declared a Code Red, for Monday, Jan. 26. While students already had off, all schools will be closed, and no one except inclement weather employees will need …",
+     "thumbnail_url": "https://alpha.creativecirclecdn.com/bristowbeat/original/20260125-204550-95a-Screen%20Shot%202026-01-25%20at%208.45.33%20PM.png.jpg",
+     "original_thumbnail_url": "https://alpha.creativecirclecdn.com/bristowbeat/original/20260125-204550-95a-Screen%20Shot%202026-01-25%20at%208.45.33%20PM.png.jpg",
+     "page_age": "2026-01-25T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.bristowbeat.com&size=128",
+     "snippets": [
+      "The Prince William County School Board has adopted the 2026-27 instructional calendar, designed with input from families and staff.",
+      "What to have in vehicle if staying off the roads during the winter storm is not an option."
+     ]
+    },
+    {
+     "url": "https://www.princewilliamtimes.com/localnews/breaking-prince-william-schools-call-off-weekend-activities-starting-saturday-night/article_03c9570d-9412-4852-b45c-ff2033daa761.html",
+     "title": "Prince William schools call off weekend activities | Localnews ...",
+     "description": "Prince William County schools have canceled all weekend activities starting at 8 p.m. on Saturday – and extending all day Sunday –ahead of the expected winter storm.",
+     "thumbnail_url": "https://bloximages.newyork1.vip.townnews.com/princewilliamtimes.com/content/tncms/assets/v3/editorial/8/3d/83d156a6-e4f0-11ef-a3b9-ab55f12b3fce/67a55e18dccff.image.jpg?crop=628%2C330%2C0%2C44",
+     "original_thumbnail_url": "https://bloximages.newyork1.vip.townnews.com/princewilliamtimes.com/content/tncms/assets/v3/editorial/8/3d/83d156a6-e4f0-11ef-a3b9-ab55f12b3fce/67a55e18dccff.image.jpg?crop=628%2C330%2C0%2C44",
+     "page_age": "2026-01-24T02:15:47",
+     "favicon_url": "https://you.com/favicon?domain=www.princewilliamtimes.com&size=128",
+     "snippets": [
+      "Prince William County schools have canceled all weekend activities starting at 8 p.m. on Saturday – and extending all day Sunday –ahead of the expected winter storm, the school division announced Friday.",
+      "But whether the storm will deliver the first snow day of the year for county students remains to be seen. Students were already off today, Friday, Jan. 23, and are scheduled to be off on Monday, Jan. 26 due to a teacher workday.",
+      "In Manassas Park, there is still a school board meeting scheduled for Monday Jan. 26.",
+      "The county is under a winter storm warning from 11 p.m. on Saturday, Jan. 24 to 4 a.m. on Sunday, Jan."
+     ]
+    },
+    {
+     "url": "https://www.princewilliamtimes.com/localnews/alert-prince-william-schools-closed-on-code-red-monday/article_03c9570d-9412-4852-b45c-ff2033daa761.html",
+     "title": "UPDATED: Prince William County school closed Monday Code Red | ...",
+     "description": "Prince William County schools will be closed on a Code Red status on Monday, Jan. 26, the school division announced Sunday.",
+     "thumbnail_url": "https://bloximages.newyork1.vip.townnews.com/princewilliamtimes.com/content/tncms/assets/v3/editorial/8/3d/83d156a6-e4f0-11ef-a3b9-ab55f12b3fce/67a55e18dccff.image.jpg?crop=628%2C330%2C0%2C44",
+     "original_thumbnail_url": "https://bloximages.newyork1.vip.townnews.com/princewilliamtimes.com/content/tncms/assets/v3/editorial/8/3d/83d156a6-e4f0-11ef-a3b9-ab55f12b3fce/67a55e18dccff.image.jpg?crop=628%2C330%2C0%2C44",
+     "page_age": "2026-01-25T17:55:50",
+     "favicon_url": "https://you.com/favicon?domain=www.princewilliamtimes.com&size=128",
+     "snippets": [
+      "All Prince William County, Manassas and Manassas Park schools will be closed on Monday, Jan. 26 due to the ongoing winter storm, all three school divisions announced Sunday.",
+      "Prince William County schools are closed on a Code Red status on Monday, Jan. 26, which means:",
+      "Like much of Northern Virginia, Prince William County remains under a winter storm warning until Monday morning.",
+      "The Prince William Times will continue to provide updates throughout the coming storm."
+     ]
+    },
+    {
+     "url": "https://www.princewilliamtimes.com/localnews/storm-closure-update-potomac-mills-to-reopen-at-1-p-m-county-government-schools-closed/article_574c7e4e-7bcf-4959-897e-92ef56cf0710.html",
+     "title": "STORM CLOSURE UPDATE: Potomac Mills to reopen at 1 p.m.; county ...",
+     "description": "Potomac Mills mall was CLOSED on Sunday, Jan. 24 · Northern Virginia Community College",
+     "thumbnail_url": "https://bloximages.newyork1.vip.townnews.com/princewilliamtimes.com/content/tncms/assets/v3/editorial/3/d3/3d3f5bef-8396-4658-a4d4-7bf57b4e52cd/6929b376e3272.image.jpg?crop=1763%2C926%2C0%2C124&amp;resize=1200%2C630&amp;order=crop%2Cresize",
+     "original_thumbnail_url": "https://bloximages.newyork1.vip.townnews.com/princewilliamtimes.com/content/tncms/assets/v3/editorial/3/d3/3d3f5bef-8396-4658-a4d4-7bf57b4e52cd/6929b376e3272.image.jpg?crop=1763%2C926%2C0%2C124&amp;resize=1200%2C630&amp;order=crop%2Cresize",
+     "page_age": "2026-01-26T18:05:37",
+     "favicon_url": "https://you.com/favicon?domain=www.princewilliamtimes.com&size=128",
+     "snippets": [
+      "The National Museum of the Marine Corps in Triangle is closed on Sunday, Jan. 25 and remained closed on Monday, Jan. 26, as it is following the status of Quantico Marine Corps base, according to its website. Prince William Forest Park closed on Saturday, Jan.",
+      "26. Virginia officials are continuing to urge residents to stay off the roads as much as possible on Monday to allow plows to continue clearing secondary and neighborhood roads. Here is an updated list of the closures we know about so far: All Prince William County government offices, recreation facilities and the judicial center are all closed on Monday, Jan.",
+      "26, according to the Office of Personnel Management. No word yet about Tuesday. The Marine Corps Base Quantico is operating on Code Red status on Monday, which means the base is closed for normal operations and only \"mission essential\" personnel are expected to report to work. All Prince William County, Manassas and Manassas Park schools are closed on Monday, Jan.",
+      "26. No word yet on Tuesday. In Prince William County, students already had the day off Monday for a teacher workday."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Prince William County Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "56ccbccf-5478-4bf1-8563-7ca8cd653eec",
+   "latency": 0.4220327869988978
+  }
+ }
+}

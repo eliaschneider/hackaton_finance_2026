@@ -1,0 +1,84 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Loudoun County Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T17:54:21+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://patch.com/virginia/ashburn/loudoun-county-public-schools-decide-classes-jan-26",
+     "title": "Loudoun County Public Schools Decide On Classes For Jan. 26 | ...",
+     "description": "The winter storm has forced Loudoun County Public Schools to make a schedule decision for Monday classes.",
+     "thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260125/031901/styles/patch_image/public/shutterstock-16828438___25151754383.jpg",
+     "original_thumbnail_url": "https://patch.com/img/cdn20/shutterstock/714975/20260125/031901/styles/patch_image/public/shutterstock-16828438___25151754383.jpg",
+     "page_age": "2026-01-25T20:19:03",
+     "favicon_url": "https://you.com/favicon?domain=patch.com&size=128",
+     "snippets": [
+      "ASHBURN, VA — Due to the state of emergency in Virginia and the forecast for snow and sleet through Monday morning, all Loudoun County Public Schools and administrative offices will be closed on Monday, Jan.",
+      "School officials will continue to monitor road and weather conditions and will provide an update on Monday regarding school status for Tuesday. By subscribing, you agree to Patch's Privacy Policy and Terms of Use. To learn more about how the district make sweather-related decisions and for optional learning resources, please visit the Inclement Weather webpage. ... By subscribing, you agree to Patch's Privacy Policy and Terms of Use. Heavy Sleet Likely As VA Winter Storm Continues: Snow Totals, Forecast",
+      "Storm Alters Work Schedule For DC-Area Federal Employees On Monday",
+      "Parents also may sign up for the Loudoun Alert 2.0 system offered by Loudoun Government."
+     ]
+    },
+    {
+     "url": "https://www.loudountimes.com/news/lcps-closed-on-monday/article_e2c62c61-2474-44ec-85bf-5c34419f2961.html",
+     "title": "LCPS closed on Monday | News | loudountimes.com",
+     "description": "Loudoun County Public Schools and administrative offices are closed on Monday Jan. 26, the school system announced Sunday afternoon. All activities on school campuses are canceled.",
+     "thumbnail_url": "https://bloximages.newyork1.vip.townnews.com/loudountimes.com/content/tncms/assets/v3/editorial/d/5a/d5ad5d66-5d70-11ee-bacb-7311e36f1420/65148a69bbf97.image.png?crop=1522%2C799%2C0%2C280&amp;resize=1200%2C630&amp;order=crop%2Cresize",
+     "original_thumbnail_url": "https://bloximages.newyork1.vip.townnews.com/loudountimes.com/content/tncms/assets/v3/editorial/d/5a/d5ad5d66-5d70-11ee-bacb-7311e36f1420/65148a69bbf97.image.png?crop=1522%2C799%2C0%2C280&amp;resize=1200%2C630&amp;order=crop%2Cresize",
+     "page_age": "2026-01-25T19:05:05",
+     "favicon_url": "https://you.com/favicon?domain=www.loudountimes.com&size=128",
+     "snippets": [
+      "Sign up for newsletters that bring Loudoun County to your inbox.",
+      "Who's the Guru? It's you – local voters in the Best of Loudoun contest who pick the best the county has to offer."
+     ]
+    },
+    {
+     "url": "https://dailyvoice.com/article/snow-day-for-students-after-winter-storm-shuts-schools-in-loudoun-county/",
+     "title": "Snow Day For Students After Winter Storm Shuts Down Schools In ...",
+     "description": "Maryland and Virginia school districts aren’t taking chances after a powerful winter storm swept through the region, prompting widespread closures Monday as snow and ice lingered on roads.As many as 10 inches of snow fell throughout the re…",
+     "thumbnail_url": "https://edge.dailyvoice.com/upload/1500x500_0Y2NVwR.jpg?width=1280",
+     "original_thumbnail_url": "https://edge.dailyvoice.com/upload/1500x500_0Y2NVwR.jpg?width=1280",
+     "page_age": "2026-01-25T23:22:11",
+     "favicon_url": "https://you.com/favicon?domain=dailyvoice.com&size=128",
+     "snippets": [
+      "Facebook @dvzak Email me Read More Stories 01/25/2026 6:18 p.m. As many as 10 inches of snow fell throughout the region on Sunday, Jan. 25, forcing schools, airports, government offices, and many businesses to announce plans to shut down on Monday, Jan. 26."
+     ]
+    },
+    {
+     "url": "https://www.loudounnow.com/news/education/school-government-closures-stretch-into-tuesday/article_586047e4-9201-417e-94c6-543b07d287ed.html",
+     "title": "School, Government Closures Stretch Into Tuesday | Education | ...",
+     "description": "Loudoun County Public Schools will remain closed Tuesday, Jan. 27, as school crews work to clear campuses and contractors work to clear neighborhood streets and sidewalks following Winter Storm Fern.",
+     "thumbnail_url": "https://bloximages.chicago2.vip.townnews.com/loudounnow.com/content/tncms/assets/v3/editorial/2/6c/26c3a2fa-e24a-4d2e-b468-61cb47ac0f40/6977d6141f25f.image.jpg?crop=1100%2C578%2C0%2C20",
+     "original_thumbnail_url": "https://bloximages.chicago2.vip.townnews.com/loudounnow.com/content/tncms/assets/v3/editorial/2/6c/26c3a2fa-e24a-4d2e-b468-61cb47ac0f40/6977d6141f25f.image.jpg?crop=1100%2C578%2C0%2C20",
+     "page_age": "2026-01-26T19:32:00",
+     "favicon_url": "https://you.com/favicon?domain=www.loudounnow.com&size=128",
+     "snippets": [
+      "The Loudoun County Government will also be closed, along with the General District, Circuit, and Juvenile and Domestic Relations Courts, Office of the Clerk of the Circuit Court, and commuter buses."
+     ]
+    },
+    {
+     "url": "https://www.aol.com/news/snow-day-two-schools-closed-211600063.html",
+     "title": "Aol",
+     "description": "For premium support please call:",
+     "page_age": "2026-01-26T21:17:54",
+     "favicon_url": "https://you.com/favicon?domain=www.aol.com&size=128",
+     "snippets": [
+      "Among the school districts in the region to announce closures as of 4 p.m. on Jan. 26:"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "Loudoun County Public Schools closed Monday January 26 2026 winter storm",
+   "search_uuid": "2f300acf-db52-4934-820b-2019ffae0ee1",
+   "latency": 0.42289800400612876
+  }
+ }
+}
