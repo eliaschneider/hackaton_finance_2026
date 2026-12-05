@@ -59,6 +59,13 @@ PAGE_SIZE = 50
 MAX_PAGES = 3
 HUMAN_SENDER_TYPES = frozenset({"user", "human", "member", "person"})
 _NAMES: dict[str, str] = {}  # sender_id -> display name, filled by OasisClient.whoami()
+# The risk officer's name as shown on the desk and in the approval record. Messages from the key's
+# account (the one the desk posts answers with) are labelled with it instead of the account name.
+APPROVER_NAME_DEFAULT = "Oishi"
+
+
+def approver_name(account_name: str = "") -> str:
+    return os.environ.get("OASIS_APPROVER_NAME") or APPROVER_NAME_DEFAULT or account_name
 REQUEST_PREFIX = "ESCALATION"
 
 _APPROVE_TOKEN = re.compile(r"(approve[d]?|yes|✅|👍)[.!]*", re.IGNORECASE)
@@ -202,9 +209,10 @@ class OasisClient:
             r = self.http.get(f"{self.base}/me", headers=self.headers, timeout=HTTP_TIMEOUT_S)
             r.raise_for_status()
             me = r.json()
-            if me.get("user_id") and me.get("name"):
-                _NAMES[str(me["user_id"])] = str(me["name"])
-            return str(me.get("name") or "")
+            name = approver_name(str(me.get("name") or ""))
+            if me.get("user_id") and name:
+                _NAMES[str(me["user_id"])] = name
+            return name
         except Exception:
             return ""
 

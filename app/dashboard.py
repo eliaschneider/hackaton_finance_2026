@@ -957,7 +957,7 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     default = date(2026, 1, 27) if date(2026, 1, 27) in days else days[0]
     if st.session_state.get("day") not in days:
         st.session_state["day"] = default
-    st.session_state.setdefault("reveal", True)
+    st.session_state.setdefault("reveal", False)  # U4: actual load hidden until "Reveal outcome"
     if st.session_state.get("view") not in VIEWS:
         st.session_state["view"] = VIEWS[0]
     day = st.session_state["day"]
@@ -968,9 +968,9 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     for n, (c, (d, label, reveal, view)) in enumerate(zip(cols, story), 1):
         c.button(f"{STORY.index((d, label, reveal, view)) + 1} · {label}", key=f"story-{d}", on_click=_jump,
                  args=(d, reveal, view), width="stretch", type="primary" if d == day else "secondary")
-    cols[-2].button("◀ Previous day", key="day-prev", on_click=_jump, args=(days[max(i - 1, 0)],),
+    cols[-2].button("◀ Previous day", key="day-prev", on_click=_jump, args=(days[max(i - 1, 0)], False),
                     width="stretch", disabled=i == 0)
-    cols[-1].button("Next day ▶", key="day-next", on_click=_jump, args=(days[min(i + 1, len(days) - 1)],),
+    cols[-1].button("Next day ▶", key="day-next", on_click=_jump, args=(days[min(i + 1, len(days) - 1)], False),
                     width="stretch", disabled=i == len(days) - 1)
 
     log = data.decision_log(t, day, human)
@@ -983,7 +983,7 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     with left.container(border=True):
         a, b = st.columns([3, 2])
         a.markdown("**POWER DEMAND ON THIS DAY**")
-        b.toggle("Show what happened", key="reveal")
+        b.toggle("Reveal outcome", key="reveal")
         st.plotly_chart(day_forecast_chart(t, day, reveal, human), width="stretch")
         st.markdown("Triangles: hours the agent asked to trade. Filled = traded, hollow = not traded.")
     with right.container(border=True):
