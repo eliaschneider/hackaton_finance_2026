@@ -376,3 +376,27 @@ def test_models_verdict_in_plain_words(demo, monkeypatch):
     text = " ".join(s.value for s in list(at.success) + list(at.warning))
     assert "stays in charge" in text or "takes over" in text
     assert "skill_vs_pjm" not in text and "coverage_80" not in text  # no raw field names on screen
+
+
+def test_approvals_tab_pages_back_in_time(demo):
+    from approval import audit
+
+    for k in range(23):  # 23 orders: pages of 10 -> 10, 10, 3
+        audit.record("decision", f"o{k:02d}", verdict="APPROVE", approver="dashboard", approved_mw=5.0)
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert not at.exception, at.exception
+    table = [df.value for df in at.dataframe if "order_id" in df.value.columns and "verdict" in df.value.columns][0]
+    assert len(table) == 10 and table.iloc[0]["order_id"] == "o22"  # newest first
+    older = [b for b in at.button if b.key == "audit-older"][0]
+    assert [b for b in at.button if b.key == "audit-newer"][0].disabled
+    older.click().run()
+    older = [b for b in at.button if b.key == "audit-older"][0]
+    older.click().run()
+    table = [df.value for df in at.dataframe if "order_id" in df.value.columns and "verdict" in df.value.columns][0]
+    assert list(table["order_id"]) == ["o02", "o01", "o00"]
+    assert [b for b in at.button if b.key == "audit-older"][0].disabled
+
+
+def test_approvals_tab_empty_state_explains_how_to_record(demo):
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert any("Show an example request" in m.value for m in at.markdown)
