@@ -111,3 +111,16 @@ def test_committed_store_covers_the_seed():
         assert c["verified"] == (c["verdict"] in ("verified", "corroborated"))
         if c["verified"]:
             assert c["source_url"].startswith("http") and c["excerpt"]
+
+
+def test_with_badges_adds_columns_for_the_dashboard(tmp_path):
+    import pandas as pd
+
+    path = tmp_path / "v.json"
+    [c] = verify.judge([obs()], parse_hits(REPLY), "q", "w")
+    verify.save([c], path)
+    df = pd.DataFrame({"day": [date(2026, 1, 26), date(2026, 1, 27)],
+                       "institution": ["Baltimore City Public Schools"] * 2})
+    out = verify.with_badges(df, path)
+    assert out["check"].str.startswith("✅").tolist() == [True, False]
+    assert out["check_url"].tolist()[1] is None

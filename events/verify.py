@@ -268,6 +268,17 @@ def verification_table(path: Path = STORE_PATH):
     return df
 
 
+def with_badges(observations, path: Path = STORE_PATH):
+    """Observations table plus `check` (badge label), `check_url` and `check_excerpt` columns,
+    matched on (day, institution). Rows with no stored check get "Not checked"."""
+    df = observations.copy()
+    found = [verification_for(d, i, path) or {} for d, i in zip(df["day"], df["institution"])]
+    df["check"] = [f.get("badge", BADGES["not_checked"]) for f in found]
+    df["check_url"] = [f.get("source_url") or None for f in found]
+    df["check_excerpt"] = [f.get("excerpt", "") for f in found]
+    return df
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--offline", action="store_true", help="cached replies only; no paid calls")

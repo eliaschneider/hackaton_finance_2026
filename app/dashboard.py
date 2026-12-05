@@ -263,9 +263,15 @@ def main() -> None:
         if not ob.empty:
             ob = ob[ob["day"] == day]
             if len(ob):
-                st.dataframe(ob[["zone", "institution", "status", "announced_at", "url"]], hide_index=True,
-                             width="stretch",
-                             column_config={"url": st.column_config.LinkColumn("Source")})
+                from events.verify import with_badges  # You.com check, read from events/verifications.json
+
+                ob = with_badges(ob)
+                st.dataframe(ob[["zone", "institution", "status", "announced_at", "url", "check", "check_url",
+                                 "check_excerpt"]], hide_index=True, width="stretch",
+                             column_config={"url": st.column_config.LinkColumn("Source"),
+                                            "check": "You.com check (after the fact)",
+                                            "check_url": st.column_config.LinkColumn("Check source"),
+                                            "check_excerpt": "Quoted"})
     with right:
         st.subheader("Simulated P&L (illustrative)")
         st.plotly_chart(pnl_chart(t.replay["pnl"], extra, day), width="stretch")
