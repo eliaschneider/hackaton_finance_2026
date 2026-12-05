@@ -438,6 +438,70 @@ def example_request(t: data.Tables, day: date) -> None:
             st.caption(st.session_state[f"{key}-via"])
 
 
+MODEL_NAMES = {"lgbm-v1": "Our model (LightGBM, champion)", "pjm-band-v1": "PJM's forecast + fixed band (challenger)"}
+
+
+def _score_chart(models: list[dict], metric: str, title: str, target: float | None = None) -> go.Figure:
+    f = go.Figure()
+    for window, color in (("test", OURS), ("storm", PJM)):
+        f.add_trace(go.Bar(x=[MODEL_NAMES.get(m["model_id"], m["model_id"]) for m in models],
+                           y=[(m.get(window) or {}).get(metric) for m in models],
+                           name="Weeks before the storm (decides)" if window == "test" else "Storm, Jan 26-29 (shown only)",
+                           marker_color=color, texttemplate="%{y:.0%}", textposition="outside",
+                           hovertemplate="%{x}: %{y:.1%}<extra></extra>"))
+    if target is not None:
+        f.add_hline(y=target, line_dash="dot", line_color="#666", annotation_text=f"target {target:.0%}",
+                    annotation_position="top left")
+    f.update_layout(**(LAYOUT | dict(height=300, hovermode="closest", barmode="group")), title=title,
+                    yaxis=dict(tickformat=".0%"))
+    return _grid(f)
+
+
+def models_tab() -> None:
+    """Champion vs challenger, each backtested on its own Archil fork of the same frozen data, and
+    the promotion gate's verdict. Reads out/archil/comparison.json (archil_runner)."""
+    c = data.comparison()
+    st.subheader("Which forecast model may trade")
+    if not c:
+        st.markdown("No model comparison yet. Run `python -m archil_runner.run_forks`.")
+        return
+    v, snap, models = c["verdict"], c["snapshot"], c["models"]
+    where = ("on **Archil**: one frozen snapshot, one fork per model, so both models see identical data"
+             if c.get("backend") == "archil" else "**locally** (Archil not used for this record)")
+    st.markdown(f"Both models were backtested {where}.")
+    kept = v["status"] == "champion kept"
+    (st.success if kept else st.warning)(
+        f"**{v['status'].capitalize()}: {MODEL_NAMES.get(v['promoted_model'], v['promoted_model'])}.** {v['reason']}.")
+    a, b = st.columns(2)
+    a.plotly_chart(_score_chart(models, "coverage_80", "Actual load inside our 80% range", target=0.8),
+                   width="stretch")
+    b.plotly_chart(_score_chart(models, "skill_vs_pjm", "Error cut vs PJM's own forecast"), width="stretch")
+    rows = []
+    for m in models:
+        t, sw = m.get("test") or {}, m.get("storm") or {}
+        rows.append({"Model": MODEL_NAMES.get(m["model_id"], m["model_id"]), "Role": m["role"],
+                     "Status": m["status"], "Range hit (80% target)": t.get("coverage_80"),
+                     "Better than PJM": t.get("skill_vs_pjm"), "Pinball loss (MW)": t.get("pinball_loss"),
+                     "Days tested": t.get("n_days"), "Storm range hit": sw.get("coverage_80"),
+                     "Archil fork": (m.get("fork_id") or "")[:13], "Run (s)": m.get("seconds")})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                 column_config={k: st.column_config.NumberColumn(format="percent")
+                                for k in ("Range hit (80% target)", "Better than PJM", "Storm range hit")}
+                 | {"Pinball loss (MW)": st.column_config.NumberColumn(format="%.0f")})
+    checks = [{"Check": k.replace("_", " "), "Champion": x.get("champion"), "Challenger": x.get("challenger"),
+               "Challenger better": "yes" if x.get("challenger_better") else "no",
+               "Decides promotion": "no (reported)" if x.get("gated") is False else "yes"}
+              for k, x in v.get("checks", {}).items()]
+    st.markdown("**Promotion gate.** The challenger replaces the champion only if it is better on skill against "
+                "PJM and on range coverage, in the weeks before the storm. The storm itself is never used to decide.")
+    st.dataframe(pd.DataFrame(checks), hide_index=True, width="stretch")
+    if v.get("storm"):
+        st.caption(f"Storm window: {v['storm']}.")
+    st.caption(f"Snapshot {snap.get('sha256', '')[:12]}… ({snap.get('bytes', 0) / 1e6:.1f} MB"
+               + (f", Archil disk {snap['disk_id']}" if snap.get("disk_id") else "")
+               + f"), checkpoint {snap.get('checkpoint', '')[:40]}. Record created {str(c.get('created_at', ''))[:16]} UTC.")
+
+
 def approvals_review() -> None:
     """Manager view of the compliance log (approval/audit.py): every escalation, the answer, who gave
     it and how fast, the exact Oasis messages, and whether the hash chain is intact."""
@@ -524,7 +588,9 @@ def main() -> None:
             st.info(n)
     st.markdown("<style>.stMarkdown p, .stMarkdown li, .stMarkdown td, .stMarkdown th "
                 "{font-size: 18px;}</style>", unsafe_allow_html=True)
-    desk, approvals_tab, walk, about = st.tabs(["Desk", "Approvals", "Walkthrough", "About"])
+    desk, models_tab_, approvals_tab, walk, about = st.tabs(["Desk", "Models", "Approvals", "Walkthrough", "About"])
+    with models_tab_:
+        models_tab()
     with approvals_tab:
         approvals_review()
     with walk:
