@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:EmergencyProcedures xmlns:ns2="http://www.pjm.com/external/schemas/emergencyprocedures/v1">
+    <EmergencyMessage>
+        <messageId>104997</messageId>
+        <messageType>TLR</messageType>
+        <postedTimestamp>2026-02-01T02:42Z</postedTimestamp>
+        <canceledTimestamp>2026-02-03T07:54Z</canceledTimestamp>
+        <message>A TLR Level 0 has been issued for control of flowgate 59, AEP-DOM Interface&lt;br/&gt;&lt;br/&gt;&lt;a href="https://emergencyprocedures.pjm.com/ep/pages/viewposting.jsf?id=104997"&gt;View Posting&lt;/a&gt;</message>
+        <pjmDrill>false</pjmDrill>
+        <pjmCP>false</pjmCP>
+        <priority>Informational</priority>
+        <applicableStartTime>2026-02-01T02:40Z</applicableStartTime>
+        <applicableEndTime>2026-02-02T10:00Z</applicableEndTime>
+        <effectiveStartTime>2026-02-01T02:40Z</effectiveStartTime>
+        <effectiveEndTime>2026-02-02T10:00Z</effectiveEndTime>
+        <Region>
+            <regionName>PJM-RTO</regionName>
+            <regionType>RTO</regionType>
+        </Region>
+    </EmergencyMessage>
+    <EmergencyMessage>
+        <messageId>104992</messageId>
+        <messageType>Synchronized Reserve Event</messageType>
+        <postedTimestamp>2026-01-31T10:23Z</postedTimestamp>
+        <canceledTimestamp>2026-01-31T10:29Z</canceledTimestamp>
+        <message>100% Synchronized Reserve Event has been initiated for the PJM_RTO region.&lt;br/&gt;&lt;br/&gt;&lt;a href="https://emergencyprocedures.pjm.com/ep/pages/viewposting.jsf?id=104992"&gt;View Posting&lt;/a&gt;</message>
+        <pjmDrill>false</pjmDrill>
+        <pjmCP>false</pjmCP>
+        <priority>Action</priority>
+        <applicableStartTime>2026-01-31T10:23Z</applicableStartTime>
+        <applicableEndTime>2026-01-31T10:29Z</applicableEndTime>
+        <effectiveStartTime>2026-01-31T10:23Z</effectiveStartTime>
+        <effectiveEndTime>2026-01-31T10:29Z</effectiveEndTime>
+        <Region>
+            <regionName>PJM-RTO</regionName>
+            <regionType>RTO</regionType>
+        </Region>
+    </EmergencyMessage>
+    <EmergencyMessage>
+        <messageId>104984</messageId>
+        <messageType>Low Voltage Alert</messageType>
+        <postedTimestamp>2026-01-26T19:05Z</postedTimestamp>
+        <canceledTimestamp>2026-02-01T04:59Z</canceledTimestamp>
+        <message>A Low Voltage Alert has been issued for 01.27.2026 Day &amp; Midnight .
+Additional Comments: Low voltage alert issued 1.27.26 through 1.31.26&lt;br/&gt;&lt;br/&gt;&lt;a href="https://emergencyprocedures.pjm.com/ep/pages/viewposting.jsf?id=104984"&gt;View Posting&lt;/a&gt;</message>
+        <pjmDrill>false</pjmDrill>
+        <pjmCP>false</pjmCP>
+        <priority>Alert</priority>
+        <applicableStartTime>2026-01-26T19:00Z</applicableStartTime>
+        <applicableEndTime>2026-02-01T04:59Z</applicableEndTime>
+        <effectiveStartTime>2026-01-26T19:00Z</effectiveStartTime>
+        <effectiveEndTime>2026-02-01T04:59Z</effectiveEndTime>
+        <Region>
+            <regionName>PJM-RTO</regionName>
+            <regionType>RTO</regionType>
+        </Region>
+    </EmergencyMessage>
+    <EmergencyMessage>
+        <messageId>104969</messageId>
+        <messageType>Conservative Operations</messageType>
+        <postedTimestamp>2026-01-22T23:10Z</postedTimestamp>
+        <canceledTimestamp>2026-02-03T05:00Z</canceledTimestamp>
+        <message>A Conservative Operations event has been issued from 00:00 on 01.24.2026 through 23:59 on 02.02.2026 due to advanced unit commitments, fuel, and emissions limitations&lt;br/&gt;&lt;br/&gt;&lt;a href="https://emergencyprocedures.pjm.com/ep/pages/viewposting.jsf?id=104969"&gt;View Posting&lt;/a&gt;</message>
+        <pjmDrill>false</pjmDrill>
+        <pjmCP>false</pjmCP>
+        <priority>Alert</priority>
+        <applicableStartTime>2026-01-24T05:00Z</applicableStartTime>
+        <applicableEndTime>2026-02-03T04:59Z</applicableEndTime>
+        <effectiveStartTime>2026-01-22T23:10Z</effectiveStartTime>
+        <effectiveEndTime>2026-02-03T04:59Z</effectiveEndTime>
+        <Region>
+            <regionName>PJM-RTO</regionName>
+            <regionType>RTO</regionType>
+        </Region>
+    </EmergencyMessage>
+    <EmergencyMessage>
+        <messageId>104967</messageId>
+        <messageType>Maintenance Outage Recall</messageType>
+        <postedTimestamp>2026-01-21T18:26Z</postedTimestamp>
+        <canceledTimestamp>2026-02-03T05:01Z</canceledTimestamp>
+        <message>A Maintenance Outage Recall Informational message has been issued.  PJM is recalling all active generator maintenance outage tickets within the identified Regions. Member companies have until 13:24 on 01.24.2026 to end maintenance outages or the outages will become forced outages.&lt;br/&gt;&lt;br/&gt;&lt;a href="https://emergencyprocedures.pjm.com/ep/pages/viewposting.jsf?id=104967"&gt;View Posting&lt;/a&gt;</message>
+        <pjmDrill>false</pjmDrill>
+        <pjmCP>false</pjmCP>
+        <priority>Informational</priority>
+        <applicableStartTime>2026-01-21T18:24Z</applicableStartTime>
+        <applicableEndTime>2026-02-03T04:59Z</applicableEndTime>
+        <effectiveStartTime>2026-01-21T18:24Z</effectiveStartTime>
+        <effectiveEndTime>2026-02-03T04:59Z</effectiveEndTime>
+        <Region>
+            <regionName>PJM-RTO</regionName>
+            <regionType>RTO</regionType>
+        </Region>
+    </EmergencyMessage>
+    <EmergencyMessage>
+        <messageId>104966</messageId>
+        <messageType>Cold Weather Alert</messageType>
+        <postedTimestamp>2026-01-21T17:59Z</postedTimestamp>
+        <canceledTimestamp>2026-02-03T05:00Z</canceledTimestamp>
+        <message>A Cold Weather Alert has been issued from 00:01 on 01.24.2026 through 23:59 on 02.02.2026 Per M-13, members are expected to perform the following:
+TRANSMISSION/GEN DISPATCHERS review plans to determine if any maintenance/testing, scheduled/being performed, on any monitoring, control, transmission/generating equipment can be deferred/canceled.
+GEN DISPATCHERS:
+-Review &amp; update unit parameters in Markets Gateway (MG) through the Cold Weather Alert period paying particular attention to accurate Start-up &amp; Notification, Min/Max Run Time, Eco Min/Max and Emergency Min/Max.
+-Submit alternate fuel capability &amp; resource limitations via MG.
+-Review fuel supply/delivery schedules for greater than normal operation of units.
+-Provide PJM with estimate of time needed to return any unit on a Planned Outage. This 'Early Return Time' should be updated in eDART &amp; will not affect the Planned Outage est. end date.
+-Dual fuel units, confirm equipment is functional &amp; amount of alternate fuel available.
+-Update PLS schedule parameters as indicated in Manual 11 Section 2.3.4.&lt;br/&gt;&lt;br/&gt;&lt;a href="https://emergencyprocedures.pjm.com/ep/pages/viewposting.jsf?id=104966"&gt;View Posting&lt;/a&gt;</message>
+        <pjmDrill>false</pjmDrill>
+        <pjmCP>false</pjmCP>
+        <priority>Alert</priority>
+        <applicableStartTime>2026-01-24T05:01Z</applicableStartTime>
+        <applicableEndTime>2026-02-03T04:59Z</applicableEndTime>
+        <effectiveStartTime>2026-01-21T17:57Z</effectiveStartTime>
+        <effectiveEndTime>2026-02-03T04:59Z</effectiveEndTime>
+        <Region>
+            <regionName>PJM-RTO</regionName>
+            <regionType>RTO</regionType>
+        </Region>
+    </EmergencyMessage>
+    <EmergencyMessage>
+        <messageId>104960</messageId>
+        <messageType>Cold Weather Advisory</messageType>
+        <postedTimestamp>2026-01-20T14:45Z</postedTimestamp>
+        <canceledTimestamp>2026-02-03T05:01Z</canceledTimestamp>
+        <message>A Cold Weather Advisory has been issued from 00:00 on 01.24.2026 through 23:59 on 02.02.2026 . &lt;p&gt; Per M-13, members are expected to perform the following:
+- Prepare to take freeze protection actions such as erecting temporary windbreaks or shelters, positioning heaters, verifying heat trace systems, or draining equipment prone to freezing
+- Review weather forecasts determine any forecasted operational changes, and notify PJM of any changes
+- Members are to update eDART/Markets Gateway by entering unit specific operation limitations associated with cold weather preparedness. &lt;/p&gt;&lt;p&gt; Operating limitations include:
+- Generator capability and availability
+- Fuel supply and inventory concerns
+- Fuel switching capabilities
+- Environmental constraints
+- Generating unit minimums (design temperature, historical operating temperature or current cold weather performance temperature as determined by an engineering analysis)
+- Start-up issues&lt;/p&gt;&lt;br/&gt;&lt;br/&gt;&lt;a href="https://emergencyprocedures.pjm.com/ep/pages/viewposting.jsf?id=104960"&gt;View Posting&lt;/a&gt;</message>
+        <pjmDrill>false</pjmDrill>
+        <pjmCP>false</pjmCP>
+        <priority>Advisory</priority>
+        <applicableStartTime>2026-01-24T05:00Z</applicableStartTime>
+        <applicableEndTime>2026-02-03T04:59Z</applicableEndTime>
+        <effectiveStartTime>2026-01-20T14:45Z</effectiveStartTime>
+        <effectiveEndTime>2026-02-03T04:59Z</effectiveEndTime>
+        <Region>
+            <regionName>PJM-RTO</regionName>
+            <regionType>RTO</regionType>
+        </Region>
+    </EmergencyMessage>
+</ns2:EmergencyProcedures>
