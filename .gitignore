@@ -238,6 +238,7 @@ out/*
 !out/results_lgbm.json
 !out/results_pjm-band.json
 !out/archil/
+!out/index/
 *.safetensors
 *.bin
 *.ckpt
