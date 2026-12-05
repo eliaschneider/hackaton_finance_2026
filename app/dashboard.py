@@ -331,9 +331,11 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     story = [(d, label) for d, label in STORY if d in days]
     if story:
         cols = st.columns(len(story) + 1)
-        cols[0].markdown("**Jump to a moment in the story:**")
-        for c, (d, label) in zip(cols[1:], story):
-            c.button(f"{label} ({d.strftime('%b %d')})", key=f"story-{d}", on_click=_jump, args=(d,),
+        later = [d for d, _ in story if d > st.session_state["day"]]
+        cols[0].button("Next demo stop ▶", key="story-next", type="primary", on_click=_jump,
+                       args=(later[0] if later else story[0][0],), width="stretch")
+        for i, (c, (d, label)) in enumerate(zip(cols[1:], story), 1):
+            c.button(f"{i}. {label} ({d.strftime('%b %d')})", key=f"story-{d}", on_click=_jump, args=(d,),
                      width="stretch")
     day = st.select_slider("Day", options=days, key="day", format_func=lambda d: d.strftime("%a %b %d"))
     log = data.decision_log(t, day, human)
