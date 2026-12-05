@@ -6,6 +6,7 @@ No language model, no randomness, no network.
 
 from __future__ import annotations
 
+import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -24,10 +25,28 @@ def load_policy(path: str | Path = "policy.yaml") -> dict:
     return yaml.safe_load(p.read_text())
 
 
+def _finite(name: str, x: object) -> float:
+    """Raise on NaN, inf, bool or non-numbers: a comparison with NaN is always False, so it
+    could silently switch a check off. The caller's except turns the raise into a BLOCK."""
+    if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x):
+        raise ValueError(f"{name} must be a finite number, got {x!r}")
+    return float(x)
+
+
+def _validate_state(state: GovernorState) -> None:
+    for name in ("event_headline", "event_max_zone", "pnl_last_day", "drawdown"):
+        _finite(name, getattr(state, name))
+    for name in ("now", "data_asof"):
+        ts = getattr(state, name)
+        if not isinstance(ts, datetime) or ts.utcoffset() is None:
+            raise ValueError(f"{name} must be a timezone-aware datetime")
+
+
 def tier_in_force(state: GovernorState, policy: dict) -> tuple[int, bool]:
     """(tier in force, event regime active). The regime steps the earned tier down."""
+    _validate_state(state)
     ev = policy["checks"]["event_regime"]
-    active = state.event_headline >= ev["headline_min"] or state.event_max_zone >= ev["any_zone_min"]
+    active = not (state.event_headline < ev["headline_min"] and state.event_max_zone < ev["any_zone_min"])
     tier = max(state.earned_tier - ev["tier_step_down"], 0) if active else state.earned_tier
     return tier, active
 
@@ -44,13 +63,16 @@ def _block(o: Order, code: str | list[str], ctx: dict) -> Decision:
 def _pre_checks(o: Order, state: GovernorState, policy: dict, ctx: dict) -> Decision | None:
     """Checks 1 to 5. Returns a BLOCK, or None if the order survives."""
     c = policy["checks"]
-    if state.now - state.data_asof > timedelta(hours=c["stale_data_max_age_hours"]):
+    if _finite("order.mw", o.mw) <= 0 or _finite("order.ratio", o.ratio) < 0:
+        raise ValueError("order.mw must be positive and order.ratio non-negative")
+    max_age = timedelta(hours=c["stale_data_max_age_hours"])
+    if not (state.now - max_age <= state.data_asof <= state.now):  # too old, or known after now
         return _block(o, "STALE_DATA", ctx)
     if o.model_id != state.promoted_model:
         return _block(o, "MODEL_NOT_PROMOTED", ctx)
-    if state.pnl_last_day <= -c["daily_loss_stop_usd"]:
+    if not state.pnl_last_day > -c["daily_loss_stop_usd"]:
         return _block(o, "DAILY_LOSS_STOP", ctx)
-    if state.drawdown >= c["drawdown_stop_usd"]:
+    if not state.drawdown < c["drawdown_stop_usd"]:
         return _block(o, "DRAWDOWN_STOP", ctx)
     if ctx["limit"] <= 0:
         return _block(o, ["EVENT_REGIME", "TIER_CAP"] if ctx["event"] else ["TIER_CAP"], ctx)
