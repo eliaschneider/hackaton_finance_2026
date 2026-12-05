@@ -58,6 +58,7 @@ HTTP_TIMEOUT_S = 10.0
 PAGE_SIZE = 50
 MAX_PAGES = 3
 HUMAN_SENDER_TYPES = frozenset({"user", "human", "member", "person"})
+_NAMES: dict[str, str] = {}  # sender_id -> display name, filled by OasisClient.whoami()
 REQUEST_PREFIX = "ESCALATION"
 
 _APPROVE_TOKEN = re.compile(r"(approve[d]?|yes|✅|👍)[.!]*", re.IGNORECASE)
@@ -130,7 +131,9 @@ def _sender(msg: dict) -> str:
     for name in (msg.get("sender_name"), msg.get("author_name"), sender.get("name"), msg.get("user_name")):
         if name:
             return str(name)
-    return "unknown"
+    # The live API (checked Dec 5) sends only sender_id; names come from GET /me (see whoami).
+    sid = msg.get("sender_id")
+    return _NAMES.get(str(sid), f"user-{str(sid)[:8]}") if sid else "unknown"
 
 
 def _is_ours(msg: dict, request_id: str, own_ids: frozenset[str]) -> bool:
@@ -157,6 +160,26 @@ def _reply_verdict(msg: dict, request_id: str, order_id: str,
     return _thread_verdict(text) if in_thread else None
 
 
+def pick_reply(messages: list[dict], request_id: str, order_id: str, since: datetime | str | None,
+               own_ids: frozenset[str] = frozenset()) -> tuple[ApprovalResult, str] | None:
+    """First answer to our request in a list of room messages, oldest first, or None.
+
+    Pure: the same fail-closed rules whether the messages came from the REST API or were fetched
+    through the Oasis MCP server (approval/relay.py). With no usable `since`, nothing is accepted.
+    """
+    start = _ts(since)
+    if start is None:
+        return None
+    dated = [(t, m) for m in messages if (t := _ts(m.get("sent_at")))]
+    for sent, msg in sorted(dated, key=lambda x: x[0]):
+        if sent < start:
+            continue
+        verdict = _reply_verdict(msg, request_id, order_id, own_ids)
+        if verdict is not None:
+            return verdict, f"oasis:{_sender(msg)}"
+    return None
+
+
 class OasisClient:
     """Thin REST client. `session` is injectable for tests."""
 
@@ -172,6 +195,18 @@ class OasisClient:
     def from_env(cls, session: Any = None) -> "OasisClient":
         return cls(os.environ["OASIS_API_KEY"], os.environ["OASIS_ROOM_ID"],
                    os.environ.get("OASIS_API_BASE") or DEFAULT_BASE, session)
+
+    def whoami(self) -> str:
+        """Name of the key's user (GET /me), remembered so messages from that id show the name."""
+        try:
+            r = self.http.get(f"{self.base}/me", headers=self.headers, timeout=HTTP_TIMEOUT_S)
+            r.raise_for_status()
+            me = r.json()
+            if me.get("user_id") and me.get("name"):
+                _NAMES[str(me["user_id"])] = str(me["name"])
+            return str(me.get("name") or "")
+        except Exception:
+            return ""
 
     def post_message(self, content: str, idempotency_key: str) -> dict:
         r = self.http.post(f"{self.base}/rooms/{self.room_id}/messages", headers=self.headers,
@@ -215,18 +250,7 @@ class OasisClient:
     def find_reply(self, request_id: str, order_id: str,
                    since: datetime | str | None) -> tuple[ApprovalResult, str] | None:
         """First answer to our request, oldest first. With no usable `since`, nothing is accepted."""
-        start = _ts(since)
-        if start is None:
-            return None
-        dated = [(t, m) for m in self.list_messages() if (t := _ts(m.get("sent_at")))]
-        own = frozenset(self.posted_ids)
-        for sent, msg in sorted(dated, key=lambda x: x[0]):
-            if sent < start:
-                continue
-            verdict = _reply_verdict(msg, request_id, order_id, own)
-            if verdict is not None:
-                return verdict, f"oasis:{_sender(msg)}"
-        return None
+        return pick_reply(self.list_messages(), request_id, order_id, since, frozenset(self.posted_ids))
 
 
 class OasisBackend:
@@ -302,3 +326,41 @@ if __name__ == "__main__":
         _probe()
     else:
         print(__doc__)
+
+
+# ---------------------------------------------------------------------------
+# Dashboard round trip: the person decides on the dashboard, Oasis carries both messages.
+# The escalation and the person's answer are posted to the room through the API, and the answer
+# is read back from Oasis and judged by pick_reply (the same fail-closed rules as above). Nobody
+# needs the Oasis app, and the agent never posts an answer: only a dashboard click does.
+# ---------------------------------------------------------------------------
+
+READBACK_S = 12.0
+
+
+def post_request(order: Order, decision: Decision, client: "OasisClient | None" = None) -> dict:
+    """Post the escalation to the room. Returns {"request_id", "since"} to keep for the answer."""
+    client = client or OasisClient.from_env()
+    posted_at = datetime.now(timezone.utc)
+    msg = client.post_message(format_request(order, decision), f"approval-{order.id}-{int(time.time())}")
+    return {"request_id": str(msg["id"]), "since": (_ts(msg.get("sent_at")) or posted_at).isoformat()}
+
+
+def answer_and_read_back(order_id: str, approve: bool, request: dict, client: "OasisClient | None" = None,
+                         wait_s: float = READBACK_S, poll_s: float = 1.5) -> tuple[ApprovalResult, str] | None:
+    """Post the person's answer to the room, then read the room until pick_reply finds it.
+
+    Returns (verdict, "oasis:<sender>") as read back from Oasis, or None if it did not come back in
+    time. The caller treats None as "Oasis did not confirm", never as an approval.
+    """
+    client = client or OasisClient.from_env()
+    client.whoami()
+    word = "APPROVE" if approve else "REJECT"
+    client.post_message(f"{word} {order_id}", f"answer-{order_id}-{int(time.time())}")
+    deadline = time.monotonic() + wait_s
+    while True:
+        found = pick_reply(client.list_messages(limit=20, max_pages=1), request["request_id"], order_id,
+                           request["since"])
+        if found is not None or time.monotonic() >= deadline:
+            return found
+        time.sleep(poll_s)

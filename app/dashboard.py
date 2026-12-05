@@ -300,6 +300,50 @@ def miss_explanation(day: date) -> None:
         st.caption(why["label"])
 
 
+def _oasis_on() -> bool:
+    """Oasis round trip only when its key and room are set (the hosted copy has neither).
+    Reads only the OASIS_* settings from .env: loading all of it would also pull in
+    APPROVE_PASSWORD and silently lock the buttons."""
+    try:
+        from dotenv import dotenv_values
+
+        for k, v in dotenv_values(Path(__file__).resolve().parent.parent / ".env").items():
+            if k.startswith("OASIS_") and v and k not in os.environ:
+                os.environ[k] = v
+    except ImportError:
+        pass
+    from approval import oasis
+
+    return oasis.configured()
+
+
+def _oasis_request(key: str, order: Order, dec: Decision) -> dict | None:
+    """Post the escalation to the Oasis room once per card; remembered in the session."""
+    if not _oasis_on():
+        return None
+    if key not in st.session_state:
+        from approval import oasis
+
+        try:
+            st.session_state[key] = oasis.post_request(order, dec)
+        except Exception as e:  # Oasis down: the dashboard click still decides
+            st.session_state[key] = {"error": f"{type(e).__name__}"}
+    req = st.session_state[key]
+    return None if "error" in req else req
+
+
+def _oasis_answer(req: dict | None, order_id: str, approve: bool):
+    """Post the click to Oasis and read it back. (verdict, approver) or None if not confirmed."""
+    if not req:
+        return None
+    from approval import oasis
+
+    try:
+        return oasis.answer_and_read_back(order_id, approve, req)
+    except Exception:
+        return None
+
+
 def approval_card(t: data.Tables, day: date, human: pd.DataFrame) -> None:
     st.subheader("Waiting for a human")
     answered = set(human["order_id"]) if not human.empty else set()
@@ -325,12 +369,18 @@ def approval_card(t: data.Tables, day: date, human: pd.DataFrame) -> None:
                 st.caption(f"If approved, at the limit: simulated P&L ${pnl:,.0f} (illustrative)")
             a, b = st.columns(2)
             order, dec = Order.from_dict(o), Decision.from_dict(d)
-            if a.button("Approve", key=f"ok-{o['id']}", type="primary", disabled=not allowed):
-                approval.answer_now(order, dec, approve=True)
-                st.rerun()
-            if b.button("Reject", key=f"no-{o['id']}", disabled=not allowed):
-                approval.answer_now(order, dec, approve=False)
-                st.rerun()
+            req = _oasis_request(f"oasis-req-{o['id']}", order, dec)
+            if req:
+                st.caption("📨 Sent to the Oasis room. Your answer is posted there and read back from Oasis.")
+            for col, label, yes, k in ((a, "Approve", True, "ok"), (b, "Reject", False, "no")):
+                if col.button(label, key=f"{k}-{o['id']}", type="primary" if yes else "secondary",
+                              disabled=not allowed):
+                    got = _oasis_answer(req, order.id, yes)
+                    if got:
+                        approval._record_answer(order, dec, got[0], got[1])
+                    else:
+                        approval.answer_now(order, dec, approve=yes)
+                    st.rerun()
 
 
 def example_request(t: data.Tables, day: date) -> None:
@@ -350,6 +400,13 @@ def example_request(t: data.Tables, day: date) -> None:
             st.rerun()
         return
     mw = 4 * limit
+    ex_order = Order(id=f"EXAMPLE-{day.isoformat()}-H{int(o['hour']):02d}-{o['direction']}", day=day,
+                     hour=int(o["hour"]), direction=o["direction"], mw=mw, location=o["location"],
+                     reason=f"Example: {mw:.0f} MW asked against a {limit:.0f} MW limit.", model_id=o["model_id"])
+    ex_dec = Decision(order_id=ex_order.id, verdict="ESCALATE", approved_mw=0.0, reason_codes=["TIER_CAP"],
+                      tier=int(dec["tier"].max()), tier_limit_mw=limit, index_level=0.0, approver="governor",
+                      decided_at=datetime.now(ET))
+    req = _oasis_request(f"{key}-oasis", ex_order, ex_dec) if state == "open" else st.session_state.get(f"{key}-oasis")
     with st.container(border=True):
         st.markdown(f"**EXAMPLE, not part of the replay.** What a person would see if the agent had asked "
                     f"for {mw:.0f} MW at {int(o['hour']):02d}:00 instead of {o['mw']:.1f} MW:")
@@ -357,19 +414,28 @@ def example_request(t: data.Tables, day: date) -> None:
         st.markdown(f"Why: {data.ACTION_WHY[o['direction']]}. Flagged because: "
                     f"{data.REASONS.get('TIER_CAP', 'bigger than the earned limit')}.")
         if state == "open":
+            if req:
+                st.caption("📨 Sent to the Oasis room. Your answer is posted there and read back from Oasis.")
             a, b = st.columns(2)
-            if a.button("Approve", key=f"ex-ok-{day}", type="primary"):
-                st.session_state[key] = "approved"
-                st.rerun()
-            if b.button("Reject", key=f"ex-no-{day}"):
-                st.session_state[key] = "rejected"
-                st.rerun()
+            for col, label, yes, k in ((a, "Approve", True, "ok"), (b, "Reject", False, "no")):
+                if col.button(label, key=f"ex-{k}-{day}", type="primary" if yes else "secondary"):
+                    got = _oasis_answer(req, ex_order.id, yes)
+                    if got:
+                        st.session_state[key] = "approved" if got[0].value == "APPROVE" else "rejected"
+                        st.session_state[f"{key}-via"] = f"Read back from Oasis: {got[1]}."
+                    else:
+                        st.session_state[key] = "approved" if yes else "rejected"
+                        st.session_state[f"{key}-via"] = ("Oasis did not confirm in time; decided on the dashboard."
+                                                          if req else "")
+                    st.rerun()
         elif state == "approved":
             st.markdown(f"✅ **Approved by a person.** The order would trade at the limit, {limit:.0f} MW, "
                         f"never the {mw:.0f} MW asked for. Example only: not logged, not in the results.")
         else:
             st.markdown("⛔ **Rejected by a person.** The order would not trade. "
                         "Example only: not logged, not in the results.")
+        if state in ("approved", "rejected") and st.session_state.get(f"{key}-via"):
+            st.caption(st.session_state[f"{key}-via"])
 
 
 def trade_summary(t: data.Tables, human: pd.DataFrame, day: date, last: bool) -> None:
