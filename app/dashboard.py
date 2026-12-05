@@ -17,6 +17,7 @@ import hmac
 import os
 import sys
 import textwrap
+import time as clock
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -610,6 +611,8 @@ def main() -> None:
             st.info(n)
     st.markdown("<style>.stMarkdown p, .stMarkdown li, .stMarkdown td, .stMarkdown th "
                 "{font-size: 18px;}</style>", unsafe_allow_html=True)
+    if st.session_state.get("play_next") in days:
+        st.session_state["day"] = st.session_state.pop("play_next")
     if st.session_state.get("day") not in days:
         st.session_state["day"] = date(2026, 1, 27) if date(2026, 1, 27) in days else days[0]
     over, desk, models_tab_, approvals_tab, walk, about = st.tabs(
@@ -626,6 +629,52 @@ def main() -> None:
         _doc("about.md")
     with desk:
         _desk(t, human, days)
+    _play_step(days)
+
+
+def _play(start: date) -> None:
+    st.session_state["play_next"] = start
+    st.session_state["playing"] = True
+    st.session_state["reveal"] = True
+
+
+def _stop() -> None:
+    st.session_state["playing"] = False
+
+
+def _play_step(days: list) -> None:
+    """Live replay: after the page is drawn, wait a moment and move to the next day."""
+    if not st.session_state.get("playing"):
+        return
+    i = days.index(st.session_state["day"])
+    if i >= len(days) - 1:
+        st.session_state["playing"] = False
+        return
+    clock.sleep(float(os.environ.get("PLAY_STEP_S", "0.7")))
+    st.session_state["play_next"] = days[i + 1]
+    st.rerun()
+
+
+def live_ticker(t: data.Tables, human: pd.DataFrame, day: date) -> None:
+    """One line of running numbers for the selected day: what a desk would watch as the replay plays."""
+    tr = t.replay["tiers"].set_index("day")
+    r = tr.loc[day] if day in tr.index else None
+    log = data.decision_log(t, day, human)
+    c = _counts(log)
+    s = t.replay.get("settlements", pd.DataFrame())
+    filled = s[(s["day"] <= day) & (s["status"] == "FILLED")] if len(s) else s
+    p = t.replay["pnl"]
+    p = p[p["day"] <= day]
+    extra = data.human_pnl(t, human)
+    total = (float(p["pnl_cum"].iloc[-1]) if len(p) else 0.0) + float(sum(v for d, v in extra.items() if d <= day))
+    k = st.columns(5)
+    k[0].metric("Day", day.strftime("%a %b %-d"))
+    k[1].metric("Authority", f"Tier {int(r['tier_in_force'])} · {float(r['limit_mw']):.0f} MW" if r is not None else "None yet")
+    k[2].metric("Today's trades", f"{c['APPROVE'] + c['RESIZE']} of {len(log)} allowed" if len(log) else "None proposed")
+    k[3].metric("Trades so far", f"{len(filled)}" + (f", {int((filled['pnl'] > 0).sum())} made money" if len(filled) else ""))
+    k[4].metric("Simulated profit so far", _money(total) if total else "$0")
+    if r is not None:
+        st.markdown(f"**Governor:** {str(r['reason']).split('. ')[0].rstrip('.')}.")
 
 
 def trades_chart(t: data.Tables, extra: pd.Series, first: date, last: date, day: date) -> go.Figure:
@@ -637,11 +686,15 @@ def trades_chart(t: data.Tables, extra: pd.Series, first: date, last: date, day:
                                   ("ESCALATE", "Sent to a person", PJM), ("BLOCK", "Blocked", BAD)):
         n = d[d["verdict"] == verdict].groupby("day").size()
         if len(n):
-            f.add_trace(go.Bar(x=list(n.index), y=n.values, name=name, marker_color=colour,
+            f.add_trace(go.Bar(x=list(n.index), y=n.values, name=name,
+                               marker=dict(color=colour, opacity=[1.0 if x <= day else 0.2 for x in n.index]),
                                hovertemplate="%{x|%a %b %d}: %{y} " + name.lower() + "<extra></extra>"))
     p = t.replay["pnl"].sort_values("day")
     total = p["pnl_cum"] + p["day"].map(lambda x: float(extra.get(x, 0.0))).cumsum()
-    f.add_trace(go.Scatter(x=p["day"], y=total, name="Simulated profit, running total ($)", yaxis="y2",
+    f.add_trace(go.Scatter(x=p["day"], y=total, yaxis="y2", line=dict(color="#c9c9c9", width=3, shape="hv"),
+                           hoverinfo="skip", showlegend=False))
+    past = p["day"] <= day
+    f.add_trace(go.Scatter(x=p["day"][past], y=total[past], name="Simulated profit, running total ($)", yaxis="y2",
                            line=dict(color=ACTUAL, width=3, shape="hv"),
                            hovertemplate="%{x|%a %b %d}: $%{y:,.0f} simulated<extra></extra>"))
     if first <= day <= last:
@@ -665,7 +718,16 @@ def _overview(t: data.Tables, human: pd.DataFrame, day: date) -> None:
     extra = data.human_pnl(t, human)
     st.markdown("**Seven weeks on one timeline.** The agent starts with no limit, earns one from its paper record, "
                 "trades inside it, is held back on unusual days and loses it when its forecast range fails. "
-                f"The dashed line is the day selected on the Desk tab ({day.strftime('%a %b %d')}).")
+                "Press play to replay it day by day; days still to come are grey.")
+    b = st.columns([2, 2, 1, 5])
+    playing = bool(st.session_state.get("playing"))
+    storm = max(first, date(2026, 1, 18))
+    b[0].button("▶ Play the storm (Jan 18 to 30)", key="play-storm", on_click=_play, args=(storm,),
+                type="primary", width="stretch", disabled=playing)
+    b[1].button("▶ Play all seven weeks", key="play-all", on_click=_play, args=(first,), width="stretch",
+                disabled=playing)
+    b[2].button("■ Stop", key="play-stop", on_click=_stop, width="stretch", disabled=not playing)
+    live_ticker(t, human, day)
     st.markdown("**1 · AUTHORITY** &nbsp; solid = limit in force · dotted = earned from the record · grey = days "
                 "still to come · triangles = changes (hover for the reason) · numbers = demo stops")
     st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch",
