@@ -545,6 +545,31 @@ def models_tab() -> None:
                + f"), checkpoint {snap.get('checkpoint', '')[:40]}. Record created {str(c.get('created_at', ''))[:16]} UTC.")
 
 
+def oasis_archive_line() -> None:
+    """How many Oasis room messages are archived in MongoDB, and a gated button to sync new ones."""
+    from approval import oasis_archive
+
+    n = oasis_archive.count()
+    if n is None:
+        return
+    a, b = st.columns([4, 1])
+    a.caption(f"Oasis room archive: {n} messages copied into MongoDB (`oasis_messages`), exactly as Oasis "
+              "returned them, so the conversation is kept even if Oasis does not keep it.")
+    allowed, _ = _approvals_allowed()
+    if _oasis_on() and b.button("Sync Oasis room", key="oasis-sync", disabled=not allowed):
+        from approval import audit
+        from approval.oasis import OasisClient
+
+        try:
+            client = OasisClient.from_env()
+            added, _had = oasis_archive.archive(oasis_archive.fetch_all(client),
+                                                audit._mongo().database[oasis_archive.COLLECTION], client.room_id)
+            st.toast(f"Archived {added} new Oasis message{'s' if added != 1 else ''}.")
+        except Exception as e:
+            st.toast(f"Oasis sync failed: {type(e).__name__}")
+        st.rerun()
+
+
 def approvals_review() -> None:
     """Manager view of the compliance log (approval/audit.py): every escalation, the answer, who gave
     it and how fast, the exact Oasis messages, and whether the hash chain is intact."""
@@ -572,6 +597,7 @@ def approvals_review() -> None:
     c[2].metric("Rejected or blocked", sum(r["verdict"] in ("REJECT", "BLOCK") for r in real))
     c[3].metric("Record integrity", "Intact" if ok else "BROKEN", msg, delta_color="off" if ok else "inverse")
     st.caption(f"Source: {source}. Example requests are listed but marked, and never counted.")
+    oasis_archive_line()
     # Newest first, PAGE_SIZE at a time; Older/Newer step back and forth through the history.
     size = int(st.session_state.get("audit-size", 10))
     pages = max(1, -(-len(rows) // size))
