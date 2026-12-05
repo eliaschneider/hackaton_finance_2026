@@ -17,6 +17,7 @@ A failed write is logged and never changes a decision: the audit records, it doe
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import logging
@@ -73,10 +74,16 @@ def _mongo():
     uri = os.environ.get("MONGODB_URI")
     if not uri:
         return None
+    return _client(uri)[os.environ.get("MONGODB_DB", "ead")][COLLECTION]
+
+
+@functools.lru_cache(maxsize=4)
+def _client(uri: str):
+    """One MongoClient per URI for the whole process. MongoClient keeps a connection pool and is
+    meant to be reused; a new one per call paid a full connect and TLS handshake (~0.3 s) each read."""
     from pymongo import MongoClient
 
-    db = MongoClient(uri, serverSelectionTimeoutMS=4000, tz_aware=True)[os.environ.get("MONGODB_DB", "ead")]
-    return db[COLLECTION]
+    return MongoClient(uri, serverSelectionTimeoutMS=4000, tz_aware=True)
 
 
 def record(kind: str, order_id: str, **fields: Any) -> dict:

@@ -111,3 +111,25 @@ def test_shared_store_still_catches_tampering(tamper, tmp_path, monkeypatch):
         forged["hash"] = audit._digest(forged["prev"], forged)
         mixed.append(forged)  # a second child of a[0]
     assert audit.verify_chains(mixed)[0] is False
+
+
+def test_one_mongo_client_per_uri(monkeypatch):
+    # A new MongoClient per call paid a full connect + TLS handshake (~0.3 s) on every read.
+    import sys, types
+
+    made = []
+
+    class FakeClient(dict):
+        def __init__(self, uri, **kw):
+            made.append(uri)
+
+        def __missing__(self, k):
+            return {"approval_audit": object()}
+
+    monkeypatch.setitem(sys.modules, "pymongo", types.SimpleNamespace(MongoClient=FakeClient))
+    audit._client.cache_clear()
+    monkeypatch.setenv("MONGODB_URI", "mongodb://fake")
+    for _ in range(5):
+        audit._mongo()
+    assert made == ["mongodb://fake"]
+    audit._client.cache_clear()
