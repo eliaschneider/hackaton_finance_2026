@@ -438,6 +438,49 @@ def example_request(t: data.Tables, day: date) -> None:
             st.caption(st.session_state[f"{key}-via"])
 
 
+def approvals_review() -> None:
+    """Manager view of the compliance log (approval/audit.py): every escalation, the answer, who gave
+    it and how fast, the exact Oasis messages, and whether the hash chain is intact."""
+    from approval import audit
+
+    st.subheader("Approval record")
+    st.caption("Every escalation and every human answer, kept permanently in MongoDB (when connected) "
+               "and in an append-only local file. Oasis carries the messages; this is the record.")
+    events, source = audit.read_store()
+    if not events:
+        st.markdown("No approvals recorded yet. Approve or reject a request on the Desk tab.")
+        return
+    ok, msg = audit.verify(audit.read()) if source == "local file" else audit.verify(events)
+    c = st.columns(4)
+    rows = audit.summary(events)
+    real = [r for r in rows if not r["example"]]
+    c[0].metric("Orders sent to a person", len(real))
+    c[1].metric("Approved", sum(r["verdict"] == "APPROVE" for r in real))
+    c[2].metric("Rejected or blocked", sum(r["verdict"] in ("REJECT", "BLOCK") for r in real))
+    c[3].metric("Record integrity", "Intact" if ok else "BROKEN", msg, delta_color="off" if ok else "inverse")
+    st.caption(f"Source: {source}. Example requests are listed but marked, and never counted.")
+    df = pd.DataFrame(rows)
+    show = df[["order_id", "example", "channel", "asked_mw", "verdict", "approved_mw", "approver",
+               "escalated_at", "decided_at", "seconds_to_decide", "reviewed_by"]]
+    st.dataframe(show, hide_index=True, width="stretch",
+                 column_config={"seconds_to_decide": st.column_config.NumberColumn("Seconds to decide"),
+                                "asked_mw": "Asked (MW)", "approved_mw": "Allowed (MW)"})
+    pick = st.selectbox("Order", [r["order_id"] for r in rows], key="audit-order")
+    with st.expander(f"Full record for {pick}", expanded=False):
+        for ev in [e for e in events if e.get("order_id") == pick]:
+            st.markdown(f"**{ev['kind']}** · {str(ev['at'])[:19]} UTC")
+            if ev.get("text"):
+                st.code(ev["text"], language=None)
+            st.caption(", ".join(f"{k}: {v}" for k, v in ev.items()
+                                 if k not in ("kind", "at", "text", "hash", "prev") and v not in (None, "", [])))
+    allowed, note = _approvals_allowed()
+    if st.button(f"Mark {pick} as reviewed", key="audit-review", disabled=not allowed):
+        audit.record("reviewed", pick, reviewer=os.environ.get("REVIEWER_NAME", "manager"))
+        st.rerun()
+    if not allowed:
+        st.caption(note)
+
+
 def trade_summary(t: data.Tables, human: pd.DataFrame, day: date, last: bool) -> None:
     """In words: did the agent make or lose money up to this day, and on how many trades."""
     s = t.replay.get("settlements", pd.DataFrame())
@@ -481,7 +524,9 @@ def main() -> None:
             st.info(n)
     st.markdown("<style>.stMarkdown p, .stMarkdown li, .stMarkdown td, .stMarkdown th "
                 "{font-size: 18px;}</style>", unsafe_allow_html=True)
-    desk, walk, about = st.tabs(["Desk", "Walkthrough", "About"])
+    desk, approvals_tab, walk, about = st.tabs(["Desk", "Approvals", "Walkthrough", "About"])
+    with approvals_tab:
+        approvals_review()
     with walk:
         _doc("walkthrough.md")
     with about:

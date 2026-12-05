@@ -268,7 +268,9 @@ class OasisBackend:
         try:
             client = self.client or OasisClient.from_env()
             key = f"approval-{order.id}-{int(time.time())}"
-            msg = client.post_message(format_request(order, decision), key)
+            text = format_request(order, decision)
+            msg = client.post_message(text, key)
+            _audit_escalation(order, decision, msg, text, getattr(client, "room_id", None))
             return client, str(msg["id"]), _ts(msg.get("sent_at")) or posted_at
         except Exception:
             log.exception("Oasis request for %s failed; the dashboard button still decides", order.id)
@@ -342,8 +344,21 @@ def post_request(order: Order, decision: Decision, client: "OasisClient | None" 
     """Post the escalation to the room. Returns {"request_id", "since"} to keep for the answer."""
     client = client or OasisClient.from_env()
     posted_at = datetime.now(timezone.utc)
-    msg = client.post_message(format_request(order, decision), f"approval-{order.id}-{int(time.time())}")
-    return {"request_id": str(msg["id"]), "since": (_ts(msg.get("sent_at")) or posted_at).isoformat()}
+    text = format_request(order, decision)
+    msg = client.post_message(text, f"approval-{order.id}-{int(time.time())}")
+    req = {"request_id": str(msg["id"]), "since": (_ts(msg.get("sent_at")) or posted_at).isoformat()}
+    _audit_escalation(order, decision, msg, text, getattr(client, "room_id", None))
+    return req
+
+
+def _audit_escalation(order: Order, decision: Decision, msg: dict, text: str, room_id: str | None) -> None:
+    from approval import audit
+
+    audit.record("escalation_posted", order.id, channel="oasis", oasis_room_id=room_id,
+                 oasis_message_id=str(msg.get("id")), oasis_sent_at=msg.get("sent_at"), text=text,
+                 day=order.day.isoformat(), hour=order.hour, direction=order.direction.value, mw=order.mw,
+                 tier=decision.tier, tier_limit_mw=decision.tier_limit_mw,
+                 reason_codes=list(decision.reason_codes), example=order.id.startswith("EXAMPLE"))
 
 
 def answer_and_read_back(order_id: str, approve: bool, request: dict, client: "OasisClient | None" = None,
@@ -355,12 +370,24 @@ def answer_and_read_back(order_id: str, approve: bool, request: dict, client: "O
     """
     client = client or OasisClient.from_env()
     client.whoami()
+    from approval import audit
+
     word = "APPROVE" if approve else "REJECT"
-    client.post_message(f"{word} {order_id}", f"answer-{order_id}-{int(time.time())}")
+    sent = client.post_message(f"{word} {order_id}", f"answer-{order_id}-{int(time.time())}")
+    audit.record("answer_posted", order_id, channel="oasis", text=f"{word} {order_id}",
+                 oasis_message_id=str(sent.get("id")), oasis_sent_at=sent.get("sent_at"),
+                 request_message_id=request["request_id"], example=order_id.startswith("EXAMPLE"))
     deadline = time.monotonic() + wait_s
     while True:
         found = pick_reply(client.list_messages(limit=20, max_pages=1), request["request_id"], order_id,
                            request["since"])
         if found is not None or time.monotonic() >= deadline:
-            return found
+            break
         time.sleep(poll_s)
+    if found is None:
+        audit.record("not_confirmed", order_id, channel="oasis", request_message_id=request["request_id"],
+                     example=order_id.startswith("EXAMPLE"))
+    else:
+        audit.record("read_back", order_id, channel="oasis", verdict=found[0].value, approver=found[1],
+                     request_message_id=request["request_id"], example=order_id.startswith("EXAMPLE"))
+    return found
