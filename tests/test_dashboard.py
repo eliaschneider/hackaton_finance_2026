@@ -23,6 +23,9 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setenv("INDEX_DIR", str(tmp_path / "no-index"))
     for k in ("DEMO", "APPROVE_PASSWORD", "READ_ONLY"):
         monkeypatch.delenv(k, raising=False)
+    # Never reach the real Oasis from tests. Empty (not unset) so load_dotenv cannot refill them.
+    for k in ("OASIS_API_KEY", "OASIS_ROOM_ID", "APPROVAL_BACKEND"):
+        monkeypatch.setenv(k, "")
 
 
 @pytest.fixture

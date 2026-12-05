@@ -152,7 +152,7 @@ Verdict: **champion kept** (the challenger is not better on skill). Record: [`ou
 | Tool | Job in the system | Status |
 |---|---|---|
 | **Archil** | Freeze the data as a checkpoint, then backtest each model on its own fork of it, so the comparison is on identical data | Real fork run ([`archil_runner/`](archil_runner/)): snapshot sandbox paused as the checkpoint, `lgbm` and `pjm-band` each on its own fork, about 40 s end to end; results match the local run |
-| **Oasis** | Human approval of escalated orders: the request is posted to a room and the risk officer replies APPROVE or REJECT | Client built ([`approval/oasis.py`](approval/oasis.py)). The dashboard button is the working path and answers the same request |
+| **Oasis** | The approval channel and its record: each escalation is posted to an Oasis room (`risk-desk`), the person's Approve/Reject click on the desk is posted to the same room, and the verdict the desk shows is the one **read back from Oasis** by fixed rules (no reply = reject) | Working against the live API ([`approval/oasis.py`](approval/oasis.py)): request posted, answer read back in about 1.5 s, approver recorded as `oasis:<name>`. Nobody needs the Oasis app; the agent never posts an answer. Without `OASIS_API_KEY`/`OASIS_ROOM_ID` (e.g. the hosted copy) the click is recorded on the desk |
 | **MongoDB Atlas** | Store for closure observations and the daily index | Built, with a local file fallback |
 | **You.com** | Verifies seeded closures with cited search results, and explains forecast misses after the fact | Built. January 27 results are cached so the demo runs offline |
 | **Coder** | Workspace where both people ran Claude Code and the data pulls | Used for the build |
@@ -177,7 +177,7 @@ python -m archil_runner.run_forks --backend local                           # mo
 streamlit run app/dashboard.py
 ```
 
-Keys go in `.env` (copy [`.env.example`](.env.example)); none are needed for the replay and the dashboard. Set `APPROVAL_BACKEND=oasis` with `OASIS_API_KEY` and `OASIS_ROOM_ID` to route approvals through Oasis.
+Keys go in `.env` (copy [`.env.example`](.env.example)); none are needed for the replay and the dashboard. Set `OASIS_API_KEY` and `OASIS_ROOM_ID` to send approvals through an Oasis room (the dashboard posts the request and the click, and reads the answer back).
 
 ## Data
 
