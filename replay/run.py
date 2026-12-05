@@ -42,7 +42,8 @@ def zone_weights(path: Path = Path("events/institutions.json")) -> dict[str, flo
     if not path.exists():
         return {}
     out: dict[str, float] = {}
-    for inst in json.loads(path.read_text()):
+    data = json.loads(path.read_text())
+    for inst in data["institutions"] if isinstance(data, dict) else data:
         out[inst["zone"]] = out.get(inst["zone"], 0.0) + float(inst["headcount"])
     return out
 
