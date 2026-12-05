@@ -1,0 +1,39 @@
+# Publish a read-only copy of the dashboard on GitHub Pages whenever main changes.
+# app/pages.py builds site/: the committed files plus an index.html that runs app/dashboard.py in
+# the browser with stlite (Streamlit on WebAssembly). No secrets: approvals stay on the Archil copy.
+name: Deploy dashboard to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build site/
+        run: python -m app.pages --live-url "https://8501-agreo2j4f5ycjnn4v7joirjwlq.prod-aws-us-east-1-green.archil.app"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
