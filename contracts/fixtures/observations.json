@@ -1,0 +1,28 @@
+[
+ {
+  "day": "2026-01-23",
+  "zone": "COMED",
+  "institution": "Chicago Public Schools",
+  "status": "closed",
+  "score": 1.0,
+  "headcount": 360000,
+  "announced_at": "2026-01-22T13:00:00-05:00",
+  "url": "https://www.wbez.org/education/2026/01/22/chicago-public-schools-suburban-districts-cancel-class-friday-due-to-frigid-weather-national-weather-service",
+  "quote": "Chicago Public Schools, suburban districts cancel classes Friday",
+  "confidence": 0.7,
+  "source_type": "local_news"
+ },
+ {
+  "day": "2026-01-26",
+  "zone": "PEPCO",
+  "institution": "Federal offices, DC area (DC and Maryland share)",
+  "status": "remote",
+  "score": 1.0,
+  "headcount": 220000,
+  "announced_at": "2026-01-23T21:00:00-05:00",
+  "url": "https://federalnewsnetwork.com/workforce/2026/01/opm-makes-the-call-early-fed-offices-in-dc-closed-on-monday/",
+  "quote": "OPM makes the call early: Fed offices in DC closed on Monday",
+  "confidence": 0.7,
+  "source_type": "local_news"
+ }
+]

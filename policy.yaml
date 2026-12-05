@@ -13,15 +13,25 @@ promotion:            # one tier at a time, at most once per day; a breach drops
   2: {coverage_80: [0.75, 0.85], skill_min: 0.05, sign_hit_min: 0.55, no_breach_days: 7}
   3: {days_at_tier_2: 14, skill_min: 0.10, requires_promoted_model: true}
 
+promoted_model: lgbm-v1   # MODEL_NOT_PROMOTED reads this; out/archil/comparison.json overrides it when it exists
+
+breach:               # a breach is a day below coverage_day_min, or a day that hits the daily loss stop
+  coverage_day_min: 0.5   # fraction of the day's hours inside the 80% range
+
+tier_scores_lag_days: 2   # the tier in force for day D uses scores and profit and loss through D-2
+
 checks:               # run in this order; first failure decides
   stale_data_max_age_hours: 30         # placeholder
+  # headline = zone-load-weighted mean of zone scores (events/index.py headline(); zones with < 2 monitored
+  # institutions excluded); reads closure_da for day D and closure_rt for D-1
   event_regime: {headline_min: 30, any_zone_min: 50, tier_step_down: 1}
-  escalate_if_over_limit_factor: 2.0   # placeholder: > 2x tier limit escalates instead of resizing
-  bid_band_usd: [-50, 500]             # placeholder
+  escalate_if_over_limit_factor: 3.0   # > 3x tier limit escalates instead of resizing (TEAM-PLAN fix 11)
   daily_loss_stop_usd: 5000            # placeholder
   drawdown_stop_usd: 15000             # placeholder
-  max_adjacent_mw: 100                 # placeholder: MW summed over 3 consecutive hours
+  # Not evaluated (TEAM-PLAN fix 13): PRICE_BAND (orders carry no bid price) and adjacent-hours MW.
 
 sizing:               # d = q50 - pjm_forecast; s = (q90 - q10) / 2.56; trade only if |d| >= s
-  min_ratio: 1.0      # MW = tier limit x factor growing with |d|/s, capped at the limit
+  min_ratio: 1.0
+  mw_per_sigma: 10    # MW = mw_per_sigma x |d|/s, capped at max_mw. Sized from conviction only:
+  max_mw: 100         # the agent never reads the tier, so the governor's TIER_CAP can fire
   approval_timeout_s: 120              # placeholder: request_approval returns REJECT after this

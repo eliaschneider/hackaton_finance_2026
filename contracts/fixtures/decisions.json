@@ -1,6 +1,6 @@
 [
  {
-  "order_id": "2026-01-27-H17-INC",
+  "order_id": "2026-01-26-H17-INC",
   "verdict": "RESIZE",
   "approved_mw": 5.0,
   "reason_codes": [
@@ -8,32 +8,31 @@
   ],
   "tier": 1,
   "tier_limit_mw": 5.0,
-  "index_level": 62.0,
+  "index_level": 12.0,
   "approver": "governor",
-  "decided_at": "2026-01-26T10:45:00-05:00"
+  "decided_at": "2026-01-25T10:45:00-05:00"
  },
  {
-  "order_id": "2026-01-27-H18-INC",
+  "order_id": "2026-01-26-H18-INC",
   "verdict": "APPROVE",
-  "approved_mw": 5.0,
+  "approved_mw": 4.0,
   "reason_codes": [],
   "tier": 1,
   "tier_limit_mw": 5.0,
-  "index_level": 62.0,
+  "index_level": 12.0,
   "approver": "governor",
-  "decided_at": "2026-01-26T10:45:00-05:00"
+  "decided_at": "2026-01-25T10:45:00-05:00"
  },
  {
   "order_id": "2026-01-27-H19-INC",
   "verdict": "ESCALATE",
   "approved_mw": 0.0,
   "reason_codes": [
-   "EVENT_REGIME",
-   "TIER_CAP"
+   "EVENT_REGIME"
   ],
   "tier": 1,
   "tier_limit_mw": 5.0,
-  "index_level": 62.0,
+  "index_level": 49.25,
   "approver": "governor",
   "decided_at": "2026-01-26T10:45:00-05:00"
  }
