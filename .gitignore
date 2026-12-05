@@ -243,3 +243,11 @@ out/*
 *.bin
 *.ckpt
 models/weights/
+
+# walkthrough video recorder: generated files
+scripts/video/frames/
+scripts/video/chrome/
+scripts/video/*.aiff
+scripts/video/*.mp4
+scripts/video/timeline.json
+scripts/video/frames.txt

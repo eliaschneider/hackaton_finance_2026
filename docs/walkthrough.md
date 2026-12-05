@@ -34,7 +34,7 @@ For the presenter. Seven parts; the times add up to 3:00. Numbers are from the r
 
 - **Do:** press **3 · Right but blocked**. The outcome is hidden.
 - **Say:** "The peak of the storm. The grid operator forecasts 147 gigawatts; the agent says 141 and wants to sell. But closures are at the top of the scale, a condition its forecast has never seen, so the governor cuts its limit to zero and blocks all six trades."
-- **Do:** turn on **Show what happened**.
+- **Do:** turn on **Reveal outcome**.
 - **Say:** "Actual demand was 137. The agent was right, and the caution cost money. The governor does not know who will be right; it knows when conditions are unusual."
 
 ## Authority lost: January 30 (15 s)
