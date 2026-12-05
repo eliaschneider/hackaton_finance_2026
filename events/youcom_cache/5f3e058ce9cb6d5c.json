@@ -1,0 +1,35 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Chicago Public Schools closed Friday January 23 2026 winter storm",
+  "freshness": "2026-01-19to2026-01-24",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:30:59+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.cps.edu/press-releases/2026/january/chicago-public-schools-cps-closed-tomorrow-friday-123-due-to-severe-weather/",
+     "title": "Chicago Public Schools (CPS) Closed Tomorrow, Friday, 1/23, Due ...",
+     "description": "All Chicago Public Schools (CPS) will be closed on Friday January 23, 2026 due to severe weather.",
+     "snippets": [
+      "CPS expects that classes will resume for all students on Monday, January 26 and any missed athletic competitions will be rescheduled. OEMC and the National Weather service is advising the public to remain inside and limit unnecessary trips outdoors. Chicago is also operating several warming centers that can be accessed throughout the winter months."
+     ],
+     "page_age": "2026-01-22T00:00:00"
+    },
+    {
+     "url": "https://www.cps.edu/media/community-updates/2026/january/classes-canceled-january-23/",
+     "title": "Classes and After-School Activities Canceled on Friday, January ...",
+     "description": "In a letter to families, CPS announces that classes and after-school programming will be canceled on Friday, January 23, 2026.",
+     "snippets": [
+      "The We Got You Illinois website, which includes a comprehensive list of food pantries, meal programs, and food distribution partners throughout Chicago and Cook County. Again, classes and after-school activities are canceled for all CPS students on Friday, January 23."
+     ],
+     "page_age": "2026-01-22T00:00:00"
+    }
+   ]
+  }
+ }
+}

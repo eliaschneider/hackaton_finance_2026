@@ -1,0 +1,35 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Fairfax County Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:31:00+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.ffxnow.com/2026/01/25/just-in-fairfax-county-schools-closed-monday-due-to-winter-storm-fern/",
+     "title": "JUST IN: Fairfax County schools closed Monday due to Winter Storm ...",
+     "description": "As Winter Storm Fern brings a mix of snow and sleet to the region, Fairfax County Public Schools has canceled classes tomorrow (Monday). All schools and central offices will be closed Monday, as well as school programs and activities on school grounds. Fairfax County and the rest of the D.C. ...",
+     "snippets": [
+      "All FCPS schools and central offices are closed Monday, January 26."
+     ],
+     "page_age": "2026-01-25T17:40:25"
+    },
+    {
+     "url": "https://patch.com/virginia/vienna/fairfax-county-public-schools-decide-classes-jan-26",
+     "title": "Fairfax County Public Schools Decide On Classes For Jan. 26 | Vienna, ...",
+     "description": "The winter storm forced Fairfax County Public Schools to make a schedule decision for Monday classes.",
+     "snippets": [
+      "FAIRFAX COUNTY, VA — Due to the state of emergency in Virginia and the forecast for snow and sleet through Monday morning, all Fairfax County Public Schools and offices will be closed on Monday, Jan."
+     ],
+     "page_age": "2026-01-25T19:21:52"
+    }
+   ]
+  }
+ }
+}

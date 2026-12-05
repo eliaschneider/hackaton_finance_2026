@@ -1,0 +1,33 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "OPM federal offices Washington DC area operating status closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:31:00+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/status-archives/26/1/23/Office-Closure_3149/",
+     "title": "US OPM - DC area Federal Government Operating Status : Office Closure",
+     "description": "An official website of the United States government · Official websites use .gov A .gov website belongs to an official government organization in the United States",
+     "snippets": [
+      "Applies to: Monday, January 26, 2026 · Federal Offices in the Washington, DC area are Closed. Maximum Telework is in effect. Telework Employees are expected to work. Generally, telework employees may not receive weather and safety leave. Remote Workers are expected to work."
+     ],
+     "page_age": "2026-01-23T00:00:00"
+    },
+    {
+     "url": "https://www.thewellnews.com/emergency-management/federal-offices-in-dc-closed-on-monday-after-snow-and-ice-storm/",
+     "title": "Federal Offices in DC Closed on Monday After Snow and Ice Storm ...",
+     "description": "WASHINGTON — Federal offices in the Washington, D.C., metro area are closed Monday following this weekend’s massive winter storm that dumped anywhere from six to 11 inches of snow on the area before the precipitation turned to freezing rain. By the time the snow stopped falling Sunday night, ...",
+     "snippets": [],
+     "page_age": "2026-01-26T00:00:00"
+    }
+   ]
+  }
+ }
+}
