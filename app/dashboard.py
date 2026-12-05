@@ -16,6 +16,7 @@ from __future__ import annotations
 import hmac
 import os
 import sys
+import textwrap
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -32,6 +33,9 @@ from approval import fallback
 from contracts.schemas import ZONES, Decision, Order
 
 ET = ZoneInfo("America/New_York")
+ROOT = Path(__file__).resolve().parent.parent
+STORY = [(date(2026, 1, 20), "Authority earned"), (date(2026, 1, 25), "Governed action"),
+         (date(2026, 1, 27), "Right but blocked"), (date(2026, 1, 30), "Authority lost")]
 OURS, PJM, ACTUAL = "#257de0", "#f47230", "#191919"
 BAND = "rgba(37,125,224,0.18)"
 GOOD, BAD = "#008a17", "#ec4647"
@@ -76,18 +80,81 @@ def forecast_chart(fc: pd.DataFrame, day: date, reveal: bool) -> go.Figure:
     return _grid(f)
 
 
+def _wrap(text: str, width: int = 70) -> str:
+    return "<br>".join(textwrap.wrap(str(text), width))
+
+
 def authority_chart(tiers: pd.DataFrame, applied: pd.Series, day: date) -> go.Figure:
-    t = tiers[tiers["day"] <= day]
-    f = go.Figure(go.Scatter(x=t["day"], y=t["limit_mw"], line=dict(color=OURS, width=2, shape="hv"),
-                             mode="lines+markers", marker=dict(size=8), name="Earned limit",
-                             customdata=t["tier_in_force"].map(data.TIER_NAMES),
-                             hovertemplate="%{x}: %{customdata}, %{y:.0f} MW<extra></extra>"))
-    a = applied[[d <= day for d in applied.index]]
-    f.add_trace(go.Scatter(x=list(a.index), y=a.values, mode="markers", name="Limit used after step-downs",
-                           marker=dict(color=PJM, size=10, symbol="diamond", line=dict(color="white", width=2)),
-                           hovertemplate="%{x}: %{y:.0f} MW used<extra></extra>"))
-    f.update_layout(**(LAYOUT | dict(height=240, hovermode="closest")), yaxis_title="Trading limit (MW)")
+    """Authority over the whole replay: tier in force as a step line, earned tier where it differs
+    (an unusual day lowers the tier in force), a marker with the reason on every day it changed."""
+    t = tiers.sort_values("day").reset_index(drop=True)
+    names = [f"Tier {k}: {v}" for k, v in data.TIER_NAMES.items()]
+    f = go.Figure(go.Scatter(x=t["day"], y=t["earned_tier"], name="Earned from the record", mode="lines",
+                             line=dict(color="#9bbfee", width=2, dash="dot", shape="hv"), hoverinfo="skip"))
+    f.add_trace(go.Scatter(x=t["day"], y=t["tier_in_force"], name="In force", mode="lines",
+                           line=dict(color="#c9c9c9", width=3, shape="hv"), hoverinfo="skip", showlegend=False))
+    past = t[t["day"] <= day]
+    f.add_trace(go.Scatter(x=past["day"], y=past["tier_in_force"], name="In force", mode="lines",
+                           line=dict(color=OURS, width=4, shape="hv"),
+                           customdata=past["limit_mw"],
+                           hovertemplate="%{x|%b %d}: Tier %{y}, limit %{customdata:.0f} MW<extra></extra>"))
+    ch = past[past["tier_in_force"] != past["tier_in_force"].shift().fillna(past["tier_in_force"].iloc[0])] \
+        if len(past) else past
+    if len(ch):
+        up = ch["tier_in_force"] > t["tier_in_force"].shift().loc[ch.index]
+        f.add_trace(go.Scatter(
+            x=ch["day"], y=ch["tier_in_force"], mode="markers", name="Change (hover for the reason)",
+            marker=dict(size=14, color=[GOOD if u else BAD for u in up],
+                        symbol=["triangle-up" if u else "triangle-down" for u in up],
+                        line=dict(color="white", width=2)),
+            customdata=[_wrap(r) for r in ch["reason"]],
+            hovertemplate="<b>%{x|%a %b %d}</b><br>%{customdata}<extra></extra>"))
+    if len(t) and t["day"].min() <= day <= t["day"].max():
+        f.add_vline(x=pd.Timestamp(day), line=dict(color=ACTUAL, width=1, dash="dash"))
+    f.update_layout(**(LAYOUT | dict(height=300, hovermode="closest", font=dict(size=18),
+                                     hoverlabel=dict(font_size=16))))
+    f.update_yaxes(tickmode="array", tickvals=list(data.TIER_NAMES), ticktext=names, range=[-0.3, 3.3])
     return _grid(f)
+
+
+def _policy() -> dict:
+    try:
+        import yaml
+        return yaml.safe_load((ROOT / "policy.yaml").read_text()) or {}
+    except Exception:
+        return {}
+
+
+def paper_record(r: pd.Series) -> None:
+    """The paper-trading record behind the tier, against what the next tier asks for (policy.yaml)."""
+    if "paper_trades" not in r.index or pd.isna(r.get("paper_trades")):
+        return
+    promo = _policy().get("promotion", {})
+    nxt = min(int(r["earned_tier"]) + 1, 2)  # Tier 3 has no paper rule of its own
+    need = promo.get(nxt, {})
+    n = int(r["paper_trades"])
+    win, pnl = r.get("paper_win_rate"), r.get("paper_pnl_per_mw")
+
+    def mark(ok: bool) -> str:
+        return "met" if ok else "not met"
+
+    st.markdown(f"**Paper-trading record, last 14 days** (every proposal settled at 1 MW after costs; "
+                f"compared with what Tier {nxt} asks for)")
+    s = st.columns(3)
+    n_min = need.get("paper_trades_min")
+    s[0].metric("Paper trades", f"{n}",
+                f"needs {n_min}: {mark(n >= n_min)}" if n_min is not None else None, delta_color="off")
+    if n and win is not None and not pd.isna(win):
+        w_min = need.get("paper_win_min")
+        s[1].metric("Profitable share", f"{win:.0%}",
+                    f"needs {w_min:.0%}: {mark(win >= w_min)}" if w_min is not None else None, delta_color="off")
+        p_min = need.get("paper_pnl_min")
+        s[2].metric("Simulated profit per MW", f"${pnl:+,.0f}".replace("$+", "+$").replace("$-", "-$"),
+                    f"needs above ${p_min:,.0f}: {mark(pnl > p_min)}" if p_min is not None else None,
+                    delta_color="off")
+    else:
+        s[1].metric("Profitable share", "n/a")
+        s[2].metric("Simulated profit per MW", "n/a")
 
 
 def closure_chart(idx: pd.DataFrame, day: date, zone_min: float) -> go.Figure:
@@ -237,8 +304,38 @@ def main() -> None:
     for n in t.notes:
         if t.source != "demo" or not n.startswith("DEMO"):
             st.info(n)
+    st.markdown("<style>.stMarkdown p, .stMarkdown li, .stMarkdown td, .stMarkdown th "
+                "{font-size: 18px;}</style>", unsafe_allow_html=True)
+    desk, walk, about = st.tabs(["Desk", "Walkthrough", "About"])
+    with walk:
+        _doc("walkthrough.md")
+    with about:
+        _doc("about.md")
+    with desk:
+        _desk(t, human, days)
+
+
+def _doc(name: str) -> None:
+    path = ROOT / "docs" / name
+    st.markdown(path.read_text() if path.exists() else f"docs/{name} is missing.")
+
+
+def _jump(d: date) -> None:
+    st.session_state["day"] = d
+
+
+def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     default = date(2026, 1, 27) if date(2026, 1, 27) in days else days[0]
-    day = st.select_slider("Day", options=days, value=default, format_func=lambda d: d.strftime("%a %b %d"))
+    if st.session_state.get("day") not in days:
+        st.session_state["day"] = default
+    story = [(d, label) for d, label in STORY if d in days]
+    if story:
+        cols = st.columns(len(story) + 1)
+        cols[0].markdown("**Jump to a moment in the story:**")
+        for c, (d, label) in zip(cols[1:], story):
+            c.button(f"{label} ({d.strftime('%b %d')})", key=f"story-{d}", on_click=_jump, args=(d,),
+                     width="stretch")
+    day = st.select_slider("Day", options=days, key="day", format_func=lambda d: d.strftime("%a %b %d"))
     log = data.decision_log(t, day, human)
     extra = data.human_pnl(t, human)
     status_strip(t, day, log, extra)
@@ -260,7 +357,8 @@ def main() -> None:
             s[0].metric("Range hit rate", f"{r['coverage_80']:.0%}", help="Share of hours inside our 80% range")
             s[1].metric("Better than PJM", f"{r['skill_vs_pjm']:+.0%}", help="Error cut vs the grid operator's forecast")
             s[2].metric("Right direction", f"{r['sign_rate']:.0%}")
-            st.caption(f"Today: {r['reason']}")
+            st.markdown(f"**Why, for this day:** {r['reason']}")
+            paper_record(r)
 
     left, right = st.columns([2, 1])
     with left:

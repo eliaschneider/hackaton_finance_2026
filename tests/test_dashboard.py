@@ -216,3 +216,29 @@ def test_miss_explanation_shows_under_the_chart_on_storm_days(demo):
         pytest.skip("no cached explanation for Jan 27")
     at = AppTest.from_file(DASH, default_timeout=60).run()  # opens on Jan 27
     assert any("forecast miss" in e.label for e in at.expander)
+
+
+# --- authority timeline, paper record, story buttons, About and Walkthrough tabs --------------------
+
+@pytest.mark.skipif(not (REAL_REPLAY / "tiers.parquet").exists(), reason="no committed replay output")
+def test_authority_story_on_real_replay(monkeypatch):
+    monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert not at.exception, at.exception
+    assert [t.label for t in at.tabs] == ["Desk", "Walkthrough", "About"]
+    earned = [b for b in at.button if b.key == "story-2026-01-20"]
+    assert earned and "Authority earned" in earned[0].label
+    earned[0].click().run()
+    assert not at.exception, at.exception
+    assert at.select_slider[0].value == date(2026, 1, 20)
+    labels = {m.label: m for m in at.metric}
+    assert labels["Paper trades"].value == "13" and "met" in labels["Paper trades"].delta
+    assert "Simulated profit per MW" in labels
+    assert any("Promoted to Tier 1" in m.value for m in at.markdown)
+
+
+def test_demo_week_without_paper_fields_still_renders(demo):
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert not at.exception, at.exception
+    assert [b.key for b in at.button if b.key and b.key.startswith("story-")] == [
+        "story-2026-01-25", "story-2026-01-27", "story-2026-01-30"]
