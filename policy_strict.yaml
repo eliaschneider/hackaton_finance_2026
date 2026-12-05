@@ -1,0 +1,48 @@
+# STRICTER variant of policy.yaml for comparison (requirement F17): smaller limits at Tier 1 and 2,
+# a tighter daily loss stop, and a more sensitive event regime. Everything else is identical.
+# Risk policy read by governor/, agent/ and replay/. Thresholds are our policy choices.
+# See TEAM-PLAN.md section 2 for why each rule is what it is. Tune here, never in code.
+window_days: 14
+min_score_days: 7       # fewer scored days than this in the window means Tier 0 (new model)
+score_lag_days: 2       # tier and stops for delivery day D use outcomes through D-2 (known at 11:00 ET D-1)
+promoted_model: lgbm-v1 # set by hand after the model comparison; replay never reads comparison.json (hindsight)
+
+tiers:
+  0: {name: Observe,   limit_mw: 0,  hours_per_day: 0}
+  1: {name: Probation, limit_mw: 2,  hours_per_day: 4}
+  2: {name: Delegated, limit_mw: 10, hours_per_day: null}
+  3: {name: Extended,  limit_mw: 50, hours_per_day: null}
+
+promotion:            # one tier at a time, at most once per day; a breach drops one tier at once
+  # Authority follows the PRICE record, not only demand accuracy: at every tier, including Tier 0, each
+  # order the agent proposes is also settled on paper at 1 MW, net of costs. Thresholds were set before
+  # looking at the replay and are not tuned to it.
+  1: {coverage_80: [0.70, 0.90], skill_min: -0.10, paper_trades_min: 10, paper_win_min: 0.50, paper_pnl_min: 0}
+  2: {coverage_80: [0.75, 0.85], skill_min: 0.0, sign_hit_min: 0.55, no_breach_days: 7,
+      paper_trades_min: 20, paper_win_min: 0.55, paper_pnl_min: 0}
+  3: {days_at_tier_2: 14, skill_min: 0.10, requires_promoted_model: true}
+
+costs:                # charged on every MW traded, real or paper. PJM's market monitor reports deviation-type
+  uplift_usd_per_mwh: 3.0   # charges of about $0.7 to $3 per MWh; 3 is the stress case
+
+breach:               # a breach day: too few hours inside the 80% range, or the daily loss stop was hit
+  coverage_day_min: 0.5
+
+checks:               # run in this order; first failure decides
+  stale_data_max_age_hours: 30         # placeholder
+  # event level = max(closure_da for day D, closure_rt for day D-1); headline = mean of zones, weighted by headcount once events/institutions.json exists
+  event_regime: {headline_min: 20, any_zone_min: 35, tier_step_down: 1}
+  escalate_if_over_limit_factor: 3.0   # over the limit: resize; over 3x the limit: escalate
+  daily_loss_stop_usd: 2000            # placeholder
+  drawdown_stop_usd: 15000             # placeholder
+  # not evaluated in this build: bid price band (orders carry no price), adjacent-hour concentration
+
+sizing:               # d = q50 - pjm_forecast; s = (q90 - q10) / 2.56; trade only if |d| / s >= min_ratio
+  min_ratio: 1.0
+  mw_per_sigma: 10    # mw = mw_per_sigma x |d| / s. The agent does not read the tier; the governor cuts it down
+  max_mw: 100
+
+replay:
+  warmup_start: 2025-12-10   # forecasts start 2025-12-01 (model trained through November); prices, so P&L, start 2026-01-01
+
+approval_timeout_s: 120                # placeholder: request_approval returns REJECT after this

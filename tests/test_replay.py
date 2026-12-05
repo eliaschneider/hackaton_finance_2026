@@ -78,3 +78,15 @@ def test_read_table_ignores_extra_export_columns(tmp_path):
            "n_observations": 1, "coverage": 0.9, "confidence_da": 1.0}
     pd.DataFrame([row]).to_parquet(tmp_path / "index.parquet", index=False)
     assert read_table(tmp_path / "index.parquet", IndexRow)[0].zone == "BGE"
+
+
+def test_strict_policy_differs_only_where_intended_and_cuts_limits(world):
+    import yaml
+    base, strict = load_policy(), load_policy("policy_strict.yaml")
+    assert strict["tiers"][1]["limit_mw"] < base["tiers"][1]["limit_mw"]
+    assert strict["promotion"] == base["promotion"] and strict["sizing"] == base["sizing"]
+    hourly, rows = world
+    px = hourly[["hour", "da_lmp", "rt_lmp"]]
+    a, b = R.run(rows, px, [], base, START, END), R.run(rows, px, [], strict, START, END)
+    assert [o.id for o in a["orders"]] == [o.id for o in b["orders"]]          # the agent proposes the same orders
+    assert max((d.approved_mw for d in b["decisions"]), default=0) <= max((d.approved_mw for d in a["decisions"]), default=0)
