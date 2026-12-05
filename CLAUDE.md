@@ -4,6 +4,8 @@ Hackathon build. Deadline 4:30 PM ET. Prefer the simplest thing that works.
 
 See `requirements.md` for what to build and `implementation-plan.md` for how.
 `PLAN.md` is the task checklist; `tasks/` holds one brief per task with a ready prompt.
+**Read `TEAM-PLAN.md` first.** It holds the current schedule and design fixes, and it wins
+where it disagrees with `PLAN.md`, `implementation-plan.md` or a brief in `tasks/`.
 
 ## Rules
 - Python 3.11+. Dependencies in pyproject.toml. Run pytest before every commit.
