@@ -315,3 +315,67 @@ Hackathon build. Deadline 4:30 PM ET. Prefer the simplest thing that works.
 - [ ] Team names and contact emails
 - [ ] README section on data and limitations, stating that profit is simulated
 - [ ] Optional screenshot and website
+
+## 15. Questions and answers
+
+### Are we predicting congestion?
+
+No. We predict total electricity demand across PJM and trade at Western Hub.
+
+- **What congestion is:** when power lines hit their limits, prices at different locations pull apart. Predicting it needs a model of the transmission network, and it is traded with different products.
+- **Why we mostly avoid it:** a hub price is an average over many locations, so local congestion is diluted. Our trade is a bet on the system-wide gap between day-ahead and real-time prices.
+- **Where it still touches us:** the hub price gap includes some congestion and losses that we do not model. It is noise in our results and we say so.
+- **Later extension:** the closure index is by zone, so zone-level trades are a natural next step, and those would bring congestion in.
+
+### How the governor decides, with examples
+
+The governor is a fixed list of rules that every proposed trade must pass. It compares numbers to thresholds and returns one of four answers. Assume the agent is at Tier 2, with a limit of 25 MW per hour.
+
+| Situation | Proposal | Answer | Why |
+|---|---|---|---|
+| Normal day | Sell 20 MW | Approve | Within the limit |
+| Normal day | Sell 35 MW | Resize to 25 MW | Over the limit |
+| Normal day | Sell 80 MW | Escalate to a human | Far over the limit |
+| Closure index reads 64 | Sell 20 MW | Tier drops to 1; escalate | Unusual conditions, so less trust and a human look |
+| Lost more than the daily budget | Anything | Block | Loss stop |
+| Price data is hours old | Anything | Block | Stale data |
+| The governor's own code errors | Anything | Block | It fails closed |
+
+The limit is reset once a day from the agent's 14-day forecast record. A run of well-calibrated forecasts moves it from 5 MW to 25 MW. One breach moves it back down the same day. The line between "over the limit" (resize) and "far over" (escalate) is a setting in `policy.yaml`; three times the limit is the suggested default.
+
+### Weather sources
+
+Use forecasts as they were issued at the time. Training on actual temperatures would be leakage. Access to each source below has not been checked today.
+
+| Source | What it gives | Key needed |
+|---|---|---|
+| Open-Meteo | Archived past forecasts, current forecasts, ensembles | No |
+| NOAA National Weather Service API | Current forecasts and storm warnings | No |
+| NOAA model archives (GFS, HRRR) | Raw model runs as issued | No, but heavy to process |
+| Iowa Environmental Mesonet | Archived airport observations | No |
+| Meteostat | Historical observations | No |
+| ECMWF open data | European model forecasts | No |
+| NOAA Winter Storm Severity Index | Storm impact rating, a lead indicator for closures | No |
+
+For the build: Open-Meteo archived forecasts for training and the replay, and observations only for scoring. Cities: Philadelphia, Pittsburgh, Washington, Chicago, Columbus, Newark.
+
+### Has the market already caught up, and how do we beat others?
+
+The day-ahead price is the market's combined view, and other traders have forecasts too. We have an edge only when the market leans on PJM's forecast more than on information we hold. Being right about load is not enough.
+
+**How to tell whether the market has caught up**
+
+- **Compare PJM's forecast with what the market bought.** PJM publishes how much demand cleared in the day-ahead market. If cleared demand is already well below PJM's forecast, traders have discounted it and our disagreement is old news. The feed is unverified. It arrives after the market clears, so it serves backtests and a "yesterday's gap" input, not the same day.
+- **Test the signal against prices.** In the backtest, check whether our disagreement predicts the price gap, not only the load error. If it predicts load but not prices, the market already knew.
+- **Look at the storm.** On several days from January 26 to 29, 2026, day-ahead cleared above real-time. That suggests the market had not fully caught up, though part of the gap was a premium for storm risk.
+
+**Where an edge could come from**
+
+- **Information PJM says it lacks.** PJM stated that closure data does not reach it in a usable form before its forecast. Some closures were announced before the 11:00 AM market deadline. That is a narrow window where the index knows something the official forecast does not.
+- **Discipline over cleverness.** Trade only when the gap is large relative to our own uncertainty, and keep size small.
+
+**Why we do not need to be the best today**
+
+If the market has caught up, the agent's trades earn nothing, its record stays flat, and it stays at a low tier with a 5 MW limit. The claim to judges: we have not shown that we beat the market, and we have built an agent that gets authority only if it does.
+
+**Proposed improvement, not yet in the tier table:** tiers depend on load forecast skill alone. Adding "share of trades where the price gap went our way" as a condition for Tier 2 and above would tie authority to beating the market, not only PJM. It is a small change in `governor/tiers.py` and `policy.yaml`.

@@ -111,3 +111,12 @@ The UI exists to make three ideas visible to judges who do not know power market
 - Whether Archil disk branches can be created from Python; sandbox forks are the documented route.
 - The exact gridstatus calls for PJM forecast history, and whether a PJM API key is needed.
 - The closure dates in the seed data (from search excerpts) and the headcount weights.
+
+## 10. Scope clarifications
+
+- **No congestion forecast.** We predict PJM-wide load and trade at Western Hub. Congestion is not modelled and is a known source of noise.
+- **Weather inputs are forecasts as issued.** Actual temperatures are used only for scoring.
+- **No claim of beating the market.** PJM's forecast is one input to prices. The agent earns authority only if its trades work, and it stays at a low tier otherwise.
+- **Governor thresholds are settings.** Limits, bands, stops and the resize-versus-escalate line live in `policy.yaml`.
+
+See "Questions and answers" in `implementation-plan.md` for the full explanation.
