@@ -63,6 +63,21 @@ def count(coll=None) -> int | None:
         return None
 
 
+def latest(skip: int = 0, limit: int = 20, coll=None) -> list[dict]:
+    """Archived messages, newest first, for the Approvals tab. Empty without MongoDB."""
+    try:
+        from approval import audit
+
+        mongo = audit._mongo()
+        coll = coll if coll is not None else (mongo.database[COLLECTION] if mongo is not None else None)
+        if coll is None:
+            return []
+        cur = coll.find({}, {"_id": 1, "sent_at": 1, "content": 1, "sender_type": 1}).sort("sent_at", -1)
+        return list(cur.skip(skip).limit(limit))
+    except Exception:
+        return []
+
+
 def main() -> None:
     from approval import audit
     from approval.oasis import OasisClient

@@ -292,6 +292,9 @@ def status_strip(t: data.Tables, day: date, log: pd.DataFrame, extra: pd.Series)
     c[3].metric(label, f"${total:,.0f}")
 
 
+_PW_DRAWN = False  # reset on every Streamlit run (this script re-executes top to bottom)
+
+
 def _approvals_allowed() -> tuple[bool, str]:
     """(buttons enabled, note). READ_ONLY=1 hides them; APPROVE_PASSWORD gates them."""
     if os.environ.get("READ_ONLY", "") not in ("", "0"):
@@ -299,7 +302,13 @@ def _approvals_allowed() -> tuple[bool, str]:
     secret = os.environ.get("APPROVE_PASSWORD", "")
     if not secret:
         return True, "Approvals open to anyone with this page (set APPROVE_PASSWORD before sharing)."
-    typed = st.text_input("Approver password", type="password", key="approver-pw")
+    # One password box per page: every tab renders in the same run, and several places ask. The first
+    # caller draws it; later callers reuse what was typed (a second widget with this key would crash).
+    global _PW_DRAWN
+    if not _PW_DRAWN:
+        st.text_input("Approver password", type="password", key="approver-pw")
+        _PW_DRAWN = True
+    typed = st.session_state.get("approver-pw", "")
     if typed and hmac.compare_digest(typed, secret):
         return True, "Approver signed in."
     return False, "Enter the approver password to approve or reject."
@@ -555,6 +564,23 @@ def oasis_archive_line() -> None:
     a, b = st.columns([4, 1])
     a.caption(f"Oasis room archive: {n} messages copied into MongoDB (`oasis_messages`), exactly as Oasis "
               "returned them, so the conversation is kept even if Oasis does not keep it.")
+    with st.expander(f"Oasis room messages ({n}), newest first"):
+        size = 20
+        pages = max(1, -(-n // size))
+        page = min(int(st.session_state.get("oasis-page", 0)), pages - 1)
+        nav = st.columns([1, 1, 4])
+        nav[0].button("◀ Newer", key="oasis-newer", disabled=page == 0,
+                      on_click=lambda: st.session_state.update({"oasis-page": page - 1}))
+        nav[1].button("Older ▶", key="oasis-older", disabled=page >= pages - 1,
+                      on_click=lambda: st.session_state.update({"oasis-page": page + 1}))
+        nav[2].markdown(f"Messages **{page * size + 1}–{min((page + 1) * size, n)}** of {n} (page {page + 1} of {pages})")
+        rows = [{"Sent (ET)": pd.Timestamp(m.get("sent_at")).tz_convert(ET).strftime("%b %-d, %-I:%M:%S %p")
+                 if m.get("sent_at") else "",
+                 "Type": ("Escalation" if str(m.get("content", "")).startswith("ESCALATION")
+                          else str(m.get("content", "")).split(" ")[0].capitalize() or "Message"),
+                 "Message": str(m.get("content", "")).replace("\n", " / ")[:220],
+                 "Oasis id": str(m.get("_id", ""))[:8]} for m in oasis_archive.latest(page * size, size)]
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     allowed, _ = _approvals_allowed()
     if _oasis_on() and b.button("Sync Oasis room", key="oasis-sync", disabled=not allowed):
         from approval import audit
