@@ -38,14 +38,16 @@ A decision for a delivery day is made the morning before, using only what was kn
 
 - **Five weeks at Tier 0.** From December 12 to January 19 the agent only paper-traded. Its paper trades were right 25 to 44% of the time, so it was given nothing.
 - **Authority earned on January 20.** The paper record turned positive (13 trades, 62% right), and the agent got 5 MW.
-- **Governed trading, January 21 to 25.** It asked for 11 to 18 MW an hour. The governor resized seven orders to 5 MW, escalated three that were more than three times the limit, and blocked three for exceeding four hours a day. The filled orders made $1,196.
+- **Governed trading, January 21 to 25.** It asked for 4 to 6 MW an hour. The governor allowed seven orders in full, cut three to 5 MW, and blocked three for exceeding four hours a day. No order was more than three times the limit, so none went to a human. The filled orders made $2,106.
 - **January 27: right, and not allowed to trade.** PJM forecast a peak of 147.2 GW; the agent's median was 141.4 GW; actual demand peaked at 136.8 GW. It proposed six sell orders. Closures were high, so the governor cut its tier to 0 and blocked all six. On paper they would have made about $2,700 per MW. The caution cost money that day.
 - **Tier 2 earned for January 28, then lost.** The range missed on January 27 and 28 (33% and 46% of hours inside), so two breaches took the agent back to Tier 0 by January 30.
-- **Total: $2,056 simulated over December and January** on eight filled orders, after costs.
+- **January 29.** Back at Tier 1 after the first breach, it traded two more hours (one in full, one cut to 5 MW) for $2,156.
+- **Total: $4,262 simulated over December and January** on twelve filled orders, after costs.
+- **One setting was changed after the first replay.** The agent's order size was cut from 10 MW to 3.5 MW per unit of disagreement, because at 10 MW its smallest order was above the 5 MW Tier 1 limit and nothing could be allowed in full. The tier rules and thresholds were not changed, and the tier path is the same.
 
 ## Limits
 
-- **No claim of beating the market.** Against PJM's own forecast the agent's demand forecast is about level over December 10 to January 22. Eight filled orders is too few to show anything. Research on PJM virtual trading finds average day-ahead to real-time gaps of well under $1 per MWh, below typical costs; any edge is likely confined to storm periods.
+- **No claim of beating the market.** Against PJM's own forecast the agent's demand forecast is about level over December 10 to January 22. Twelve filled orders is too few to show anything. Research on PJM virtual trading finds average day-ahead to real-time gaps of well under $1 per MWh, below typical costs; any edge is likely confined to storm periods.
 - **A storm pattern exists in four events but is mostly one storm.** Selling day-ahead from the second day of a cold-weather alert made money in three of four events since 2022, about $57 per MWh on average, but about $10 without Fern, and it lost $468 per MWh on one day in 2022. See `docs/storm-pattern.md`. This rule is not in the agent.
 - **Most of the paper profit is one storm.** Outside the storm week, the paper trades average about $6 per MWh before costs.
 - **Demand is EIA's series, not PJM's metered load.** The model is trained on EIA's forecast series because PJM's own forecast history was only downloaded from December 2025.

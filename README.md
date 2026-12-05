@@ -118,7 +118,7 @@ PNG and SVG for slides: [`docs/system-design.png`](docs/system-design.png), [`do
 7. **Events.** The closure index scores each PJM zone 0 to 100 from cited, timestamped announcements. When it is high, the governor lowers the tier one step and escalates.
 8. **Human approval.** Escalations go to a risk officer, who approves or rejects. No answer means no trade.
 
-Thresholds were written before the replay was run and live in [`policy.yaml`](policy.yaml). No hindsight: every decision uses only data known by 11:00 AM the day before, and tests enforce it.
+Tier thresholds were written before the replay was run and live in [`policy.yaml`](policy.yaml). One setting was changed afterwards: order size, from 10 to 3.5 MW per unit of disagreement, so that the smallest orders fit under the 5 MW Tier 1 limit; the tier path did not change. No hindsight: every decision uses only data known by 11:00 AM the day before, and tests enforce it.
 
 ## Results
 
@@ -128,10 +128,11 @@ Thresholds were written before the replay was run and live in [`policy.yaml`](po
 |---|---|
 | Dec 12 to Jan 19 | Tier 0: paper trades right 25 to 44% of the time, so no authority |
 | Jan 20 | Tier 1 earned (13 paper trades, 62% right) |
-| Jan 21 to 25 | Asked for 11 to 18 MW/h; governor resized 7 orders to 5 MW, escalated 3, blocked 3 |
+| Jan 21 to 25 | Asked for 4 to 6 MW/h; governor allowed 7 orders in full, cut 3 to 5 MW, blocked 3 |
 | Jan 27 | PJM forecast a 147.2 GW peak, the agent 141.4 GW, actual 136.8 GW. The agent was right, but closures were high, so the governor cut it to Tier 0 and blocked all six orders |
 | Jan 28 to 30 | Tier 2 earned, then two range breaches took it back to Tier 0 |
-| Total | **+$2,056 simulated** on eight filled orders, after costs |
+| Jan 29 | Back at Tier 1 after the first breach: one order allowed in full, one cut to 5 MW |
+| Total | **+$4,262 simulated** on twelve filled orders, after costs |
 
 ### Model comparison (promotion gate)
 

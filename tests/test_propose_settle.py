@@ -18,12 +18,12 @@ def row(h, q10, q50, q90, pjm):
 
 def test_sizing_direction_and_threshold():
     # s = 2560 / 2.56 = 1000 MW
-    rows = [row(17, 98_720, 100_000, 101_280, 102_000),   # d = -2000, ratio 2 -> INC 20 MW
+    rows = [row(17, 98_720, 100_000, 101_280, 102_000),   # d = -2000, ratio 2 -> INC at 2 x mw_per_sigma
             row(18, 98_720, 100_000, 101_280, 99_500),    # ratio 0.5 -> no trade
-            row(19, 98_720, 100_000, 101_280, 85_000)]    # d = +15000, ratio 15 -> DEC capped at max_mw
+            row(19, 98_720, 100_000, 101_280, 40_000)]    # d = +60000, ratio 60 -> DEC capped at max_mw
     assert round(signal(rows[0])[1], 6) == 2.0
     orders = propose(rows, POLICY)
-    assert [(o.hour, o.direction, o.mw) for o in orders] == [(17, Direction.INC, 20.0), (19, Direction.DEC, POLICY["sizing"]["max_mw"])]
+    assert [(o.hour, o.direction, o.mw) for o in orders] == [(17, Direction.INC, 2 * POLICY["sizing"]["mw_per_sigma"]), (19, Direction.DEC, POLICY["sizing"]["max_mw"])]
     assert orders[0].id == "2026-01-27-H17-INC" and orders[0].ratio == 2.0 and "below" in orders[0].reason
 
 

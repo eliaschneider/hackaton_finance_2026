@@ -13,8 +13,8 @@ For the presenter. Four stops, about 40 seconds each. Numbers are from the repla
 ## 2. Governed action: Sunday, January 25
 
 - **Show:** the decision log.
-- **Say:** "The agent asks for 11 to 16 MW an hour. It does not know its limit. The governor resizes two orders to 5 MW, blocks two because probation allows four hours a day, and sends the two largest to a person."
-- **Live action:** on the approval card, press **Approve** on one. "A person decides. This one made $476."
+- **Say:** "The agent asks for 4 to 6 MW an hour. It does not know its limit. The governor allows two orders in full, cuts two to 5 MW, and blocks two because probation allows four hours a day. The four that traded made $1,234."
+- **Approval card:** it is empty in this replay. Say: "An order more than three times the limit goes to a person instead. None was that large."
 
 ## 3. Disagreement: Tuesday, January 27
 
@@ -41,4 +41,4 @@ For the presenter. Four stops, about 40 seconds each. Numbers are from the repla
 | Why does a bad day take two days to matter? | The next day's orders are placed before the bad day has finished |
 | Does the language model approve trades? | No. The governor is fixed rules and blocks on any error |
 | Does it beat PJM's forecast? | No, about level. That is why authority follows the paper trading record instead |
-| Did you tune the rules to get this story? | The thresholds were written before the replay was run and are in `policy.yaml` |
+| Did you tune the rules to get this story? | The tier thresholds were written before the replay was run and are in `policy.yaml`. One setting changed afterwards: order size went from 10 to 3.5 MW per unit of disagreement so the smallest orders fit under the 5 MW limit. The tier path did not change |

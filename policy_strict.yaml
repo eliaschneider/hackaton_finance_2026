@@ -39,7 +39,7 @@ checks:               # run in this order; first failure decides
 
 sizing:               # d = q50 - pjm_forecast; s = (q90 - q10) / 2.56; trade only if |d| / s >= min_ratio
   min_ratio: 1.0
-  mw_per_sigma: 10    # mw = mw_per_sigma x |d| / s. The agent does not read the tier; the governor cuts it down
+  mw_per_sigma: 3.5   # mw = mw_per_sigma x |d| / s. The agent does not read the tier; the governor cuts it down
   max_mw: 100
 
 replay:
