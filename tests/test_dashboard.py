@@ -336,3 +336,19 @@ def test_each_day_opens_with_the_outcome_hidden(demo):
     at.toggle(key="reveal").set_value(True).run()
     [b for b in at.button if b.key == "day-next"][0].click().run()
     assert at.toggle(key="reveal").value is False
+
+
+@pytest.mark.skipif(not (REAL_REPLAY / "tiers.parquet").exists(), reason="no committed replay output")
+def test_live_replay_plays_to_the_last_day(monkeypatch):
+    monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
+    monkeypatch.setenv("PLAY_STEP_S", "0")
+    at = AppTest.from_file(DASH, default_timeout=120).run()
+    [b for b in at.button if b.key == "play-storm"][0].click().run()
+    for _ in range(20):  # each run draws one day and asks for the next
+        if at.select_slider[0].value == date(2026, 1, 30):
+            break
+        at.run()
+    assert not at.exception, at.exception
+    assert at.select_slider[0].value == date(2026, 1, 30)
+    labels = {m.label: m.value for m in at.metric}
+    assert labels["Simulated profit so far"].startswith("+$") and labels["Day"] == "Fri Jan 30"
