@@ -637,8 +637,10 @@ def main() -> None:
         st.session_state["day"] = st.session_state.pop("play_next")
     if st.session_state.get("day") not in days:
         st.session_state["day"] = date(2026, 1, 27) if date(2026, 1, 27) in days else days[0]
-    over, desk, models_tab_, approvals_tab, walk, about = st.tabs(
-        ["Overview", "Desk", "Models", "Approvals", "Walkthrough", "About"])
+    over, desk, models_tab_, approvals_tab, walk, about, tools = st.tabs(
+        ["Overview", "Desk", "Models", "Approvals", "Walkthrough", "About", "Sponsor tools"])
+    with tools:
+        sponsor_tools()
     with over:
         _overview(t, human, st.session_state["day"])
     with models_tab_:
@@ -808,6 +810,80 @@ def _overview(t: data.Tables, human: pd.DataFrame, day: date) -> None:
     f.update_layout(margin=TIMELINE_MARGIN, height=300, font=dict(size=18))
     f.update_xaxes(range=_span(first, last))
     st.plotly_chart(f, width="stretch", key="overview-demand")
+
+
+def _json(path: str) -> object:
+    import json
+    try:
+        return json.loads((ROOT / path).read_text())
+    except Exception:
+        return None
+
+
+SPONSOR_TOOLS = [
+    ("Archil", "Fair model comparison on frozen data",
+     "The hourly data table is frozen as a checkpoint. Each forecasting model is then backtested on its own fork "
+     "of that checkpoint, so both are scored on identical data and neither run can change what the other sees. "
+     "The result decides which model is allowed to trade.",
+     "Real fork run: one snapshot sandbox paused as the checkpoint, two forks, about 40 seconds end to end. "
+     "Results match the local run.",
+     "Models tab · `archil_runner/` · `out/archil/comparison.json`"),
+    ("Oasis", "Human approval and its record",
+     "When the governor sends an order to a person, the request is posted to an Oasis room. The person's Approve "
+     "or Reject is posted to the same room, and the verdict the desk shows is the one read back from Oasis by fixed "
+     "rules. No reply means reject. The agent never posts an answer.",
+     "Working against the live API: request posted and answer read back. Without Oasis keys (for example on the "
+     "hosted copy) the click is recorded on the desk instead. The current replay has no order large enough to "
+     "need a person, so the Desk tab shows a labelled example.",
+     "Approvals tab · Desk tab, Decisions view · `approval/oasis.py`"),
+    ("You.com", "Evidence for closures, and why a forecast missed",
+     "Search with citations checks each school and office closure announcement against a public source, and after "
+     "the fact explains why the grid operator's forecast missed. The explanations are never read by the agent or "
+     "the governor.",
+     "Built. Results are cached in the repository so the demo runs with no network.",
+     "Desk tab, Closures view (check column) and the “Why did PJM's forecast miss?” section · `events/verify.py`, "
+     "`events/explain.py`"),
+    ("MongoDB Atlas", "Store for closure observations and the daily index",
+     "Every closure announcement is stored with the time it was announced and its source, and the daily closure "
+     "level per zone is computed from them. The governor's unusual-day rule reads that level.",
+     "Built, with a local file fallback. The demo reads the exported copy in `out/index/`.",
+     "Overview tab, closures row · Desk tab, Closures view · `events/`"),
+    ("Coder", "Cloud workspace for parallel work",
+     "Both of us ran Claude Code there, and a self-contained task was sent to Claude Opus 5.5 in a Coder workspace "
+     "while work continued locally: the one-command pre-demo check.",
+     "Used for the build. The check renders the four demo stops with the network blocked and compares the "
+     "documents' numbers with the data.",
+     "`scripts/demo_check.py`"),
+    ("Cognee", "Explanation graph for the January 27 forecast miss",
+     "Planned as a graph linking the miss to closures, weather and sources.",
+     "Cut for time, as the plan allowed. Not in the build.",
+     "Not shown"),
+]
+
+
+def sponsor_tools() -> None:
+    """What each sponsor tool does in the system, how far it got, and where to see it."""
+    st.markdown("**How the sponsor tools are used.** Each has one job in the system. The status column says how far "
+                "it got today; nothing here is claimed beyond that.")
+    facts = []
+    cmp_ = _json("out/archil/comparison.json")
+    if isinstance(cmp_, dict) and cmp_.get("results"):
+        facts.append(f"Archil comparison on record: {len(cmp_['results'])} model runs, backend “{cmp_.get('backend')}”, "
+                     f"checkpoint `{str(cmp_.get('snapshot', {}).get('checkpoint', ''))[:40]}`.")
+    ver = _json("events/verifications.json")
+    if isinstance(ver, list):
+        facts.append(f"You.com: {len(ver)} closure checks and "
+                     f"{len(_json('events/miss_explanations.json') or [])} forecast-miss explanations cached.")
+    for name, job, how, status, where in SPONSOR_TOOLS:
+        with st.container(border=True):
+            a, b = st.columns([1, 3])
+            a.markdown(f"<div style='font-size:26px;font-weight:700'>{name}</div>"
+                       f"<div style='font-size:18px;color:#555'>{job}</div>", unsafe_allow_html=True)
+            b.markdown(f"{how}\n\n**Status:** {status}\n\n**Where to see it:** {where}")
+    for f in facts:
+        st.markdown(f"- {f}")
+    st.markdown("Built with Claude Code throughout; `docs/workflow.md` describes the workflows and which model did "
+                "which task.")
 
 
 def _doc(name: str) -> None:
