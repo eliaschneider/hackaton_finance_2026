@@ -81,3 +81,33 @@ def test_mongo_copy_is_inserted(monkeypatch):
     monkeypatch.setattr(audit, "_mongo", lambda: Coll())
     audit.record("decision", "o3", verdict="APPROVE")
     assert docs and docs[0]["order_id"] == "o3" and docs[0]["hash"] == audit.read()[-1]["hash"]
+
+
+def _chain(tag, n, tmp_path, monkeypatch):
+    monkeypatch.setenv("APPROVAL_DIR", str(tmp_path / tag))
+    for k in range(n):
+        audit.record("decision", f"{tag}{k}", verdict="APPROVE")
+    return audit.read()
+
+
+def test_two_writers_in_one_store_verify(tmp_path, monkeypatch):
+    # MongoDB holds the laptop's chain and the hosted copy's chain interleaved.
+    a, b = _chain("laptop", 3, tmp_path, monkeypatch), _chain("hosted", 2, tmp_path, monkeypatch)
+    mixed = [a[0], b[0], a[1], b[1], a[2]]
+    assert audit.verify(mixed)[0] is False  # one straight chain: wrong check for a shared store
+    assert audit.verify_chains(mixed) == (True, "intact: 5 events in 2 chains")
+
+
+@pytest.mark.parametrize("tamper", ["edit", "delete", "insert"])
+def test_shared_store_still_catches_tampering(tamper, tmp_path, monkeypatch):
+    a, b = _chain("laptop", 3, tmp_path, monkeypatch), _chain("hosted", 2, tmp_path, monkeypatch)
+    mixed = [a[0], b[0], a[1], b[1], a[2]]
+    if tamper == "edit":
+        mixed[2] = {**mixed[2], "verdict": "BLOCK"}
+    elif tamper == "delete":
+        del mixed[2]  # a[2] now points at a missing event
+    else:
+        forged = {**a[1], "order_id": "forged"}
+        forged["hash"] = audit._digest(forged["prev"], forged)
+        mixed.append(forged)  # a second child of a[0]
+    assert audit.verify_chains(mixed)[0] is False
