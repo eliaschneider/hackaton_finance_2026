@@ -1,0 +1,35 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "DC government offices operating status delayed opening Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:34:37+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.dcnewsnow.com/news/local-news/washington-dc/dc-government-operates-in-modified-posture-after-winter-storm/",
+     "title": "DC Government operates in ‘modified posture’ after winter storm ...",
+     "description": "Additionally, there will be no trash, recycling, food waste or leaf collections on Monday. D.C. residents may experience delays throughout the week because of ice and snow in some alleys.",
+     "snippets": [
+      "D.C. residents may experience delays throughout the week because of ice and snow in some alleys. As a result, Bowser noted that DPW will work throughout the week to resume normal collection operations. With temperatures staying below freezing, the snow emergency will remain in effect until 9 a.m. on Tuesday, Jan. 27."
+     ],
+     "page_age": "2026-01-26T18:21:30"
+    },
+    {
+     "url": "https://federalnewsnetwork.com/workforce/2026/01/opm-closes-dc-federal-offices-for-second-day-in-a-row/",
+     "title": "OPM closes DC federal offices for second day in a row - Federal ...",
+     "description": "Federal employees in the D.C. region are under maximum telework as the area continues to dig out from Sunday's winter storm.",
+     "snippets": [
+      "1/27: Federal offices in the Washington, DC area will be CLOSED due to inclement weather. Maximum telework will be in effect."
+     ],
+     "page_age": "2026-01-27T00:21:41"
+    }
+   ]
+  }
+ }
+}

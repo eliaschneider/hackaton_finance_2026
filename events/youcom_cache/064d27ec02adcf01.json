@@ -1,0 +1,36 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Baltimore City Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:30:59+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.baltimorecity.gov/mayor/news-media/press-releases/2026-01-25-B-city-of-baltimore-update-on-winter-storm-management",
+     "title": "City of Baltimore Update on Winter Storm Management | Baltimore City",
+     "description": "State of Emergency Remains in Effect, Baltimore City Government and Baltimore City Public Schools will be Closed Monday, January 26, 2026BALTIMORE, MD (Sunday, January 25, 2026) - Today, Mayor Brandon M. Scott issued the following mid-morning update regarding the ongoing winter storm that has ...",
+     "snippets": [
+      "Baltimore City Public Schools and Central Office will be closed on Monday, January 26, 2026. For schools this is the first day of three traditional winter weather closures that are identified in the district calendar in June as make up days.",
+      "Baltimore City Government will be closed for in-person operations tomorrow, Monday, January 26, 2026, for all non-essential employees. Essential employees must report to work and remain at work as scheduled."
+     ],
+     "page_age": "2026-01-25T00:00:00"
+    },
+    {
+     "url": "https://www.baltimorecity.gov/transportation/snow-center/latest-updates",
+     "title": "Snow Center Latest Updates | Baltimore City",
+     "description": "Baltimore City Public Schools and ... January 26, 2026. For schools this is the first day of three traditional winter weather closures that are identified in the district calendar in June as make up days.",
+     "snippets": [
+      "Baltimore City Public Schools and Central Office will be closed on Monday, January 26, 2026. For schools this is the first day of three traditional winter weather closures that are identified in the district calendar in June as make up days. Essential personnel must report on Monday."
+     ],
+     "page_age": "2026-01-25T00:00:00"
+    }
+   ]
+  }
+ }
+}

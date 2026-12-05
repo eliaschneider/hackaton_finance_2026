@@ -1,0 +1,35 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Baltimore County Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:33:32+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.wmar2news.com/local/school-closings-for-tuesday-january-27-2026",
+     "title": "School closings for Tuesday, January 27, 2026",
+     "description": "School closings are already rolling in for Tuesday, January 27, 2026 following Maryland's major Sunday snow storm.",
+     "snippets": [
+      "Baltimore County Public Schools - Due to inclement weather, all BCPS schools and offices will be closed on Tuesday, January 27. The January 27 Board of Education meeting has been rescheduled to February 2 at 6:30pm. Bowie State University - Closed Tuesday, January 27, 2026."
+     ],
+     "page_age": "2026-01-27T13:32:07"
+    },
+    {
+     "url": "https://patch.com/maryland/perryhall/baltimore-co-schools-make-snow-decision-jan-26-27",
+     "title": "Baltimore Co. Schools Make Snow Decision For Jan. 26, 27 | Perry ...",
+     "description": "The snow and sleet covering the region forced Baltimore County Public Schools to make a schedule decision for Monday and Tuesday classes.",
+     "snippets": [
+      "BALTIMORE COUNTY, MD — All Baltimore County Public Schools buildings and offices will be closed on Monday, Jan. 26, and Tuesday, Jan."
+     ],
+     "page_age": "2026-01-25T18:25:15"
+    }
+   ]
+  }
+ }
+}

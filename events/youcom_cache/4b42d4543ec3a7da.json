@@ -1,0 +1,27 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Maryland state government offices delayed opening Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:34:20+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.somdnews.com/news/local/winter-storm-hits-region-school-closures-continue-wednesday/article_c1375f52-b696-4aa4-85de-ce43a789dcfd.html",
+     "title": "Winter storm hits region; some school closures continue Thursday ...",
+     "description": "Schools and most county government services in Charles, St. Mary's and Calvert counties were closed on Monday and Tuesday, Jan. 26 and 27, with more closings Wednesday and Thursday, due",
+     "snippets": [
+      "The Maryland State Police has lifted the Snow Emergency Plan for Calvert County, effective 11:30 a.m. on Tuesday, Jan. 27.",
+      "Mary's government has staggered openings on Tuesday starting at 10 a.m. and noon."
+     ],
+     "page_age": "2026-01-26T00:00:00"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Montgomery County Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:34:20+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://bethesdamagazine.com/2026/01/25/mcps-closed-monday-tuesday/",
+     "title": "MCPS closed Monday, Tuesday due to winter storm",
+     "description": "MCPS announced that its offices and schools will be closed Monday and Tuesday in response to icy conditions and snow.",
+     "snippets": [
+      "Montgomery County Public Schools (MCPS) announced Sunday that its offices and schools will be closed Monday and Tuesday in response to icy conditions and snow dropped by winter storm Fern, which continued to pummel the region Sunday afternoon."
+     ],
+     "page_age": "2026-01-25T22:06:07"
+    },
+    {
+     "url": "https://mocoshow.com/2026/01/25/winter-storm-forces-schools-and-offices-to-close-for-two-days/",
+     "title": "Winter Storm Forces Schools and Offices to Close for Two Days - ...",
+     "description": "Montgomery County Public Schools will be closed for both students and staff for two consecutive days as winter weather continues to impact the region. MCPS announced it is operating under […]",
+     "snippets": [
+      "Montgomery County Public Schools will be closed for both students and staff for two consecutive days as winter weather continues to impact the region. MCPS announced it is operating under CODE RED, meaning all schools and offices will be closed on Monday, January 26, and Tuesday, January 27."
+     ],
+     "page_age": "2026-01-25T20:28:42"
+    }
+   ]
+  }
+ }
+}

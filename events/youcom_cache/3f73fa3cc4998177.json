@@ -1,0 +1,35 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Pittsburgh Public Schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:31:00+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.wtae.com/article/pittsburgh-schools-closed-snow-monday-january-26/70130414",
+     "title": "Pittsburgh Public Schools closed Monday, January 26",
+     "description": "Pittsburgh Public Schools will be closed because of snow. Many other school districts in Western Pennsylvania have also announced closings.",
+     "snippets": [
+      "Pittsburgh Public Schools will be closed on Monday, the district said. Many school districts in Western Pennsylvania have also announced closings."
+     ],
+     "page_age": "2026-01-25T18:13:05"
+    },
+    {
+     "url": "https://www.cbsnews.com/pittsburgh/news/pittsburgh-school-closings-delays-january-26-2026/",
+     "title": "School closings and delays in the Pittsburgh area for Monday, Jan.",
+     "description": "Schools across the Pittsburgh area have issued delays, closures or remote learning days for Monday, Jan. 26, 2026.",
+     "snippets": [
+      "Schools across the Pittsburgh area have issued delays, closures or remote learning days for Monday as a major winter storm slams Pennsylvania."
+     ],
+     "page_age": "2026-01-26T04:44:37"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Prince William County Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:34:20+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.potomaclocal.com/2026/01/26/snow-day-school-closures-for-jan-27-2026/",
+     "title": "Snow Day School Closures for Jan. 27, 2026",
+     "description": "The closure applies to all schools and administrative offices across Spotsylvania County as inclement weather impacts the region. ... “Due to inclement weather conditions, all Manassas City Public Schools and offices will be closed Tuesday, January 27, 2026 – Code Blue for employees,” ...",
+     "snippets": [
+      "“All Prince William County Public Schools and Offices will be closed Code Red,” Prince William County Public Schools announced."
+     ],
+     "page_age": "2026-01-26T20:21:18"
+    },
+    {
+     "url": "https://patch.com/virginia/woodbridge-va/prince-william-co-public-schools-decide-classes-jan-27",
+     "title": "Prince William Co. Public Schools Decide On Classes For Jan. 27 ...",
+     "description": "The winter storm's impact has forced Prince William County Public Schools to make a schedule decision for Tuesday classes.",
+     "snippets": [
+      "MANASSAS, VA — All Prince William County Public Schools and offices will be closed Code Red on Tuesday, Jan. 27, due to ongoing weather cleanup countywide following the snowstorm."
+     ],
+     "page_age": "2026-01-26T20:48:18"
+    }
+   ]
+  }
+ }
+}

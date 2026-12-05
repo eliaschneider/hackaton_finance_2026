@@ -181,6 +181,15 @@ def approval_card(t: data.Tables, day: date, human: pd.DataFrame) -> None:
         return
     allowed, note = _approvals_allowed()
     st.caption(note)
+    from events.explain import explanation_for  # cached You.com Research answer, if any
+
+    why = explanation_for(day)
+    if why:
+        with st.expander("Why did the forecast miss? (after the fact, You.com Research)"):
+            st.markdown(why["primary_cause"])
+            for e in why["evidence"][:4]:
+                st.markdown(f"- [{e['claim']}]({e['url']})")
+            st.caption(why["label"])
     for o, d in todo:
         with st.container(border=True):
             st.markdown(f"**{data.ACTIONS[o['direction']]}, {int(o['hour']):02d}:00, {o['mw']:.0f} MW** "
@@ -263,9 +272,15 @@ def main() -> None:
         if not ob.empty:
             ob = ob[ob["day"] == day]
             if len(ob):
-                st.dataframe(ob[["zone", "institution", "status", "announced_at", "url"]], hide_index=True,
-                             width="stretch",
-                             column_config={"url": st.column_config.LinkColumn("Source")})
+                from events.verify import with_badges  # You.com check, read from events/verifications.json
+
+                ob = with_badges(ob)
+                st.dataframe(ob[["zone", "institution", "status", "announced_at", "url", "check", "check_url",
+                                 "check_excerpt"]], hide_index=True, width="stretch",
+                             column_config={"url": st.column_config.LinkColumn("Source"),
+                                            "check": "You.com check (after the fact)",
+                                            "check_url": st.column_config.LinkColumn("Check source"),
+                                            "check_excerpt": "Quoted"})
     with right:
         st.subheader("Simulated P&L (illustrative)")
         st.plotly_chart(pnl_chart(t.replay["pnl"], extra, day), width="stretch")

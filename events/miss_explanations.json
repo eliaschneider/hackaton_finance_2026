@@ -1,0 +1,42 @@
+[
+ {
+  "day": "2026-01-28",
+  "err_mw": -5019,
+  "model_err_mw": -4291,
+  "peak_mw": 137058,
+  "label": "After the fact: written from sources that may postdate the trade. Not used by the agent or the governor.",
+  "provider": "you.com research (standard)",
+  "question": "On Wednesday, January 28, 2026, actual PJM RTO electricity load averaged about 5,019 MW below PJM's day-ahead load forecast, during and after Winter Storm Fern. What explains the gap? Consider school and government closures, telework, business closures, temperatures versus forecast, power outages, demand response and PJM emergency procedures. Cite sources.",
+  "status": "not_fetched"
+ },
+ {
+  "day": "2026-01-27",
+  "err_mw": -4917,
+  "model_err_mw": -2545,
+  "peak_mw": 136835,
+  "label": "After the fact: written from sources that may postdate the trade. Not used by the agent or the governor.",
+  "provider": "you.com research (standard)",
+  "question": "On Tuesday, January 27, 2026, actual PJM RTO electricity load averaged about 4,917 MW below PJM's day-ahead load forecast, during and after Winter Storm Fern. What explains the gap? Consider school and government closures, telework, business closures, temperatures versus forecast, power outages, demand response and PJM emergency procedures. Cite sources.",
+  "status": "not_fetched"
+ },
+ {
+  "day": "2026-01-29",
+  "err_mw": -3594,
+  "model_err_mw": -2625,
+  "peak_mw": 139410,
+  "label": "After the fact: written from sources that may postdate the trade. Not used by the agent or the governor.",
+  "provider": "you.com research (standard)",
+  "question": "On Thursday, January 29, 2026, actual PJM RTO electricity load averaged about 3,594 MW below PJM's day-ahead load forecast, during and after Winter Storm Fern. What explains the gap? Consider school and government closures, telework, business closures, temperatures versus forecast, power outages, demand response and PJM emergency procedures. Cite sources.",
+  "status": "not_fetched"
+ },
+ {
+  "day": "2026-01-26",
+  "err_mw": -2410,
+  "model_err_mw": -2925,
+  "peak_mw": 134566,
+  "label": "After the fact: written from sources that may postdate the trade. Not used by the agent or the governor.",
+  "provider": "you.com research (standard)",
+  "question": "On Monday, January 26, 2026, actual PJM RTO electricity load averaged about 2,410 MW below PJM's day-ahead load forecast, during and after Winter Storm Fern. What explains the gap? Consider school and government closures, telework, business closures, temperatures versus forecast, power outages, demand response and PJM emergency procedures. Cite sources.",
+  "status": "not_fetched"
+ }
+]

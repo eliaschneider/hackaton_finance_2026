@@ -1,0 +1,27 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "Baltimore City Public Schools closed Tuesday January 27 2026 winter storm",
+  "freshness": "2026-01-23to2026-01-28",
+  "count": 5,
+  "country": "US",
+  "include_domains": [
+   "baltimorecityschools.org"
+  ]
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:34:20+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.baltimorecityschools.org/o/digital-harbor+4",
+     "title": "Digital Harbor High School",
+     "description": "JavaScript is disabled in your browser · Please enable JavaScript to proceed · A required part of this site couldn’t load. This may be due to a browser extension, network issues, or browser settings. Please check your connection, disable any ad blockers, or try using a different browser",
+     "snippets": [],
+     "page_age": "2026-01-28T09:21:10"
+    }
+   ]
+  }
+ }
+}

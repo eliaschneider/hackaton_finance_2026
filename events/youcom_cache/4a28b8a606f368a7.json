@@ -1,0 +1,36 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "School District of Philadelphia schools closed Monday January 26 2026 winter storm",
+  "freshness": "2026-01-22to2026-01-27",
+  "count": 5,
+  "country": "US"
+ },
+ "via": "mcp you-search (fields trimmed to url, title, description, snippets, page_age)",
+ "fetched_at": "2026-12-05T17:31:00+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.phila.gov/2026-01-23-city-of-philadelphia-prepares-for-winter-storm/",
+     "title": "City of Philadelphia Prepares for Winter Storm | Department of ...",
+     "description": "Official website of the City of Philadelphia, includes information on municipal services, permits, licenses, and records for citizens and businesses.",
+     "snippets": [
+      "Philadelphia Department of Public Health: All City Health Centers will be closed on Monday, January 26, 2026. Patients who have appointments for that day will be contacted by Health Center staff to reschedule those appointments. School District of Philadelphia: The School District of Philadelphia announced that all schools (including the District’s Early Childhood Centers) and the Constance E.",
+      "Clayton Education Center (Central Office) will be closed on Monday, January 26, 2026. All after-school activities including all athletic programs and professional development sessions scheduled for Monday are canceled as well."
+     ],
+     "page_age": "2026-01-23T00:00:00"
+    },
+    {
+     "url": "https://www.fox29.com/news/philadelphia-area-school-closings-delays-cancellations-after-massive-snowstorm",
+     "title": "School closings: Philadelphia-area schools announce closures for ...",
+     "description": "Several schools in the Philadelphia area have begun to announce closures and delays due to the massive snowstorm. Check out the full list.",
+     "snippets": [
+      "All School District of Philadelphia schools, early childhood centers, and the central office will be closed Monday, Jan."
+     ],
+     "page_age": "2026-01-26T13:02:36"
+    }
+   ]
+  }
+ }
+}
