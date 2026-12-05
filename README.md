@@ -4,6 +4,8 @@
 
 The agent forecasts next-day electricity demand on the PJM grid, compares its forecast with PJM's own, and proposes a trade when the two disagree. It does not decide how much it may trade. A separate rule-based **governor** sets its limit from its measured record, and steps it down when a **Grid Events Index** shows real-world events (school, government and office closures) that the forecasts cannot see. Large or unusual orders go to a **human**. The demo replays Winter Storm Fern, January 23 to 30, 2026.
 
+**Live demo (no login):** https://8501-agreo2j4f5ycjnn4v7joirjwlq.prod-aws-us-east-1-green.archil.app (hosted on an Archil sandbox; open January 27. Approve/Reject need the presenter's password.)
+
 > **All trades and all profit and loss are simulated** on historical prices, less a flat $3/MWh trading cost, with no market impact. Nothing is sent to PJM.
 
 ## Why
