@@ -68,3 +68,13 @@ def test_headline_weights_zones_by_headcount():
     assert R.event_level(idx, d)[0] == pytest.approx(22.5)
     big = {"COMED": 4.0, "DOM": 3.0, "AEP": 2.0, "PECO": 1.0, "BGE": 0.5, "PEPCO": 0.5}
     assert R.event_level(idx, d, big)[0] == pytest.approx(45 * 10 / 11)
+
+
+def test_read_table_ignores_extra_export_columns(tmp_path):
+    from contracts.schemas import IndexRow
+    from replay.run import read_table
+
+    row = {"day": "2026-01-27", "zone": "BGE", "closure_da": 1.0, "closure_rt": 2.0, "confidence": 1.0,
+           "n_observations": 1, "coverage": 0.9, "confidence_da": 1.0}
+    pd.DataFrame([row]).to_parquet(tmp_path / "index.parquet", index=False)
+    assert read_table(tmp_path / "index.parquet", IndexRow)[0].zone == "BGE"

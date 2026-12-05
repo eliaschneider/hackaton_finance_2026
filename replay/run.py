@@ -155,7 +155,8 @@ def read_table(path: Path, cls) -> list:
             return list(v)
         return None if isinstance(v, float) and v != v else v  # NaN is a missing optional value
 
-    return [cls.from_dict({k: clean(v) for k, v in rec.items()}) for rec in pd.read_parquet(path).to_dict("records")]
+    names = {f.name for f in dataclasses.fields(cls)}  # the index export carries extra columns (coverage, ...)
+    return [cls.from_dict({k: clean(v) for k, v in rec.items() if k in names}) for rec in pd.read_parquet(path).to_dict("records")]
 
 
 def main(argv: list[str] | None = None) -> None:

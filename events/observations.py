@@ -6,6 +6,13 @@ quote, confidence, source_type (plus announced_at_exact, needs_check, note).
 Stored in a MongoDB time-series collection `observations` when MONGODB_URI is set; otherwise
 read from events/seed_fern.json. Callers use ObservationStore.query() either way.
 
+Mongo layout: every field the code filters or deletes on lives in the time-series metaField
+`meta` (day, url, zone, institution, source_type, origin, key), because delete_many on a
+time-series collection may only filter on the metaField before MongoDB 7.0. `meta.origin` tags
+where a row came from ("seed" for events/seed_fern.json); reload_seed deletes by that tag only,
+so rows added by a search backfill survive. `meta.key` is the natural key (day, institution,
+announced_at, url); time-series collections cannot hold a unique index, so insert() enforces it.
+
     python -m events.observations          # validate the seed and load it into Atlas
 """
 
@@ -25,6 +32,7 @@ SEED_PATH = HERE / "seed_fern.json"
 INSTITUTIONS_PATH = HERE / "institutions.json"
 COLLECTION = "observations"
 ET = ZoneInfo(MARKET_TZ)
+UTC = ZoneInfo("UTC")
 
 STATUS_SCORES: dict[str, float] = {
     "closed": 1.0,
@@ -34,6 +42,12 @@ STATUS_SCORES: dict[str, float] = {
     "optional_telework": 0.25,
     "open": 0.0,
 }
+# Federal (OPM) mapping, stated here because the dashboard has no About text for it yet:
+#   Office Closure + maximum telework -> remote (1.0); remote workers still draw home load.
+#   Open, delayed arrival, option for unscheduled leave/telework -> delayed (0.4); the option is not
+#   scored on top (optional_telework 0.25 is also defensible).
+#   Open with only the option for unscheduled leave/telework -> optional_telework (0.25).
+SEED_ORIGIN = "seed"
 SOURCE_CONFIDENCE: dict[str, float] = {"official": 1.0, "local_news": 0.7, "aggregator": 0.4}
 
 
@@ -77,15 +91,18 @@ class Observation:
         d = dict(d)
         d.pop("_id", None)
         d.pop("ts", None)
-        d.pop("meta", None)
+        meta = d.pop("meta", None) or {}
+        for k in ("day", "url"):  # stored in the metaField in Mongo
+            if k not in d and k in meta:
+                d[k] = meta[k]
         if isinstance(d["day"], str):
             d["day"] = date.fromisoformat(d["day"])
         elif isinstance(d["day"], datetime):
             d["day"] = d["day"].date()
         if isinstance(d["announced_at"], str):
             d["announced_at"] = datetime.fromisoformat(d["announced_at"])
-        elif d["announced_at"].tzinfo is None:  # pymongo returns naive UTC
-            d["announced_at"] = d["announced_at"].replace(tzinfo=ZoneInfo("UTC"))
+        elif d["announced_at"].tzinfo is None:  # a client without tz_aware=True returns naive UTC
+            d["announced_at"] = d["announced_at"].replace(tzinfo=UTC)
         return cls(**d)
 
     def to_dict(self) -> dict:
@@ -94,11 +111,24 @@ class Observation:
         d["announced_at"] = self.announced_at.isoformat()
         return d
 
-    def to_mongo(self) -> dict:
+    def key(self) -> str:
+        """Natural key: one row per (day, institution, announcement time, url)."""
+        when = self.announced_at.astimezone(UTC).isoformat()
+        return f"{self.day.isoformat()}|{self.institution}|{when}|{self.url}"
+
+    def to_mongo(self, origin: str = SEED_ORIGIN) -> dict:
         d = asdict(self)
-        d["day"] = self.day.isoformat()
+        day, url = d.pop("day"), d.pop("url")
         d["ts"] = datetime.combine(self.day, time(0), ET)  # time field: operating day start
-        d["meta"] = {"zone": self.zone, "institution": self.institution, "source_type": self.source_type}
+        d["meta"] = {
+            "day": day.isoformat(),
+            "url": url,
+            "zone": self.zone,
+            "institution": self.institution,
+            "source_type": self.source_type,
+            "origin": origin,
+            "key": self.key(),
+        }
         return d
 
     def known_by(self, cutoff: datetime) -> bool:
@@ -142,25 +172,35 @@ class ObservationStore:
             return filter_obs(load_seed(), day, zone)
         q: dict = {}
         if day is not None:
-            q["day"] = day.isoformat()
+            q["meta.day"] = day.isoformat()
         if zone is not None:
             q["meta.zone"] = zone
         return [Observation.from_dict(d) for d in self.coll.find(q).sort("announced_at", 1)]
 
-    def insert(self, obs: list[Observation]) -> int:
+    def insert(self, obs: list[Observation], origin: str = SEED_ORIGIN) -> int:
+        """Insert rows tagged with `origin`. Rows whose key is already stored are skipped, so a
+        repeated insert cannot duplicate (time-series collections have no unique index).
+        Returns the number of rows written."""
         if self.coll is None:
             raise RuntimeError("no MongoDB connection; set MONGODB_URI")
-        if obs:
-            self.coll.insert_many([o.to_mongo() for o in obs])
-        return len(obs)
+        keys = [o.key() for o in obs]
+        if len(set(keys)) != len(keys):
+            raise ValueError("duplicate observation key in one batch")
+        stored = {d["meta"]["key"] for d in self.coll.find({"meta.key": {"$in": keys}}, {"meta.key": 1})}
+        fresh = [o for o in obs if o.key() not in stored]
+        if fresh:
+            self.coll.insert_many([o.to_mongo(origin) for o in fresh])
+        return len(fresh)
 
     def reload_seed(self) -> int:
-        """Replace the seeded rows with the current seed file. Idempotent."""
+        """Replace the seeded rows with the current seed file. Idempotent. Deletes by the
+        `meta.origin` tag, never by URL, so other origins (search backfill) are untouched and a
+        seed row whose URL changed does not leave its old version behind."""
         if self.coll is None:
             raise RuntimeError("no MongoDB connection; set MONGODB_URI")
         seed = load_seed()
-        self.coll.delete_many({"url": {"$in": sorted({o.url for o in seed})}})
-        return self.insert(seed)
+        self.coll.delete_many({"meta.origin": SEED_ORIGIN})
+        return self.insert(seed, SEED_ORIGIN)
 
 
 def _connect(uri: str, db_name: str):

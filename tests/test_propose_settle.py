@@ -44,7 +44,7 @@ def test_settlement_signs_and_status():
     s = settle(o, _dec(o, "ESCALATE", 0.0), 200.0, 150.0)
     assert (s.mw, s.status.value) == (5.0, "PENDING_HUMAN")
     assert settle(o, _dec(o, "BLOCK", 0.0), 200.0, 150.0) is None
-    assert settle(o, _dec(o, "APPROVE", 12.0), float("nan"), 150.0) is None
+    assert settle(o, _dec(o, "APPROVE", 5.0), float("nan"), 150.0) is None
 
 
 def test_pnl_rows_ignore_pending_and_track_drawdown():
