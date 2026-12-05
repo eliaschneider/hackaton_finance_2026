@@ -19,6 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest"]
 challenger = ["chronos-forecasting"]
+archil = ["archil>=0.26"]
 
 [tool.setuptools]
 packages = []
