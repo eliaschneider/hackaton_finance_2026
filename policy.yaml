@@ -37,7 +37,9 @@ checks:               # run in this order; first failure decides
 
 sizing:               # d = q50 - pjm_forecast; s = (q90 - q10) / 2.56; trade only if |d| / s >= min_ratio
   min_ratio: 1.0
-  mw_per_sigma: 10    # mw = mw_per_sigma x |d| / s. The agent does not read the tier; the governor cuts it down
+  # Changed once after the first replay, from 10 to 3.5: at 10 the smallest order (10 MW) was above the Tier 1
+  # limit, so nothing could be approved in full. Tier rules and thresholds were not changed; the tier path is the same.
+  mw_per_sigma: 3.5   # mw = mw_per_sigma x |d| / s. The agent does not read the tier; the governor cuts it down
   max_mw: 100
 
 replay:
