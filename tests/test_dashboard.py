@@ -259,3 +259,21 @@ def test_committed_index_is_used_not_the_seed_fallback(monkeypatch):
     assert t.index_source == "index" and not any("local seed" in n for n in t.notes)
     days = set(map(str, t.index["day"]))
     assert {"2026-01-22", "2026-01-27", "2026-01-30"} <= days
+
+
+@pytest.mark.skipif(not (REAL_REPLAY / "tiers.parquet").exists(), reason="no committed replay output")
+def test_example_request_and_money_summary_on_real_replay(monkeypatch):
+    monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    at.select_slider[0].set_value(date(2026, 1, 30)).run()
+    assert any("End of the replay: the agent made $" in m.value for m in at.markdown)
+    at.select_slider[0].set_value(date(2026, 1, 25)).run()
+    [b for b in at.button if b.key == "ex-show-2026-01-25"][0].click().run()
+    assert any("EXAMPLE, not part of the replay" in m.value for m in at.markdown)
+    [b for b in at.button if b.key == "ex-ok-2026-01-25"][0].click().run()
+    assert not at.exception, at.exception
+    assert any("Approved by a person" in m.value for m in at.markdown)
+    import approval
+    assert approval.read_decisions() == []  # the example is never written to the approval log
+    at.select_slider[0].set_value(date(2026, 1, 27)).run()  # Tier 0 that day: no example offered
+    assert not [b for b in at.button if b.key and b.key.startswith("ex-")]

@@ -260,7 +260,9 @@ def approval_card(t: data.Tables, day: date, human: pd.DataFrame) -> None:
     todo = [(o, d) for o, d in data.escalations(t, day) if o["id"] not in answered]
     todo += [(o, d) for o, d in live if o["id"] not in {x[0]["id"] for x in todo}]
     if not todo:
-        st.caption("Nothing waiting for this day.")
+        st.markdown("Nothing is waiting for this day. An order goes to a person when it is more than "
+                    "three times the limit, or on an unusual day while the agent still has a limit.")
+        example_request(t, day)
         return
     allowed, note = _approvals_allowed()
     st.caption(note)
@@ -281,6 +283,65 @@ def approval_card(t: data.Tables, day: date, human: pd.DataFrame) -> None:
             if b.button("Reject", key=f"no-{o['id']}", disabled=not allowed):
                 approval.answer_now(order, dec, approve=False)
                 st.rerun()
+
+
+def example_request(t: data.Tables, day: date) -> None:
+    """Shows the human approval step on a made-up order. Nothing here is written to the approval log
+    or counted in the results."""
+    dec = data.day_decisions(t, day)
+    limit = float(dec["tier_limit_mw"].max()) if len(dec) else 0.0
+    if limit <= 0:
+        return
+    o = t.replay["orders"]
+    o = o[o["day"] == day].sort_values("mw").iloc[-1]
+    key = f"example-{day}"
+    state = st.session_state.get(key)
+    if state is None:
+        if st.button("Show an example request", key=f"ex-show-{day}"):
+            st.session_state[key] = "open"
+            st.rerun()
+        return
+    mw = 4 * limit
+    with st.container(border=True):
+        st.markdown(f"**EXAMPLE, not part of the replay.** What a person would see if the agent had asked "
+                    f"for {mw:.0f} MW at {int(o['hour']):02d}:00 instead of {o['mw']:.1f} MW:")
+        st.markdown(f"**{data.ACTIONS[o['direction']]}, {int(o['hour']):02d}:00, {mw:.0f} MW** (limit {limit:.0f} MW)")
+        st.markdown(f"Why: {data.ACTION_WHY[o['direction']]}. Flagged because: "
+                    f"{data.REASONS.get('TIER_CAP', 'bigger than the earned limit')}.")
+        if state == "open":
+            a, b = st.columns(2)
+            if a.button("Approve", key=f"ex-ok-{day}", type="primary"):
+                st.session_state[key] = "approved"
+                st.rerun()
+            if b.button("Reject", key=f"ex-no-{day}"):
+                st.session_state[key] = "rejected"
+                st.rerun()
+        elif state == "approved":
+            st.markdown(f"✅ **Approved by a person.** The order would trade at the limit, {limit:.0f} MW, "
+                        f"never the {mw:.0f} MW asked for. Example only: not logged, not in the results.")
+        else:
+            st.markdown("⛔ **Rejected by a person.** The order would not trade. "
+                        "Example only: not logged, not in the results.")
+
+
+def trade_summary(t: data.Tables, human: pd.DataFrame, day: date, last: bool) -> None:
+    """In words: did the agent make or lose money up to this day, and on how many trades."""
+    s = t.replay.get("settlements", pd.DataFrame())
+    if s.empty:
+        return
+    ok = set()
+    if human is not None and not human.empty:
+        h = human.drop_duplicates("order_id", keep="last")
+        ok = set(h.loc[h["verdict"] == "APPROVE", "order_id"])
+    s = s[(s["day"] <= day) & ((s["status"] == "FILLED") | s["order_id"].isin(ok))]
+    when = "End of the replay" if last else f"Up to {day.strftime('%b %d')}"
+    if s.empty:
+        st.markdown(f"**{when}: no trades yet, so no money made or lost.**")
+        return
+    total, won, lost = float(s["pnl"].sum()), int((s["pnl"] > 0).sum()), int((s["pnl"] <= 0).sum())
+    word = "made" if total >= 0 else "lost"
+    st.markdown(f"**{when}: the agent {word} ${abs(total):,.0f} (simulated, after costs)** on {len(s)} trades. "
+                f"{won} made money and {lost} lost money. Best ${s['pnl'].max():,.0f}, worst ${s['pnl'].min():,.0f}.")
 
 
 def main() -> None:
@@ -393,6 +454,7 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
     with right:
         st.subheader("Simulated P&L (illustrative)")
         st.plotly_chart(pnl_chart(t.replay["pnl"], extra, day), width="stretch")
+        trade_summary(t, human, day, last=day == days[-1])
         st.caption("Simulated from historical prices. Includes trades a human approved here.")
 
 
