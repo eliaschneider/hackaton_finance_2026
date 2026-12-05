@@ -1,0 +1,157 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "PJM cold weather alert hot weather alert maximum generation emergency",
+  "freshness": "2026-01-19to2026-01-25",
+  "count": 10,
+  "country": "US",
+  "include_domains": [
+   "energy.gov",
+   "ferc.gov",
+   "insidelines.pjm.com",
+   "pjm.com",
+   "reuters.com",
+   "utilitydive.com"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T20:36:05+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.energy.gov/documents/order-no-202-26-2-pjm",
+     "title": "1 Department of Energy Washington, DC 20585 Order No. 202-26-2",
+     "description": "PJM has observed generation outages ... to PJM, it has · been notified by multiple generation owners that some of their generating units are currently · limited in their power output due to emissions, effluent, fuel shortages, and other limits · established by environmental permits and state requirements, or that, due to continuing cold · weather conditions, ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "PJM has observed generation outages trending up to 20,000 MW.6 According to PJM, it has · been notified by multiple generation owners that some of their generating units are currently · limited in their power output due to emissions, effluent, fuel shortages, and other limits · established by environmental permits and state requirements, or that, due to continuing cold · weather conditions, may become subject to such operational limitations.7 As a result, PJM states",
+      "within the PJM Interconnection, L.L.C. (PJM) service territory due to a shortage of electric · energy, a shortage of facilities for the generation of electric energy, and other causes. Issuance · of this Order will meet the emergency and serve the public interest. ... anticipates “extraordinary system conditions” due to an extended period of frigid weather across",
+      "to the Secretary to authorize the operation of generation, delivery, and transmission resources · that the Secretary has determined will best meet an emergency. ... Secretary of the Department of Energy. See 42 U.S.C. § 7151(b). ... Winter Storm Fern is expected to impact the PJM service territory.",
+      "authorizing only the necessary additional generation on the conditions contained in this Order, ... that may result in a conflict with a requirement of any environmental law be limited to the “hours · necessary to meet the emergency and serve the public interest, and, to the maximum extent · practicable,” be consistent with any applicable environmental law and minimize any adverse · environmental impacts. PJM anticipates that this Order may result in exceedance of permit"
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "Additional Cold Weather Alerts are expected to be issued as we proceed · through the storm and re-evaluate updated temperature forecasts through the end of the month. PJM has also declared Conservative Operations effective 00:00 on January 24, 2026, through ... or “Department”),3 PJM respectfully requests that the Secretary of Energy (“Secretary”) find · that an imminent electric reliability emergency ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "Additional Cold Weather Alerts are expected to be issued as we proceed · through the storm and re-evaluate updated temperature forecasts through the end of the month. PJM has also declared Conservative Operations effective 00:00 on January 24, 2026, through ... or “Department”),3 PJM respectfully requests that the Secretary of Energy (“Secretary”) find · that an imminent electric reliability emergency will exist that will threaten transmission",
+      "January 31, 2026. Because the output from all of the generators subject to these restrictions · would help to reduce the need for any firm load shedding that may be required during this · extreme cold weather event, PJM seeks an immediate order from the Department authorizing the",
+      "this emergency. Granting the relief on this timeline will help PJM bring this generation online · sufficiently before the Monday, January 26 evening peak and the onset of extreme cold weather",
+      "has been working with affected utilities and generators to secure adequate supply to meet · expected energy and reserve requirements, and otherwise coordinating with its states and · members. PJM has issued an RTO-wide Cold Weather Alert effective 00:01 on January 24,"
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/pjm-issues-precautionary-alerts-ahead-of-expected-cold-spell/",
+     "title": "Jan. 25 Update on PJM Cold Weather Operations | PJM Inside Lines",
+     "description": "PJM called on Pre-Emergency Demand Response for BGE, Dominion and Pepco areas for Sunday afternoon/evening to address localized transmission constraints and to preserve the run-time of generators that will be needed for colder weather and higher electricity demand later in the week. Demand response or load management customers are paid to reduce their electricity consumption to ease load during critical periods. A Cold Weather Alert ...",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "PJM called on Pre-Emergency Demand Response for BGE, Dominion and Pepco areas for Sunday afternoon/evening to address localized transmission constraints and to preserve the run-time of generators that will be needed for colder weather and higher electricity demand later in the week. Demand response or load management customers are paid to reduce their electricity consumption to ease load during critical periods. A Cold Weather Alert is currently in effect for the entire region PJM serves has been extended through Feb.",
+      "A Cold Weather Alert can also be used to defer or reschedule planned generation maintenance outages and/or transmission outages and/or recall transmission/generator outages, if necessary. The Western Region in PJM is made up of the following transmission zones and control areas: ... FirstEnergy West – formerly American Transmission Systems, Inc. (Penn Power, Ohio Edison, The Illuminating Company and Toledo Edison) ... See PJM’s Emergency Procedures and Messages fact sheet (PDF) for more information.",
+      "A Cold Weather Alert is a routine procedure PJM issues in advance of significantly cold weather conditions expected for all or parts of the region PJM serves. When issued, PJM communicates with generation owners to tell them to be prepared to call in additional staff to get all units running for when electricity use begins to increase.",
+      "The order allows PJM to run all electric generating units located within the PJM region to operate up to their maximum generation output levels, notwithstanding air quality or other permit limitations or fuel shortages while the emergency lasts. This order is effective through Jan."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/order-no-202-26-06-pjm-backup-generators",
+     "title": "Page 1 of 10 Department of Energy Washington, DC 20585 Order No.",
+     "description": "Transmission Owners to direct the ... backup generation facilities if needed · to avoid or mitigate an [EEA 3] during the current extreme winter weather event designated Winter · Storm Fern and accompanied by extreme cold temperatures and wind chills currently affecting some of ... Pursuant to Federal Power Act, Section 202(c) (Extension Request) with DOE. In its Extension · Request, PJM Energy explains ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "Transmission Owners to direct the deployment of customer-owned backup generation facilities if needed · to avoid or mitigate an [EEA 3] during the current extreme winter weather event designated Winter · Storm Fern and accompanied by extreme cold temperatures and wind chills currently affecting some of ... Pursuant to Federal Power Act, Section 202(c) (Extension Request) with DOE. In its Extension · Request, PJM Energy explains that “extreme cold temperatures are forecast to persist throughout PJM’s",
+      "The Reliability Coordinator may declare whatever alert level is necessary, and need not ... Interconnection. These actions may include Load shedding. Of particular note, NERC’s 2025-2026 Winter Assessment recognizes that “[p]roactive issuance · of winter advisories and other steps directed at generator availability contributed to improved reliability · during cold weather events of the past two winters.”21 NERC further cautions that Reliability",
+      "below, I direct PJM and backup generation resources defined below to comply with this Order.4 · Issuance of this Order to extend Order No. 202-26-06 will meet the emergency and serve the public ... Throughout the United States, demand is outpacing generation supply. Generation resource · inadequacy is especially problematic during prolonged winter cold snaps.",
+      "PJM projects coupled with stresses on fuel inventories, natural gas availability and physical · infrastructure raises a significant risk of emergency conditions that could jeopardize electric reliability ... emergency exists by reason of a sudden increase in the demand for electric energy, or a shortage of electric · energy or of facilities for the generation or transmission of electric energy,” then the Secretary has the"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260124-pjm-202c-request-exhibit-a.pdf",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "Additional Cold Weather Alerts are expected to be issued as we proceed · through the storm and re-evaluate updated temperature forecasts through the end of the month. PJM has also declared Conservative Operations effective 00:00 on January 24, 2026, through ... or “Department”),3 PJM respectfully requests that the Secretary of Energy (“Secretary”) find · that an imminent electric reliability emergency ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Additional Cold Weather Alerts are expected to be issued as we proceed · through the storm and re-evaluate updated temperature forecasts through the end of the month. PJM has also declared Conservative Operations effective 00:00 on January 24, 2026, through ... or “Department”),3 PJM respectfully requests that the Secretary of Energy (“Secretary”) find · that an imminent electric reliability emergency will exist that will threaten transmission",
+      "this emergency. Granting the relief on this timeline will help PJM bring this generation online · sufficiently before the Monday, January 26 evening peak and the onset of extreme cold weather",
+      "has been working with affected utilities and generators to secure adequate supply to meet · expected energy and reserve requirements, and otherwise coordinating with its states and · members. PJM has issued an RTO-wide Cold Weather Alert effective 00:01 on January 24,",
+      "January 31, 2026. Because the output from all of the generators subject to these restrictions · would help to reduce the need for any firm load shedding that may be required during this · extreme cold weather event, PJM seeks an immediate order from the Department authorizing the"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38.pdf",
+     "title": "PJM Manual 38: Operations Planning Revision: 20 Effective Date: ...",
+     "description": "Effective Date: January 22, 2026 · Operations Planning Division",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "The results of the study are based on the assumed system conditions which differ from actual operating conditions due to unplanned generation and transmission outages, the effects of unseasonable weather on load, and unit availability other than what was simulated in the study.",
+      "• The PJM system transmission line ratings used should be the seasonal normal and approved short-term emergency MVA line ratings consistent with each company’s operating philosophy. • The voltage schedules used should represent those expected to be followed during the study period for all controllable buses. The voltage schedules include both generator and LTC (Load Tap Changers) regulated buses.",
+      "• Perform Transient Stability Assessment (TSA) study for generation impacts and transmission outages with stability impact as indicated by the System Impact notes. • Assess outage impact on nuclear bus voltage limits and stability according to the NPIR requirements. ... • Consider the transmission outage submittal status according to PJM M-03: Transmission Operations (e.g., is it on-time, late, emergency, etc.).",
+      "• Make necessary changes to the study case as a result of the outage review. For example, make contingency adjustments, implement special/operating/emergency procedures, make generator adjustments due to stability limits, etc."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38-redline.pdf",
+     "title": "PJM Manual 38: Operations Planning Revision: 20",
+     "description": "Effective Date: January 22, 2026 · Operations Planning Division",
+     "page_age": "2026-01-22T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "due to unplanned generation and transmission outages, the effects of unseasonable weather on",
+      "area generation up by 1,000 MW to account for the additional wind. • Turn off CTs running for congestion (or reliability, etc.) in the powerflow case. Adjust ... Operations (e.g., is it on-time, late, emergency, etc.).",
+      "PJM considers outages based on priority order. Forced and emergency outages have the",
+      "Transmission/Generation facility outages with potential impact to neighboring BA and RC."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m13.pdf",
+     "title": "PJM Manual 13: Emergency Operations Revision: 98 Effective Date: ...",
+     "description": "• Updated verbiage for Advanced ... 3.3.2 Cold Weather Alert and 3.4 Hot Weather Alert · • Removed specific time of notice for Heavy Load Voltage Schedule Warning Section 5.1.2 · • Added \"Transmission Security\" to a majority of Section 5.2 Transmission Security Emergency Procedures · • Added note stating Section 5.2 Transmission Security Emergency Procedures do not trigger PAIs or EEAs and removed references to those triggers · • Split Maximum Generation Emergency ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "• Updated verbiage for Advanced Schedule Resources under Section 3.3.2 Cold Weather Alert and 3.4 Hot Weather Alert · • Removed specific time of notice for Heavy Load Voltage Schedule Warning Section 5.1.2 · • Added \"Transmission Security\" to a majority of Section 5.2 Transmission Security Emergency Procedures · • Added note stating Section 5.2 Transmission Security Emergency Procedures do not trigger PAIs or EEAs and removed references to those triggers · • Split Maximum Generation Emergency / Load Management Alert in Section 5.2 into Transmission Security - Local Maximum Generation Emergency Alert and Transmission Security - Load Management Alert",
+      "Note: Due to tightening reserves resulting from generation retirements and increasing system loads, PJM may find itself in situations where reserves are approaching or projected to be deficient when forecasted temperatures do not trigger Hot or Cold Weather Alerts.",
+      "• The PJM Markets 30 minute Reserve Requirement, as defined above, plus any increase to the 30 Minute Reserve Reliability Requirement to address operational uncertainty or any increase to the 30 Minute Reserve Reliability Requirement due Hot or Cold Weather Alert or escalating emergency procedures, as described in PJM Manual 11: Energy & Ancillary Services Market Operations, Section 4.3 OR · • The sum of the Economic Max of Resources defined as part of the largest credible natural gas pipeline contingency ... PJM commits generation real-time on an economic basis, considering resource characteristics (start-up, min run, starts per day) and anticipated system changes (load curve, interchange, must-run generation) while honoring system constraints.",
+      "Each of the advisories, alerts, warnings, and actions described in this manual should be considered for notification to government agencies as conditions and time permits. When Maximum Emergency generation is added to the schedule, a severe weather condition is issued, or a transmission system limitation affecting area supply is anticipated, PJM performs a situation analysis and prepares a capacity/load/reserve projection for the appropriate area and future time periods, including the effect of possible imports due to the supply situation of various neighbors."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/library/reports-notices/capacity-performance/20180620-capacity-performance-analysis.pdf",
+     "title": "Strengthening Reliability: An Analysis of Capacity Performance PJM",
+     "description": "When a generator, or part of a ... the more generation that is available when needed, and the lower prices are. PJM observed an improvement (i.e., a decrease) in the number of megawatts in Maximum Emergency for Capacity Performance resources during hot and cold weather alert days from ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "When a generator, or part of a generator’s output, is designated as Maximum Emergency, those megawatts are available to PJM only when PJM declares a Maximum Emergency event.6 The fewer megawatts designated as Maximum Emergency, the more generation that is available when needed, and the lower prices are. PJM observed an improvement (i.e., a decrease) in the number of megawatts in Maximum Emergency for Capacity Performance resources during hot and cold weather alert days from 2015–16 to 2016–17.",
+      "Across the 15 hot weather alert days, the total number of megawatts designated as Maximum Emergency decreased by 14 percent. ... One of the most important factors for determining the effectiveness of Capacity Performance is improved generator performance (via decreased outage rates).",
+      "Consequently, there were no PAI called during the first year of Capacity Performance. Therefore, this analysis examines other metrics (e.g., generator flexibility, investment in improvements in current and new generation) primarily on summer and winter peak days and hot and cold weather alert days.",
+      "Improvement in Unit Flexibility — Hot and Cold Weather Alert Days Figure 7. All of the following parameters are based on generator equipment limitations, as well as state and local regulations, and are reported and set by the generators themselves."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mic/2023/20230412/20230412-item-02-3---real-time-values-manual-11-revisions---redline.ashx",
+     "title": "2.3 Energy Market Business Rules 2.3.1 Bidding & Operations Time ...",
+     "description": "• In the event that PJM: (i) declares a Maximum Generation Emergency; (ii) issues a Maximum Generation Emergency Alert, Hot Weather Alert, Cold Weather Alert; or (iii) schedules resources based on the anticipation of a Maximum Generation Emergency, Maximum Generation Emergency Alert, Hot ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "• In the event that PJM: (i) declares a Maximum Generation Emergency; (ii) issues a Maximum Generation Emergency Alert, Hot Weather Alert, Cold Weather Alert; or (iii) schedules resources based on the anticipation of a Maximum Generation Emergency, Maximum Generation Emergency Alert, Hot Weather Alert or Cold Weather Alert for all or any part of such Operating Day; generation resources will be committed on the more economic schedule of their price based Parameter Limited Schedule and price based schedule.",
+      "• A generator offer for a generating unit with combined cycle capability shall make available either the schedules for the CTs or the schedule for the combined cycle unit, not both. Only CTs may submit weather curves, which specify MW limits for CTs as a function of temperature. o | Forecast points shall consist of a daytime temperature and a nighttime temperature. o | There are separate weather curves for economic MW and for emergency MW.",
+      "• The priority of generator offer operating limits are as follows: (1) Unit Hourly MW limits (Markets Gateway>Generator>Unit>Hourly), (2) Daily Unit Schedule Limits (Markets Gateway>Generator> Schedules>Detail), and (3) Unit limits (Markets Gateway>Unit>Detail). Daily unit schedule MW limits can be overridden by unit hourly MW limits. Weather curves for CTs apply to both unit limits and schedule limits. • Certain Operating Limit parameters are subject to limitations as defined in Section 2.3.4 of this Manual. • ESR model participants use economic/emergency minimum/maximum charge and discharge limits to represent their operating range to PJM.",
+      "• Generators that are Capacity Resources and have an RPM or FRR commitment for the next Operating Day and are self-scheduling shall submit offer data in the event that they are called upon during emergency procedures."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency",
+   "search_uuid": "91bc0cb1-9ccb-4c38-b2bf-c177d76557d1",
+   "latency": 0.30870513105764985
+  }
+ }
+}

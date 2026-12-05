@@ -1,0 +1,1221 @@
+{
+ "label": "Pre-trade context: pages dated before 11:00 ET the day before delivery (You.com page date; pages can be edited later). Shown to people only; the agent and the governor do not read it.",
+ "domains": [
+  "insidelines.pjm.com",
+  "pjm.com",
+  "energy.gov",
+  "ferc.gov",
+  "utilitydive.com",
+  "reuters.com"
+ ],
+ "queries": [
+  "PJM cold weather alert hot weather alert maximum generation emergency",
+  "PJM pre-emergency load management demand response",
+  "DOE 202(c) emergency order PJM",
+  "PJM winter peak load forecast record"
+ ],
+ "hits_seen": 520,
+ "days_missing": 0,
+ "signals": [
+  {
+   "day": "2026-01-18",
+   "event": "DOE 202(c) order",
+   "title": "1 BEFORE THE UNITED STATES DEPARTMENT OF ENERGY",
+   "url": "https://www.energy.gov/documents/motion-intervene-motion-clarification-and-request-rehearing-and-stay-public-interest-11",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-14T00:00:00-05:00",
+   "deadline": "2026-01-17T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-18",
+   "event": "Record peak forecast",
+   "title": "PJM trims near-term load forecast on stricter data center vetting, ...",
+   "url": "https://www.utilitydive.com/news/pjm-interconnection-load-forecast-data-centers/809717/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-15T09:23:07-05:00",
+   "deadline": "2026-01-17T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-18",
+   "event": "Pre-emergency demand response",
+   "title": "610.666.8980 | www.pjm.com David Mills Interim President & CEO",
+   "url": "https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20260116-pjm-board-letter-re-results-of-the-cifp-process-large-load-additions.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-16T00:00:00-05:00",
+   "deadline": "2026-01-17T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-18",
+   "event": "Record peak forecast",
+   "title": "Trump administration pushes PJM to hold ‘emergency’ auction ...",
+   "url": "https://www.utilitydive.com/news/trump-governors-pjm-emergency-auction-data-centers/809853/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-16T10:32:42-05:00",
+   "deadline": "2026-01-17T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-19",
+   "event": "DOE 202(c) order",
+   "title": "1 BEFORE THE UNITED STATES DEPARTMENT OF ENERGY",
+   "url": "https://www.energy.gov/documents/motion-intervene-motion-clarification-and-request-rehearing-and-stay-public-interest-11",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-14T00:00:00-05:00",
+   "deadline": "2026-01-18T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-19",
+   "event": "Record peak forecast",
+   "title": "PJM trims near-term load forecast on stricter data center vetting, ...",
+   "url": "https://www.utilitydive.com/news/pjm-interconnection-load-forecast-data-centers/809717/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-15T09:23:07-05:00",
+   "deadline": "2026-01-18T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-19",
+   "event": "Pre-emergency demand response",
+   "title": "610.666.8980 | www.pjm.com David Mills Interim President & CEO",
+   "url": "https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20260116-pjm-board-letter-re-results-of-the-cifp-process-large-load-additions.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-16T00:00:00-05:00",
+   "deadline": "2026-01-18T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-19",
+   "event": "Record peak forecast",
+   "title": "Trump administration pushes PJM to hold ‘emergency’ auction ...",
+   "url": "https://www.utilitydive.com/news/trump-governors-pjm-emergency-auction-data-centers/809853/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-16T10:32:42-05:00",
+   "deadline": "2026-01-18T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-20",
+   "event": "DOE 202(c) order",
+   "title": "1 BEFORE THE UNITED STATES DEPARTMENT OF ENERGY",
+   "url": "https://www.energy.gov/documents/motion-intervene-motion-clarification-and-request-rehearing-and-stay-public-interest-11",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-14T00:00:00-05:00",
+   "deadline": "2026-01-19T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-20",
+   "event": "Record peak forecast",
+   "title": "PJM trims near-term load forecast on stricter data center vetting, ...",
+   "url": "https://www.utilitydive.com/news/pjm-interconnection-load-forecast-data-centers/809717/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-15T09:23:07-05:00",
+   "deadline": "2026-01-19T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-20",
+   "event": "Pre-emergency demand response",
+   "title": "610.666.8980 | www.pjm.com David Mills Interim President & CEO",
+   "url": "https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20260116-pjm-board-letter-re-results-of-the-cifp-process-large-load-additions.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-16T00:00:00-05:00",
+   "deadline": "2026-01-19T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-20",
+   "event": "Record peak forecast",
+   "title": "Trump administration pushes PJM to hold ‘emergency’ auction ...",
+   "url": "https://www.utilitydive.com/news/trump-governors-pjm-emergency-auction-data-centers/809853/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-16T10:32:42-05:00",
+   "deadline": "2026-01-19T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-20",
+   "event": "Cold weather alert",
+   "title": "PJM Issues Cold Weather Alerts for Jan. 19 and 20 | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/pjm-issues-cold-weather-alerts-for-jan-19-and-20/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-16T10:41:26-05:00",
+   "deadline": "2026-01-19T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-21",
+   "event": "DOE 202(c) order",
+   "title": "1 BEFORE THE UNITED STATES DEPARTMENT OF ENERGY",
+   "url": "https://www.energy.gov/documents/motion-intervene-motion-clarification-and-request-rehearing-and-stay-public-interest-11",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-14T00:00:00-05:00",
+   "deadline": "2026-01-20T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-21",
+   "event": "Record peak forecast",
+   "title": "PJM trims near-term load forecast on stricter data center vetting, ...",
+   "url": "https://www.utilitydive.com/news/pjm-interconnection-load-forecast-data-centers/809717/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-15T09:23:07-05:00",
+   "deadline": "2026-01-20T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-21",
+   "event": "Pre-emergency demand response",
+   "title": "610.666.8980 | www.pjm.com David Mills Interim President & CEO",
+   "url": "https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20260116-pjm-board-letter-re-results-of-the-cifp-process-large-load-additions.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-16T00:00:00-05:00",
+   "deadline": "2026-01-20T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-21",
+   "event": "Record peak forecast",
+   "title": "Trump administration pushes PJM to hold ‘emergency’ auction ...",
+   "url": "https://www.utilitydive.com/news/trump-governors-pjm-emergency-auction-data-centers/809853/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-16T10:32:42-05:00",
+   "deadline": "2026-01-20T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-21",
+   "event": "Cold weather alert",
+   "title": "PJM Issues Cold Weather Alerts for Jan. 19 and 20 | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/pjm-issues-cold-weather-alerts-for-jan-19-and-20/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-16T10:41:26-05:00",
+   "deadline": "2026-01-20T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-21",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_cldee=kIh2w2ByLLVASNebB5fGqyPelXJf9StKC-r02UuHvBadnWYSQeztEsdqEkoW2aGO&recipientid=contact-43088b8d5f3bf011b4cc6045bdefc57b-f9dd59e04c32436da3096482a4a1ad1a&esid=ddf137cd-b6f7-f011-8406-7ced8dcba244",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-20T00:00:00-05:00",
+   "deadline": "2026-01-20T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-21",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_sp=7b2a960e-6175-4f2d-9d24-ed8449a75847",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-20T00:00:00-05:00",
+   "deadline": "2026-01-20T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-22",
+   "event": "Record peak forecast",
+   "title": "PJM trims near-term load forecast on stricter data center vetting, ...",
+   "url": "https://www.utilitydive.com/news/pjm-interconnection-load-forecast-data-centers/809717/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-15T09:23:07-05:00",
+   "deadline": "2026-01-21T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-22",
+   "event": "Pre-emergency demand response",
+   "title": "610.666.8980 | www.pjm.com David Mills Interim President & CEO",
+   "url": "https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20260116-pjm-board-letter-re-results-of-the-cifp-process-large-load-additions.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-16T00:00:00-05:00",
+   "deadline": "2026-01-21T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-22",
+   "event": "Record peak forecast",
+   "title": "Trump administration pushes PJM to hold ‘emergency’ auction ...",
+   "url": "https://www.utilitydive.com/news/trump-governors-pjm-emergency-auction-data-centers/809853/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-16T10:32:42-05:00",
+   "deadline": "2026-01-21T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-22",
+   "event": "Cold weather alert",
+   "title": "PJM Issues Cold Weather Alerts for Jan. 19 and 20 | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/pjm-issues-cold-weather-alerts-for-jan-19-and-20/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-16T10:41:26-05:00",
+   "deadline": "2026-01-21T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-22",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_cldee=kIh2w2ByLLVASNebB5fGqyPelXJf9StKC-r02UuHvBadnWYSQeztEsdqEkoW2aGO&recipientid=contact-43088b8d5f3bf011b4cc6045bdefc57b-f9dd59e04c32436da3096482a4a1ad1a&esid=ddf137cd-b6f7-f011-8406-7ced8dcba244",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-20T00:00:00-05:00",
+   "deadline": "2026-01-21T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-22",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_sp=7b2a960e-6175-4f2d-9d24-ed8449a75847",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-20T00:00:00-05:00",
+   "deadline": "2026-01-21T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-22",
+   "event": "DOE 202(c) order",
+   "title": "UNITED STATES OF AMERICA Department of Energy Washington, DC 20585",
+   "url": "https://www.energy.gov/documents/order-addressing-arguments-raised-rehearing-202-25-7b",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-21T00:00:00-05:00",
+   "deadline": "2026-01-21T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-23",
+   "event": "Pre-emergency demand response",
+   "title": "610.666.8980 | www.pjm.com David Mills Interim President & CEO",
+   "url": "https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20260116-pjm-board-letter-re-results-of-the-cifp-process-large-load-additions.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-16T00:00:00-05:00",
+   "deadline": "2026-01-22T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-23",
+   "event": "Record peak forecast",
+   "title": "Trump administration pushes PJM to hold ‘emergency’ auction ...",
+   "url": "https://www.utilitydive.com/news/trump-governors-pjm-emergency-auction-data-centers/809853/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-16T10:32:42-05:00",
+   "deadline": "2026-01-22T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-23",
+   "event": "Cold weather alert",
+   "title": "PJM Issues Cold Weather Alerts for Jan. 19 and 20 | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/pjm-issues-cold-weather-alerts-for-jan-19-and-20/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-16T10:41:26-05:00",
+   "deadline": "2026-01-22T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-23",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_sp=7b2a960e-6175-4f2d-9d24-ed8449a75847",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-20T00:00:00-05:00",
+   "deadline": "2026-01-22T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-23",
+   "event": "DOE 202(c) order",
+   "title": "UNITED STATES OF AMERICA Department of Energy Washington, DC 20585",
+   "url": "https://www.energy.gov/documents/order-addressing-arguments-raised-rehearing-202-25-7b",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-21T00:00:00-05:00",
+   "deadline": "2026-01-22T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-23",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Manual 38: Operations Planning Revision: 20 Effective Date: ...",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-22T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-23",
+   "event": "Record peak forecast",
+   "title": "Market Monitor Report IMM MC January 22, 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20260122/20260122-item-06---market-monitoring-report---presentation.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-22T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-24",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_sp=092e3418-df93-4d99-a442-e4887c5d736b",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-20T00:00:00-05:00",
+   "deadline": "2026-01-23T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-24",
+   "event": "DOE 202(c) order",
+   "title": "UNITED STATES OF AMERICA Department of Energy Washington, DC 20585",
+   "url": "https://www.energy.gov/documents/order-addressing-arguments-raised-rehearing-202-25-7b",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-21T00:00:00-05:00",
+   "deadline": "2026-01-23T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-24",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Manual 38: Operations Planning Revision: 20 Effective Date: ...",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-23T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-24",
+   "event": "Record peak forecast",
+   "title": "Market Monitor Report IMM MC January 22, 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20260122/20260122-item-06---market-monitoring-report---presentation.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-23T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-24",
+   "event": "Record peak forecast",
+   "title": "US power grid faces stress test amid arctic chill, data center ...",
+   "url": "https://www.reuters.com/business/energy/largest-us-electric-grid-expects-all-time-record-winter-demand-2026-01-22/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-22T17:00:14-05:00",
+   "deadline": "2026-01-23T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-25",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_sp=b5e76bf0-4755-4448-8aa6-c6b8b9061005",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-20T00:00:00-05:00",
+   "deadline": "2026-01-24T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-25",
+   "event": "DOE 202(c) order",
+   "title": "UNITED STATES OF AMERICA Department of Energy Washington, DC 20585",
+   "url": "https://www.energy.gov/documents/order-addressing-arguments-raised-rehearing-202-25-7b",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-21T00:00:00-05:00",
+   "deadline": "2026-01-24T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-25",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Manual 38: Operations Planning Revision: 20 Effective Date: ...",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-24T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-25",
+   "event": "Record peak forecast",
+   "title": "Market Monitor Report IMM MC January 22, 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20260122/20260122-item-06---market-monitoring-report---presentation.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-24T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-25",
+   "event": "Record peak forecast",
+   "title": "US power grid faces stress test amid arctic chill, data center ...",
+   "url": "https://www.reuters.com/business/energy/largest-us-electric-grid-expects-all-time-record-winter-demand-2026-01-22/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-22T17:00:14-05:00",
+   "deadline": "2026-01-24T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-25",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-24T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-25",
+   "event": "DOE 202(c) order",
+   "title": "Page 1 of 10 Department of Energy Washington, DC 20585 Order No.",
+   "url": "https://www.energy.gov/documents/order-no-202-26-06-pjm-backup-generators",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-24T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-25",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260124-pjm-202c-request-exhibit-a.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-24T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_sp=092e3418-df93-4d99-a442-e4887c5d736b",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-20T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "DOE 202(c) order",
+   "title": "UNITED STATES OF AMERICA Department of Energy Washington, DC 20585",
+   "url": "https://www.energy.gov/documents/order-addressing-arguments-raised-rehearing-202-25-7b",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-21T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "Maximum generation alert",
+   "title": "Jan. 25 Update on PJM Cold Weather Operations | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/pjm-issues-precautionary-alerts-ahead-of-expected-cold-spell/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Manual 38: Operations Planning Revision: 20 Effective Date: ...",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "DOE 202(c) order",
+   "title": "The Secretary of Energy Washington, DC 20585 January 22, 2026",
+   "url": "https://www.energy.gov/documents/leveraging-backup-generation-facilities-during-energy-emergencies",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "Record peak forecast",
+   "title": "Market Monitor Report IMM MC January 22, 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20260122/20260122-item-06---market-monitoring-report---presentation.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "Record peak forecast",
+   "title": "US power grid faces stress test amid arctic chill, data center ...",
+   "url": "https://www.reuters.com/business/energy/largest-us-electric-grid-expects-all-time-record-winter-demand-2026-01-22/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-22T17:00:14-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "DOE 202(c) order",
+   "title": "1 Department of Energy Washington, DC 20585 Order No. 202-26-2",
+   "url": "https://www.energy.gov/documents/order-no-202-26-2-pjm",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "DOE 202(c) order",
+   "title": "Page 1 of 10 Department of Energy Washington, DC 20585 Order No.",
+   "url": "https://www.energy.gov/documents/order-no-202-26-06-pjm-backup-generators",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260124-pjm-202c-request-exhibit-a.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "DOE 202(c) order",
+   "title": "DOE's Use of Federal Power Act Emergency Authority | Department ...",
+   "url": "https://stage.energy.gov/ceser/does-use-federal-power-act-emergency-authority",
+   "source": "stage.energy.gov",
+   "announced_at": "2026-01-25T01:39:24-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "DOE 202(c) order",
+   "title": "DOE's Use of Federal Power Act Emergency Authority | Department ...",
+   "url": "https://www.energy.gov/ceser/does-use-federal-power-act-emergency-authority?nrg_redirect=372223",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-25T01:39:24-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-26",
+   "event": "DOE 202(c) order",
+   "title": "Energy Secretary Secures Mid-Atlantic Grid Amid Winter Storm Fern ...",
+   "url": "https://www.energy.gov/articles/energy-secretary-secures-mid-atlantic-grid-amid-winter-storm-fern",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-25T07:34:30-05:00",
+   "deadline": "2026-01-25T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Boulevard Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260120-el25-49-000.pdf?_sp=7b2a960e-6175-4f2d-9d24-ed8449a75847",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-20T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "DOE 202(c) order",
+   "title": "UNITED STATES OF AMERICA Department of Energy Washington, DC 20585",
+   "url": "https://www.energy.gov/documents/order-addressing-arguments-raised-rehearing-202-25-7b",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-21T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "Maximum generation alert",
+   "title": "Jan. 25 Update on PJM Cold Weather Operations | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/pjm-issues-precautionary-alerts-ahead-of-expected-cold-spell/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Manual 38: Operations Planning Revision: 20 Effective Date: ...",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "Record peak forecast",
+   "title": "Market Monitor Report IMM MC January 22, 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20260122/20260122-item-06---market-monitoring-report---presentation.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "Record peak forecast",
+   "title": "US power grid faces stress test amid arctic chill, data center ...",
+   "url": "https://www.reuters.com/business/energy/largest-us-electric-grid-expects-all-time-record-winter-demand-2026-01-22/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-22T17:00:14-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "DOE 202(c) order",
+   "title": "1 Department of Energy Washington, DC 20585 Order No. 202-26-2",
+   "url": "https://www.energy.gov/documents/order-no-202-26-2-pjm",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "DOE 202(c) order",
+   "title": "Page 1 of 10 Department of Energy Washington, DC 20585 Order No.",
+   "url": "https://www.energy.gov/documents/order-no-202-26-06-pjm-backup-generators",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260124-pjm-202c-request-exhibit-a.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "DOE 202(c) order",
+   "title": "DOE's Use of Federal Power Act Emergency Authority | Department ...",
+   "url": "https://stage.energy.gov/ceser/does-use-federal-power-act-emergency-authority",
+   "source": "stage.energy.gov",
+   "announced_at": "2026-01-25T01:39:24-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "DOE 202(c) order",
+   "title": "Energy Secretary Secures Mid-Atlantic Grid Amid Winter Storm Fern ...",
+   "url": "https://www.energy.gov/articles/energy-secretary-secures-mid-atlantic-grid-amid-winter-storm-fern",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-25T07:34:30-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "DOE 202(c) order",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260126-application-for-202-c-order-re-backup-generation-at-data-centers.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-26T00:00:00-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-27",
+   "event": "DOE 202(c) order",
+   "title": "Winter peak demand could hit new highs, prompting DOE emergency ...",
+   "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-26T09:07:16-05:00",
+   "deadline": "2026-01-26T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "Maximum generation alert",
+   "title": "Jan. 25 Update on PJM Cold Weather Operations | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/pjm-issues-precautionary-alerts-ahead-of-expected-cold-spell/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Manual 38: Operations Planning Revision: 20 Effective Date: ...",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "Record peak forecast",
+   "title": "Market Monitor Report IMM MC January 22, 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20260122/20260122-item-06---market-monitoring-report---presentation.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "Record peak forecast",
+   "title": "US power grid faces stress test amid arctic chill, data center ...",
+   "url": "https://www.reuters.com/business/energy/largest-us-electric-grid-expects-all-time-record-winter-demand-2026-01-22/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-22T17:00:14-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "DOE 202(c) order",
+   "title": "1 Department of Energy Washington, DC 20585 Order No. 202-26-2",
+   "url": "https://www.energy.gov/documents/order-no-202-26-2-pjm",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "DOE 202(c) order",
+   "title": "Page 1 of 10 Department of Energy Washington, DC 20585 Order No.",
+   "url": "https://www.energy.gov/documents/order-no-202-26-06-pjm-backup-generators",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260124-pjm-202c-request-exhibit-a.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "DOE 202(c) order",
+   "title": "Energy Secretary Secures Mid-Atlantic Grid Amid Winter Storm Fern ...",
+   "url": "https://www.energy.gov/articles/energy-secretary-secures-mid-atlantic-grid-amid-winter-storm-fern",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-25T07:34:30-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "Maximum generation alert",
+   "title": "Jan. 27 PJM Cold Weather Operations Update | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-26T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "DOE 202(c) order",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260126-application-for-202-c-order-re-backup-generation-at-data-centers.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-26T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "DOE 202(c) order",
+   "title": "Winter peak demand could hit new highs, prompting DOE emergency ...",
+   "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-26T09:07:16-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "DOE 202(c) order",
+   "title": "Amended Order No. 202-26-01A",
+   "url": "https://www.energy.gov/documents/amended-order-no-202-26-01a",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-27T00:00:00-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "Maximum generation alert",
+   "title": "Largest US power grid PJM issues alerts as storm hikes energy demand ...",
+   "url": "https://www.reuters.com/business/energy/largest-us-power-grid-pjm-issues-alerts-storm-hikes-energy-demand-2026-01-27/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-27T09:47:35-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-28",
+   "event": "Maximum generation alert",
+   "title": "DOE expands use of emergency orders amid winter freeze | Utility Dive",
+   "url": "https://www.utilitydive.com/news/doe-expands-emergency-orders-winter-freeze/810599/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-27T10:05:38-05:00",
+   "deadline": "2026-01-27T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "Maximum generation alert",
+   "title": "Jan. 25 Update on PJM Cold Weather Operations | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/pjm-issues-precautionary-alerts-ahead-of-expected-cold-spell/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "Pre-emergency demand response",
+   "title": "PJM Manual 38: Operations Planning Revision: 20 Effective Date: ...",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m38.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "Record peak forecast",
+   "title": "Market Monitor Report IMM MC January 22, 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20260122/20260122-item-06---market-monitoring-report---presentation.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-22T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "Record peak forecast",
+   "title": "US power grid faces stress test amid arctic chill, data center ...",
+   "url": "https://www.reuters.com/business/energy/largest-us-electric-grid-expects-all-time-record-winter-demand-2026-01-22/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-22T17:00:14-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "DOE 202(c) order",
+   "title": "1 Department of Energy Washington, DC 20585 Order No. 202-26-2",
+   "url": "https://www.energy.gov/documents/order-no-202-26-2-pjm",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260124-pjm-202c-request-exhibit-a.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "DOE 202(c) order",
+   "title": "Page 1 of 10 Department of Energy Washington, DC 20585 Order No.",
+   "url": "https://www.energy.gov/documents/order-no-202-26-06-pjm-backup-generators",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "DOE 202(c) order",
+   "title": "Energy Secretary Secures Mid-Atlantic Grid Amid Winter Storm Fern ...",
+   "url": "https://www.energy.gov/articles/energy-secretary-secures-mid-atlantic-grid-amid-winter-storm-fern",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-25T07:34:30-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "Maximum generation alert",
+   "title": "Jan. 27 PJM Cold Weather Operations Update | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-26T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "DOE 202(c) order",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260126-application-for-202-c-order-re-backup-generation-at-data-centers.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-26T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "DOE 202(c) order",
+   "title": "Winter peak demand could hit new highs, prompting DOE emergency ...",
+   "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-26T09:07:16-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "DOE 202(c) order",
+   "title": "Amended Order No. 202-26-01A",
+   "url": "https://www.energy.gov/documents/amended-order-no-202-26-01a",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-27T00:00:00-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "DOE 202(c) order",
+   "title": "Energy Secretary Issues Emergency Orders to Deploy Backup Generation ...",
+   "url": "https://www.energy.gov/articles/energy-secretary-issues-emergency-orders-deploy-backup-generation-mid-atlantic-and",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-27T03:53:54-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "Maximum generation alert",
+   "title": "Largest US power grid PJM issues alerts as storm hikes energy demand ...",
+   "url": "https://www.reuters.com/business/energy/largest-us-power-grid-pjm-issues-alerts-storm-hikes-energy-demand-2026-01-27/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-27T09:47:35-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-29",
+   "event": "Maximum generation alert",
+   "title": "DOE expands use of emergency orders amid winter freeze | Utility Dive",
+   "url": "https://www.utilitydive.com/news/doe-expands-emergency-orders-winter-freeze/810599/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-27T10:05:38-05:00",
+   "deadline": "2026-01-28T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "DOE 202(c) order",
+   "title": "1 Department of Energy Washington, DC 20585 Order No. 202-26-2",
+   "url": "https://www.energy.gov/documents/order-no-202-26-2-pjm",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "DOE 202(c) order",
+   "title": "Page 1 of 10 Department of Energy Washington, DC 20585 Order No.",
+   "url": "https://www.energy.gov/documents/order-no-202-26-06-pjm-backup-generators",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "Cold weather alert",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260124-pjm-202c-request-exhibit-a.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-24T00:00:00-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "DOE 202(c) order",
+   "title": "Energy Secretary Secures Mid-Atlantic Grid Amid Winter Storm Fern ...",
+   "url": "https://www.energy.gov/articles/energy-secretary-secures-mid-atlantic-grid-amid-winter-storm-fern",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-25T07:34:30-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "Maximum generation alert",
+   "title": "Jan. 27 PJM Cold Weather Operations Update | PJM Inside Lines",
+   "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-26T00:00:00-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "DOE 202(c) order",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260126-application-for-202-c-order-re-backup-generation-at-data-centers.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-26T00:00:00-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "DOE 202(c) order",
+   "title": "Winter peak demand could hit new highs, prompting DOE emergency ...",
+   "url": "https://www.utilitydive.com/news/doe-issues-emergency-orders-for-texas-new-england-and-pjm-markets-Fern-reliability/810464/",
+   "source": "www.utilitydive.com",
+   "announced_at": "2026-01-26T09:07:16-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "DOE 202(c) order",
+   "title": "Energy Secretary Issues Emergency Orders to Deploy Backup Generation ...",
+   "url": "https://www.energy.gov/articles/energy-secretary-issues-emergency-orders-deploy-backup-generation-mid-atlantic-and",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-27T03:53:54-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "DOE 202(c) emergency order PJM"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "Maximum generation alert",
+   "title": "Largest US power grid PJM issues alerts as storm hikes energy demand ...",
+   "url": "https://www.reuters.com/business/energy/largest-us-power-grid-pjm-issues-alerts-storm-hikes-energy-demand-2026-01-27/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-27T09:47:35-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "Record peak forecast",
+   "title": "Forecast record electricity demand to test largest US power grid, ...",
+   "url": "https://www.reuters.com/business/energy/record-electricity-demand-tests-largest-us-power-grid-blackout-chances-rise-2026-01-28/",
+   "source": "www.reuters.com",
+   "announced_at": "2026-01-28T18:06:07-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM winter peak load forecast record"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "DOE 202(c) order",
+   "title": "Notice Regarding Behind the Meter Emergency Procedure ...",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/postings/pjm-notice-re-behind-the-meter-emergency-procedure.pdf",
+   "source": "www.pjm.com",
+   "announced_at": "2026-01-29T00:00:00-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "DOE 202(c) order",
+   "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+   "url": "https://www.energy.gov/documents/pjm-202c-extension-application",
+   "source": "www.energy.gov",
+   "announced_at": "2026-01-29T00:00:00-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM cold weather alert hot weather alert maximum generation emergency"
+  },
+  {
+   "day": "2026-01-30",
+   "event": "DOE 202(c) order",
+   "title": "PJM Issues Notice Regarding Behind the Meter Emergency Procedure ...",
+   "url": "https://insidelines.pjm.com/pjm-issues-notice-regarding-behind-the-meter-emergency-procedure-for-large-loads-with-backup-generation/",
+   "source": "insidelines.pjm.com",
+   "announced_at": "2026-01-29T00:00:00-05:00",
+   "deadline": "2026-01-29T11:00:00-05:00",
+   "query": "PJM pre-emergency load management demand response"
+  }
+ ]
+}

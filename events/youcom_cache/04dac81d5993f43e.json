@@ -1,0 +1,162 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "PJM pre-emergency load management demand response",
+  "freshness": "2026-01-11to2026-01-17",
+  "count": 10,
+  "country": "US",
+  "include_domains": [
+   "energy.gov",
+   "ferc.gov",
+   "insidelines.pjm.com",
+   "pjm.com",
+   "reuters.com",
+   "utilitydive.com"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T20:35:50+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20260116-pjm-board-letter-re-results-of-the-cifp-process-large-load-additions.pdf",
+     "title": "610.666.8980 | www.pjm.com David Mills Interim President & CEO",
+     "description": "this framework, the incremental demand associated with such load growth would be subject to · curtailment prior to the deployment of pre-emergency Demand Response.",
+     "page_age": "2026-01-16T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "invoke its emergency procedures, the Board finds it reasonable for certain large loads, including data · centers, to move to their backup generators, or curtail their demand, for a limited number of hours · during the year to prevent a larger scale outage for residential and other consumers.",
+      "would be expected to occur infrequently, for limited durations, and only when necessary to prevent · broader system impacts, consistent with PJM’s longstanding operational practice of avoiding ... Ultimately, the determination of which loads are curtailed during emergency conditions rests with TOs, and with LSEs that have direct relationships with their customers. PJM does not have authority to direct · individual retail loads to curtail demand.",
+      "The Board does not propose that “connect and manage” new large load be removed from the capacity · market. Based on current load projections, the system is expected to tighten to a degree that excluding · this demand would be unlikely to reduce capacity prices below point “A” on the Variable Resource",
+      "At the outset, the PJM Board of Managers (Board) would like to thank you for your participation in the Critical Issue · Fast Path (CIFP) accelerated stakeholder process for large load additions. Board members were able to listen in on · each step of the CIFP, and the Board appreciated the opportunity to ask questions of presenters during the final"
+     ]
+    },
+    {
+     "url": "https://www.reuters.com/legal/litigation/pjm-unveils-plan-tackle-ai-driven-power-demand-surge-2026-01-16/",
+     "title": "PJM unveils plan to tackle AI-driven power demand surge | Reuters",
+     "description": "A drone view of the ?peaker? electric ... 2012 but pressed into service again as the nation?s electrical grids... Purchase Licensing Rights, opens new tab Read more ... Jan 16 (Reuters) - Grid operator PJM Interconnection on Friday unveiled a plan to manage surging power demand from data centers that Big Tech needs for its artificial intelligence expansion, hours after the White House urged emergency action to ...",
+     "thumbnail_url": "https://www.reuters.com/resizer/v2/LUGP5ZJGO5OJDNGAOHWTEH34G4.jpg?auth=8d1fc586fd36688bed767e372fe378dbdad8a339f9d321234061ed1f41ada71a&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "original_thumbnail_url": "https://www.reuters.com/resizer/v2/LUGP5ZJGO5OJDNGAOHWTEH34G4.jpg?auth=8d1fc586fd36688bed767e372fe378dbdad8a339f9d321234061ed1f41ada71a&amp;height=1005&amp;width=1920&amp;quality=80&amp;smart=true",
+     "page_age": "2026-01-16T23:57:42",
+     "favicon_url": "https://you.com/favicon?domain=www.reuters.com&size=128",
+     "snippets": [
+      "A drone view of the ?peaker? electric generating units at Fisk Coal Station in Chicago, Illinois, U.S., shut down in 2012 but pressed into service again as the nation?s electrical grids... Purchase Licensing Rights, opens new tab Read more ... Jan 16 (Reuters) - Grid operator PJM Interconnection on Friday unveiled a plan to manage surging power demand from data centers that Big Tech needs for its artificial intelligence expansion, hours after the White House urged emergency action to prevent potential blackouts.",
+      "PJM Interconnection said it plans to require new large power users to either bring their own power generation or enter into a connect and manage framework subject to early curtailment. Sign up here. Earlier in the day, the White House urged the largest U.S. electric grid to conduct an emergency power auction to protect against rolling blackouts as energy demand from data centers grows faster than the country can build new generation plants. PJM controls the power flow across 13 states largely in the Mid-Atlantic, which includes the world's largest concentration of data centers in Virginia, with other states also becoming burgeoning hubs for server warehouses.",
+      "Data centers are making up the vast majority of the tens of gigawatts of demand waiting to connect to PJM, forcing the grid operator to design a framework to specifically handle the giant energy-consuming projects. PJM’s board said its plan would focus on bringing new power generation online quickly and would be coupled with options for new load customers whose electricity demand can be curtailed if needed.",
+      "PJM's measures include improving load forecasting and expanding the role for states, fast-tracking interconnections for state-sponsored generation projects, launching a backstop procurement process to address near-term reliability needs and reviewing PJM’s markets to better support investment. The PJM board said the plan includes proposals to be filed directly with the Federal Energy Regulatory Commission, changes to PJM’s policies and procedures that can be implemented immediately, and proposed stakeholder processes to inform the board about complex but equally urgent issues."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260116-pjm-board-outlines-plans-to-integrate-large-loads-reliably.pdf",
+     "title": "Contact: PJMNews@pjm.com or (866) PJM-NEWS | (866) 756-6397 NEWS ...",
+     "description": "Both of these goals will also help address the supply-and-demand imbalance that has the potential to threaten grid · reliability and is currently driving up wholesale costs that can impact consumer bills. The Board proposes: ... Immediate initiation of a backstop generation procurement process to address short-term reliability needs ... “This decision is about how PJM integrates large new loads in a way that preserves ...",
+     "page_age": "2026-01-16T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Both of these goals will also help address the supply-and-demand imbalance that has the potential to threaten grid · reliability and is currently driving up wholesale costs that can impact consumer bills. The Board proposes: ... Immediate initiation of a backstop generation procurement process to address short-term reliability needs ... “This decision is about how PJM integrates large new loads in a way that preserves reliability for customers while",
+      "Large Loads in the second half of 2025. While stakeholders did not come to consensus on any of 12 proposals, the · detailed analyses presented throughout the process helped the Board create a comprehensive package that reflects ... The Board, in its letter, describes the interim nature of the some of the actions taken until the region’s supply/demand",
+      "creating a predictable, transparent path for growth,” said David Mills, PJM Board Chair and Interim President and · CEO. “This is not a yes/no to data centers. This is ‘How can we do this while keeping the lights on and recognizing · the impact on consumers at the same time?’ We look forward to implementing, along with our stakeholders, these · proposals to manage the phenomenal demand growth we are experiencing.”",
+      "16, 2026) – The PJM Board of Managers today outlined a series of actions to be taken by · PJM and its stakeholders in 2026 to address the multiple challenges of integrating new data centers and other large · load customers onto the grid while preserving electricity system reliability and affordability for the 67 million people"
+     ]
+    },
+    {
+     "url": "https://www.utilitydive.com/news/trump-governors-pjm-emergency-auction-data-centers/809853/",
+     "title": "Trump administration pushes PJM to hold ‘emergency’ auction ...",
+     "description": "Capstone analysts said the proposal lacks binding authority, “reinforcing that this is policy signaling, not an imminent market reform.”",
+     "thumbnail_url": "https://imgproxy.divecdn.com/EzI-JaKA6vWxAT8aV5kPqo2oblK44Yb0G-1Ht7UBzO0/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI3MDI2NzEyLmpwZw==.webp",
+     "original_thumbnail_url": "https://imgproxy.divecdn.com/EzI-JaKA6vWxAT8aV5kPqo2oblK44Yb0G-1Ht7UBzO0/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI3MDI2NzEyLmpwZw==.webp",
+     "page_age": "2026-01-16T10:32:42",
+     "favicon_url": "https://you.com/favicon?domain=www.utilitydive.com&size=128",
+     "snippets": [
+      "Parts of the PJM footprint, such as northern Virginia, have seen massive data center development, leading to growing demand for electricity. Some of that demand is based on existing or confirmed load, but much of it is based on projections. This mismatch between the sudden increase in demand — both real and predicted — and power supply has caused capacity prices to spike in the last three auctions PJM held.",
+      "It has also voiced concern over the speculative and uncertain nature of the load forecasts. PJM’s most recent auction, held in December for the 2027-28 delivery year beginning June 1, 2027, saw the same record-high prices as its previous two. Now, Trump officials and governors want PJM to hold a separate “emergency” auction for data centers.",
+      "EEI in October urged PJM to support ways to add more generation in its footprint, including through utility-owned power plants and greater procurement flexibility outside the grid operator’s capacity market. Paul Segal, CEO of LS Power, an independent power producer, said hyperscalers should pay for new capacity they need. “An emergency auction funded by large loads can be a useful bridge if it’s truly competitive,” he said.",
+      "Capstone said any change to PJM’s reliability backstop or capacity procurement framework would require tariff revisions, either proposed by PJM under the Federal Power Act’s Section 205 or initiated by FERC under Section 206. The Edison Electric Institute, a trade group for investor-owned utilities, said it supported the auction initiative, as did some environmental groups. “We support President Trump and the Governors' focus on swift changes to help lower energy costs for customers and get more power plants online,” EEI President and CEO Drew Maloney said in a statement."
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/pjm-board-outlines-plans-to-integrate-large-loads-reliably/",
+     "title": "PJM Board Outlines Plans To Integrate Large Loads Reliably | PJM ...",
+     "description": "“This decision is about how PJM ... Interim President and CEO. “This is not a yes/no to data centers. This is ‘How can we do this while keeping the lights on and recognizing the impact on consumers at the same time?’ We look forward to implementing, along with our stakeholders, these proposals to manage the phenomenal demand growth we ...",
+     "page_age": "2026-01-16T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "“This decision is about how PJM integrates large new loads in a way that preserves reliability for customers while creating a predictable, transparent path for growth,” said David Mills, PJM Board Chair and Interim President and CEO. “This is not a yes/no to data centers. This is ‘How can we do this while keeping the lights on and recognizing the impact on consumers at the same time?’ We look forward to implementing, along with our stakeholders, these proposals to manage the phenomenal demand growth we are experiencing.”",
+      "Both of these goals will also help address the supply-and-demand imbalance that has the potential to threaten grid reliability and is currently driving up wholesale costs that can impact consumer bills. The Board proposes: Significant load forecasting improvements and increased role for states · Avenues for new large loads to bring their own new generation or enter into a connect and manage framework subject to earlier curtailment",
+      "While stakeholders did not come to consensus on any of 12 proposals, the detailed analyses presented throughout the process helped the Board create a comprehensive package that reflects a broad array of solutions. The Board, in its letter, describes the interim nature of some of the actions taken until the region’s supply/demand balance and reserve margins have been restored.",
+      "16, 2026) – The PJM Board of Managers today outlined a series of actions to be taken by PJM and its stakeholders in 2026 to address the multiple challenges of integrating new data centers and other large load customers onto the grid while preserving electricity system reliability and affordability for the 67 million people PJM serves."
+     ]
+    },
+    {
+     "url": "https://www.utilitydive.com/news/pjm-interconnection-load-forecast-data-centers/809717/",
+     "title": "PJM trims near-term load forecast on stricter data center vetting, ...",
+     "description": "However, the PJM Interconnection expects long-term load growth to surge past its estimates released a year ago.",
+     "thumbnail_url": "https://imgproxy.divecdn.com/7YF35Q3qFu8YZDp-jxe7bMIUZQFAV4iYeWGfbbLfA6E/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNDE3MTgwMjQ4LmpwZw==.webp",
+     "original_thumbnail_url": "https://imgproxy.divecdn.com/7YF35Q3qFu8YZDp-jxe7bMIUZQFAV4iYeWGfbbLfA6E/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNDE3MTgwMjQ4LmpwZw==.webp",
+     "page_age": "2026-01-15T09:23:07",
+     "favicon_url": "https://you.com/favicon?domain=www.utilitydive.com&size=128",
+     "snippets": [
+      "The PJM Interconnection scaled back its load growth forecast through 2032 compared to last year’s estimates, but the largest U.S. grid operator expects electric demand to surge past those expectations through the next decade, according to an annual report released Wednesday. PJM expects its summer peak load will grow by 3.6% a year to about 222 GW by 2036, up from its previous 3.1% forecast.",
+      "Those changes reduced PJM’s peak load forecast for this summer by 0.7% from large loads, 0.5% from economic activity and 0.1% from EVs compared to the last long-term load forecast report, PJM said in a press release. The grid operator's 2026 forecast is lower in the nearterm than last year's forecast. PJM uses its annual load forecast for transmission planning and to help determine how much capacity it should buy in its capacity auctions. PJM’s next base capacity auction, for the 2028/29 delivery year, is set to start June 30. PJM’s downward revisions to its load forecast don’t indicate weakening demand for electricity, according to Jefferies equity analysts.",
+      "Reducing Grid Strain With Automated Energy Management for EV Charging Webinar - on demand • Provided by Amply · Planning the grid at the speed of AI: From interconnection queues to grid readiness Webinar - on demand • Provided by Siemens · NERC Compliance Is Changing: What Utility Leaders Need to Prepare for Now Webinar - on demand • Provided by Keysight Technologies",
+      "“We read the load revisions as reflective of pushouts/delays, NOT weakness in demand,” they said in a note Wednesday. “While we expect a 3-4 GW improvement in shortfall for [the] next two auctions, [the] market will still fall short — an accelerated backstop procurement is the way to go.” · Even if PJM secures an additional 10 GW in a procurement process, capacity prices will “comfortably clear” at the maximum price of about $530/MW-day in PJM’s next two capacity auctions, the analysts said."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/markets-ops/dsr/2014-2015-dsr-activity-report-20150116.ashx?la=en",
+     "title": "Load Management Performance Report 2014/2015 December 2015",
+     "description": "Emergency and Pre-Emergency Load Management. Table 6 summarizes the event times for the available DR types ... Table 6: Summary of timing for April events. ... Figures 3 and 4 show all active Demand Response in PJM on April 21 and 22, 2015.",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "capacity resource and is fully responsible for the performance of the resource. Load Management products are · required to respond to PJM Pre-Emergency or Emergency Load Management events, based on the availability",
+      "The default designation is Pre-Emergency; Figure 2 shows that 81% of committed ICAP · fell into this category. The Emergency classification is for those resources that use behind the meter generation and · have environmental restrictions that permit them to run only during PJM emergency conditions. 19% of resources ... If a Load Management Registration is not called in a mandatory Load Management event, the CSP must test the",
+      "Load Management was 36 MW on April 21 and 59 MW on April 22. Total energy payments for Load Management ... Figure 3: Demand Response in PJM on 4/21/2015.",
+      "Management in PENELEC. ... Figure 4: Demand Response in PJM on 4/22/2015."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/drs/2020/20200309/20200309-item-03-2019-20-load-management-report-mid-year.ashx",
+     "title": "Load Management Performance Report 2019/2020 (mid Delivery Year ...",
+     "description": "Load Management Demand Resources (Emergency and Pre-emergency DR) has the ability to participate as a",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "capacity resource and is fully responsible for the performance of the resource. Load Management products are · required to respond to PJM Pre-Emergency or Emergency Load Management events, based on the availability",
+      "Table 4. Load Management Event Summary ... * Base DR was a voluntary event since resources were only required to reduce load through September. Base capacity load reductions are · used to offset CP shortfall and any residual Base reductions are eligible for bonus payments. **Long lead time and Pre-Emergency resources only in the Event zones",
+      "Management may be in excess of the commitment if the CSP has indicated they have the potential to deliver an · amount that is higher than their actual commitment2. Figure 1: PJM Demand Response Committed MWs by Delivery Year",
+      "not eligible for emergency energy payments during Load Management events. Capacity Only registrationsare · typically only used for legacy EDC related tariff requirements or for registrations that participate with two different ... Load Management resource designations are split into Pre-Emergency and Emergency."
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/drs/20190227/20190227-item-04-2018-19-load-management-report-mid-year.ashx",
+     "title": "Load Management Performance Report 2018/2019 (mid Delivery Year ...",
+     "description": "capacity resource and is fully responsible for the performance of the resource. Load Management products are · required to respond to PJM Pre-Emergency or Emergency Load Management events, based on the availability",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Pre-Emergency; Figure 2 shows that 95% of committed ICAP fell into this category. The Emergency classification is · for those resources that use behind the meter generation and have environmental restrictions that permit them to run · only during PJM emergency conditions. 5% of resources met this condition. Figure 2: Committed ICAP for DR by Resource Type, Lead Time, Program Type, and Measurement Method ... Meas. Method ... If a Load Management Registration is not called in a mandatory Load Management event, the CSP must test the",
+      "Management may be in excess of the commitment if the CSP has indicated they have the potential to deliver an · amount that is higher than their actual commitment2. Figure 1: PJM Demand Response Committed MWs by Delivery Year",
+      "payments but is not eligible for emergency energy payments during Load Management events and is typically only · used for legacy EDC related tariff requirements or for registrations that participate with two different CSPs. Load Management resource designations are split into Pre-Emergency and Emergency.",
+      "The customer must be able to reduce load below the pre-determined level which must be · lower than the amount of capacity reserved for the customer as represented by the peak load contribution ... Guaranteed Load Drop (GLD) – Load Management achieved by a customer reducing its load below the PLC"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/manuals/m19.pdf",
+     "title": "PJM Manual 19: Load Forecasting and Analysis Revision: 39 Effective ...",
+     "description": "PJM is responsible for producing Load Management/Emergency/Pre-Emergency load drop estimates, from CSP and EDC input into the appropriate PJM system. EDCs are responsible for reporting the estimated impact of voltage reductions (optional) or significant losses of load on their systems. PJM is responsible for producing PRD load drop estimates, from PRD Provider input into the appropriate PJM system. PRD Providers that registered price responsive demand ...",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "PJM is responsible for producing Load Management/Emergency/Pre-Emergency load drop estimates, from CSP and EDC input into the appropriate PJM system. EDCs are responsible for reporting the estimated impact of voltage reductions (optional) or significant losses of load on their systems. PJM is responsible for producing PRD load drop estimates, from PRD Provider input into the appropriate PJM system. PRD Providers that registered price responsive demand to satisfy a PRD commitment for either RPM or FRR Alternative must provide PJM with meter data when PRD was required to be dispatched (LMP is greater than the offer price).",
+      "The table below summarizes the requirements for producing load drop estimates for customers registered as a Demand Resource, or in the Emergency– Energy Only option, or as Economic load response, depending upon the cause of the load curtailment. Following the table are descriptions of the methods used by PJM to calculate load drop estimates for each load management type (Firm Service Level, and Guaranteed Load Drop). Requirements for Production of Load Drop Estimates · Curtailment of load for customers registered in the PJM emergency or pre-emergency program either as a Load Management resource (Demand Resource) or an Emergency – Energy Only resource, or customers registered to meet a Price Responsive Demand (PRD) commitment for either the Reliability Pricing Model (RPM) or the FRR Alternative.",
+      "Load Drop Estimates are applicable to price responsive demand registrations that are used to satisfy a PRD commitment for either RPM or FRR Alternative. Load Drop Estimates are not applicable to Energy Only PRD registrations. Load Drop Estimate = Customer Expected Peak Load – (Metered Load * EDC Loss Factor) Load Drop Estimate = Peak Load Contribution – (Metered Load * EDC Loss Factor) ... If an end use customer meter malfunctions during a Load Management test, retest or emergency or pre-emergency event and the end use customer performed the required load reduction activity and no interval meter data is available to use for purposes of measuring capacity compliance or to determine applicable energy settlements, then PJM may allow CSP one of the following two remedies, otherwise the end use customer will be considered to have taken no load reduction actions during such period:",
+      "For purposes of determining compliance with a PJM-initiated Load Management event or CSP-initiated test for Guaranteed Load Drop customers, several options are available to estimate comparison loads. The method used should result in the best possible estimate of what load level would have occurred in the absence of an emergency, pre-emergency or test event. The CSP will be responsible for supplying all necessary load data to PJM in order to calculate the load reduction for each registered end use customer."
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "PJM pre-emergency load management demand response",
+   "search_uuid": "ff584d83-c7d0-4359-aa5b-fee9fffe71a8",
+   "latency": 0.3701664499239996
+  }
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "endpoint": "https://ydc-index.io/v1/search",
+ "body": {
+  "query": "DOE 202(c) emergency order PJM",
+  "freshness": "2026-01-22to2026-01-28",
+  "count": 10,
+  "country": "US",
+  "include_domains": [
+   "energy.gov",
+   "ferc.gov",
+   "insidelines.pjm.com",
+   "pjm.com",
+   "reuters.com",
+   "utilitydive.com"
+  ]
+ },
+ "via": "api",
+ "fetched_at": "2026-12-05T20:36:12+00:00",
+ "response": {
+  "results": {
+   "web": [
+    {
+     "url": "https://www.energy.gov/articles/energy-secretary-secures-mid-atlantic-grid-amid-winter-storm-fern",
+     "title": "Energy Secretary Secures Mid-Atlantic Grid Amid Winter Storm Fern ...",
+     "description": "WASHINGTON—The U.S. Department of Energy (DOE) today issued an emergency order to mitigate blackouts in the Mid-Atlantic during Winter Storm Fern. Issued pursuant to Section 202(c) of the Federal Power Act, the order authorizes PJM Interconnection, LLC (PJM) to run specified resources located ...",
+     "thumbnail_url": "https://www.energy.gov/sites/default/files/2025-02/DOE%20Full%20Seal%20on%20white%20gray%20background%20-%201250x785_1.png",
+     "original_thumbnail_url": "https://www.energy.gov/sites/default/files/2025-02/DOE%20Full%20Seal%20on%20white%20gray%20background%20-%201250x785_1.png",
+     "page_age": "2026-01-25T07:34:30",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "WASHINGTON—The U.S. Department of Energy (DOE) today issued an emergency order to mitigate blackouts in the Mid-Atlantic during Winter Storm Fern. Issued pursuant to Section 202(c) of the Federal Power Act, the order authorizes PJM Interconnection, LLC (PJM) to run specified resources located within the PJM Region, regardless of limits established by environmental permits or state law.",
+      "Secretary Wright issues an emergency order to keep the Mid-Atlantic grid stable, save lives, and lower costs during Winter Storm Fern",
+      "Power outages cost the American people $44 billion per year, according to data from DOE’s National Laboratories. This order will help mitigate power outages in the Mid-Atlantic and highlights the commonsense policies of the Trump Administration to ensure Americans have access to affordable, reliable and secure electricity. The order is in effect from January 25—January 31, 2026. ... Orders such as this are in accordance with President Trump’s Executive Order: Declaring a National Energy Emergency and will ensure the availability of generation needed to meet high electricity demand and mitigate the risk of blackouts.",
+      "“As Winter Storm Fern brings extreme cold and dangerous conditions to the Mid-Atlantic, maintaining affordable, reliable, and secure power in the PJM region is non-negotiable,” said U.S. Secretary of Energy Chris Wright. “The previous administration’s energy subtraction policies weakened the grid, leaving Americans more vulnerable during events like Winter Storm Fern."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/order-no-202-26-2-pjm",
+     "title": "1 Department of Energy Washington, DC 20585 Order No. 202-26-2",
+     "description": "Pursuant to the authority vested in the Secretary of Energy by section 202(c) of the · Federal Power Act (FPA),1 and section 301(b) of the Department of Energy (DOE) Organization · Act,2 and for the reasons set forth below, I hereby determine that a statutory emergency exists · within the PJM ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "Pursuant to the authority vested in the Secretary of Energy by section 202(c) of the · Federal Power Act (FPA),1 and section 301(b) of the Department of Energy (DOE) Organization · Act,2 and for the reasons set forth below, I hereby determine that a statutory emergency exists · within the PJM Interconnection, L.L.C.",
+      "PJM shall provide a daily notification to DOE (via ... C. All operation of the Specified Resource must comply with applicable environmental · requirements, including but not limited to monitoring, reporting, and recordkeeping · requirements, to the maximum extent feasible while operating consistent with the · emergency conditions.",
+      "This Order does not provide relief from any obligation to pay · fees or purchase offsets or allowances for emissions that occur during the emergency · condition or to use other geographic or temporal flexibilities available to generators. D. In the event that PJM identifies additional generation units that it deems necessary to",
+      "A to their Application for the instant order (i.e., Order 202-26-2 Resource List), subject · to updates directed here and as described in paragraph D, which DOE shall post on ... B. To minimize adverse environmental impacts, this Order limits operation of dispatched · units to the times and within the parameters determined by PJM for maintaining grid · reliability and to the maximum extent practicable is consistent with any applicable"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260126-application-for-202-c-order-re-backup-generation-at-data-centers.pdf",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "respectfully requests that you issue an order under section 202(c) of the Federal Power Act · authorizing PJM in collaboration with its Transmission Owners to direct the deployment of · customer-owned backup generation facilities if needed to avoid or mitigate an Energy · Emergency Alert ...",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Via email (AskCR@hq.doe.gov) The Honorable Chris Wright · Secretary of Energy · United States Department of Energy · 1000 Independence Avenue, SW · Washington, DC 20585-1000 · Re: Request for Emergency Order Under Federal Power Act, Section 202(c) Dear Secretary Wright: In response to your letter of January 22, 2026,1PJM Interconnection, L.L.C.",
+      "respectfully requests that you issue an order under section 202(c) of the Federal Power Act · authorizing PJM in collaboration with its Transmission Owners to direct the deployment of · customer-owned backup generation facilities if needed to avoid or mitigate an Energy · Emergency Alert (“EEA”) level 3 during the current extreme winter weather event designated",
+      "2026), https://www.energy.gov/documents/leveraging-backup-generation-facilities-during-energy-emergencies. 2 Department of Energy, Order No. 202-26-2 (Jan.",
+      "on fuel availability raise a significant risk of emergency conditions that could jeopardize electric ... EEA event. PJM in collaboration with the Transmission Owners would be authorized to issue · such direction only after PJM has already deployed all available reliability tools—except for · frequency responsive services and voltage reduction action—but before any firm load ... Standard Time on January 31, 2026. 4 See Amended Order No. 202-26-01A (Jan."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/articles/energy-secretary-issues-emergency-orders-deploy-backup-generation-mid-atlantic-and",
+     "title": "Energy Secretary Issues Emergency Orders to Deploy Backup Generation ...",
+     "description": "WASHINGTON—The U.S. Department of Energy (DOE) today issued two emergency orders authorizing the deployment of backup generation resources to mitigate blackouts in the Mid-Atlantic and Carolinas following Winter Storm Fern. Issued pursuant to Section 202(c) of the Federal Power Act, the orders authorize PJM ...",
+     "thumbnail_url": "https://www.energy.gov/sites/default/files/2025-02/DOE%20Full%20Seal%20on%20white%20gray%20background%20-%201250x785_1.png",
+     "original_thumbnail_url": "https://www.energy.gov/sites/default/files/2025-02/DOE%20Full%20Seal%20on%20white%20gray%20background%20-%201250x785_1.png",
+     "page_age": "2026-01-27T03:53:54",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "WASHINGTON—The U.S. Department of Energy (DOE) today issued two emergency orders authorizing the deployment of backup generation resources to mitigate blackouts in the Mid-Atlantic and Carolinas following Winter Storm Fern. Issued pursuant to Section 202(c) of the Federal Power Act, the orders authorize PJM Interconnection, LLC (PJM) and Duke Energy Carolinas, LLC and Duke Energy Progress (collectively, Duke Energy), respectively, to deploy backup generation resources at data centers and other major facilities.",
+      "Secure .gov websites use HTTPS A lock ( ) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites. Secretary Wright issues two emergency orders to stabilize the grid in the Mid-Atlantic and Carolinas to save lives and lower costs after Winter Storm Fern",
+      "DOE estimates more than 35 GW of unused backup generation remains available nationwide. The order will help PJM and Duke respond to extreme temperatures and storm damage across the Mid-Atlantic and Carolinas and reduce costs for Americans in the days following the storm. These actions mark the second set of emergency orders issued to PJM and Duke during Winter Storm Fern, following earlier orders to run specified resources located within the PJM and Duke regions, regardless of limits established by environmental permits or state law.",
+      "Power outages cost the American people $44 billion per year, according to data from DOE’s National Laboratories. These orders will help mitigate power outages in the Mid-Atlantic and Carolinas and highlights the commonsense policies of the Trump Administration to ensure Americans have access to affordable, reliable and secure electricity. The PJM order is in effect from January 26—January 31, 2026."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/order-no-202-26-06-pjm-backup-generators",
+     "title": "Page 1 of 10 Department of Energy Washington, DC 20585 Order No.",
+     "description": "Pursuant to the authority vested ... section 202(c) of the Federal · Power Act (FPA),1 and section 301(b) of the Department of Energy (DOE) Organization Act,2 and for · the reasons set forth below, I hereby determine that a statutory emergency continues to exist in the · PJM Interconnection, ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "Pursuant to the authority vested in the Secretary of Energy by section 202(c) of the Federal · Power Act (FPA),1 and section 301(b) of the Department of Energy (DOE) Organization Act,2 and for · the reasons set forth below, I hereby determine that a statutory emergency continues to exist in the · PJM Interconnection, L.L.C.",
+      "Pursuant to Federal Power Act, Section 202(c) (Extension Request) with DOE. In its Extension · Request, PJM Energy explains that “extreme cold temperatures are forecast to persist throughout PJM’s · region through February 2, 2026.”24 PJM further states that the “extreme level of electricity demand · PJM projects coupled with stresses on fuel inventories, natural gas availability and physical · infrastructure raises a significant risk of emergency conditions that could jeopardize electric reliability",
+      "23 Application at 1. The instant PJM request is in addition to the relief provided in DOE Order · No. 202-26-02 (Jan. 24, 2026) as extended by No. 202-26-02A (Jan.",
+      "below, I direct PJM and backup generation resources defined below to comply with this Order.4 · Issuance of this Order to extend Order No. 202-26-06 will meet the emergency and serve the public"
+     ]
+    },
+    {
+     "url": "https://insidelines.pjm.com/jan-26-pjm-cold-weather-operations-update/",
+     "title": "Jan. 27 PJM Cold Weather Operations Update | PJM Inside Lines",
+     "description": "22, 2026, PJM requested an order under section 202(c) of the Federal Power Act authorizing PJM in collaboration with its Transmission Owners to direct the deployment of customer-owned backup generation facilities if needed to avoid or mitigate any load shed event during the current extreme winter weather. The DOE issued the order on Monday evening. PJM is working with the DOE to identify data center customers who have volunteered to go onto backup generation if needed in an emergency...",
+     "page_age": "2026-01-26T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=insidelines.pjm.com&size=128",
+     "snippets": [
+      "The DOE’s expedited process for grid operators to obtain emergency orders for use of backup generators will be helpful as a last resort to avoid impacts to residential customers if the PJM generation fleet or transmission system were to experience major outages.",
+      "25, the U.S. Department of Energy issued an order pursuant to section 202(c) of the Federal Power Act, in response to PJM’s Jan. 24 application for relief. The order allows PJM to run all electric generating units located within the PJM region to operate up to their maximum generation output levels, notwithstanding air quality or other permit limitations or fuel shortages while the emergency lasts.",
+      "PJM issues this alert at the same time as a Load Management Alert, which gives advance notification that load management action may be declared, including non-Emergency and Emergency Demand Response. A Low Voltage Alert remains in effect across its footprint through Jan. 31. A Low Voltage Alert is an additional precautionary alert that does not require any action from customers.",
+      "PJM currently has sufficient resources to serve load but may implement the order as appropriate given the record electricity demand expected this week. Also as a precautionary measure, PJM activated Demand Response customers in parts of the Mid-Atlantic on Sunday, Jan. 25. PJM called on Pre-Emergency Demand Response for BGE, Dominion and Pepco areas for Sunday afternoon/evening to address localized transmission constraints and to preserve the run-time of generators that will be needed for colder weather and higher electricity demand later in the week."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/pjm-202c-application-2026-01-24",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "such an order, there is a risk that residences, hospitals, military facilities, water treatment plants, and other critical facilities may lose electric service to all or parts of their facilities due to the · lack of adequate generation or transmission emergencies or the lack of fuel. ... PJM does ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "such an order, there is a risk that residences, hospitals, military facilities, water treatment plants, and other critical facilities may lose electric service to all or parts of their facilities due to the · lack of adequate generation or transmission emergencies or the lack of fuel. ... PJM does not lightly request this authorization.",
+      "Michael.Bryson@pjm.com · (610) 666-4659 · January 24, 2026 · Via email (AskCR@hq.doe.gov) The Honorable Chris Wright · Secretary of Energy · United States Department of Energy · 1000 Independence Avenue, SW · Washington, DC 20585-1000 · Re: Request for Emergency Order Under Federal Power Act, Section 202(c) Dear Secretary Wright: In anticipation of Winter Storm Fern’s impacts, PJM Interconnection, L.L.C.",
+      "that an imminent electric reliability emergency will exist that will threaten transmission · reliability and the ability to serve load in the PJM Region due to a shortage of electric energy, a · shortage of facilities for the generation of electric energy, a shortage of fuel or water for · generating facilities, and other causes as set forth herein. PJM respectfully requests that the Secretary issue an order as soon as possible, and",
+      "order to maintain the reliability of the power grid in the PJM Region to meet the emergency and"
+     ]
+    },
+    {
+     "url": "https://www.pjm.com/-/media/DotCom/documents/other-fed-state/20260124-pjm-202c-request-exhibit-a.pdf",
+     "title": "PJM Interconnection, L.L.C. 2750 Monroe Blvd. Audubon, PA 19403",
+     "description": "such an order, there is a risk that residences, hospitals, military facilities, water treatment plants, and other critical facilities may lose electric service to all or parts of their facilities due to the · lack of adequate generation or transmission emergencies or the lack of fuel. ... PJM does ...",
+     "page_age": "2026-01-24T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.pjm.com&size=128",
+     "snippets": [
+      "Via email (AskCR@hq.doe.gov) The Honorable Chris Wright · Secretary of Energy · United States Department of Energy · 1000 Independence Avenue, SW · Washington, DC 20585-1000 · Re: Request for Emergency Order Under Federal Power Act, Section 202(c) Dear Secretary Wright: In anticipation of Winter Storm Fern’s impacts, PJM Interconnection, L.L.C.",
+      "such an order, there is a risk that residences, hospitals, military facilities, water treatment plants, and other critical facilities may lose electric service to all or parts of their facilities due to the · lack of adequate generation or transmission emergencies or the lack of fuel. ... PJM does not lightly request this authorization.",
+      "that an imminent electric reliability emergency will exist that will threaten transmission · reliability and the ability to serve load in the PJM Region due to a shortage of electric energy, a · shortage of facilities for the generation of electric energy, a shortage of fuel or water for · generating facilities, and other causes as set forth herein. PJM respectfully requests that the Secretary issue an order as soon as possible, and",
+      "order to maintain the reliability of the power grid in the PJM Region to meet the emergency and"
+     ]
+    },
+    {
+     "url": "https://www.utilitydive.com/news/doe-expands-emergency-orders-winter-freeze/810599/",
+     "title": "DOE expands use of emergency orders amid winter freeze | Utility Dive",
+     "description": "Waivers issued Monday for the PJM Interconnection, New York ISO and Duke Energy build on emergency directives the Department of Energy ordered over the weekend.",
+     "thumbnail_url": "https://imgproxy.divecdn.com/gMm1GfgpKmg_6NeJK_g-J-_Wm_K1LiXsuocdFpVy5MA/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUZlcm4uanBn.webp",
+     "original_thumbnail_url": "https://imgproxy.divecdn.com/gMm1GfgpKmg_6NeJK_g-J-_Wm_K1LiXsuocdFpVy5MA/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUZlcm4uanBn.webp",
+     "page_age": "2026-01-27T10:05:38",
+     "favicon_url": "https://you.com/favicon?domain=www.utilitydive.com&size=128",
+     "snippets": [
+      "Waivers issued Monday for the PJM Interconnection, New York ISO and Duke Energy build on emergency directives the Department of Energy ordered over the weekend. Published Jan. 27, 2026 ... Ice accumulates on utility lines on Jan. 26, 2026, in Nashville, Tenn. The U.S. Department of Energy on Jan. 27, 2026, issued emergency orders to keep certain generation sources running, regardless of emissions limits.",
+      "PJM asked DOE for authorization to deploy customer-owned backup generation “if needed to avoid or mitigate any load shed event during the current extreme winter weather.” The grid operator said it is working with the agency “to identify data center customers who have volunteered to go onto backup generation if needed in an emergency.”",
+      "The snow and ice of Winter Storm Fern have passed, but utilities and grid operators are are still struggling to meet higher electric demand amid a prolonged cold snap in parts of the country. The U.S. Department of Energy on Monday issued emergency orders to keep certain generation sources running, regardless of emissions limits. DOE issued orders under section 202(c) of the Federal Power Act to a pair of Duke Energy utilities and grid operators.",
+      "While the “vast majority” of generating units in Duke’s service territory are functioning adequately, the company said some units “are limited in providing the generation the system needs by conditions and limitations in their environmental permit.” · DOE issued an order authorizing Duke’s generating units “to operate up to their maximum generation output levels, notwithstanding air quality or other permit limitations.” The order expires at noon on Friday. DOE issued similar orders for the PJM Interconnection through Saturday."
+     ]
+    },
+    {
+     "url": "https://www.energy.gov/documents/amended-order-no-202-26-01a",
+     "title": "Amended Order No. 202-26-01A",
+     "description": "Pursuant to the authority vested in the Secretary of Energy by section 202(c) of the · Federal Power Act (FPA),1 and section 301(b) of the Department of Energy (DOE) Organization Act,2 and for the reasons set forth below, I hereby determine that a statutory · emergency exists in the Electric ...",
+     "page_age": "2026-01-27T00:00:00",
+     "favicon_url": "https://you.com/favicon?domain=www.energy.gov&size=128",
+     "snippets": [
+      "Pursuant to the authority vested in the Secretary of Energy by section 202(c) of the · Federal Power Act (FPA),1 and section 301(b) of the Department of Energy (DOE) Organization Act,2 and for the reasons set forth below, I hereby determine that a statutory · emergency exists in the Electric Reliability Council of Texas, Inc.",
+      "Energy Emergency Alert (EEA) 3 (i.e., before firm load interruption) or during an ... B. This Order requires the operation of the backup generation resources described in · 23 Although the text of FPA section 202(c) grants this authority to “the Commission,”",
+      "occur during the emergency condition or to use other geographic or temporal flexibilities ... F. ERCOT shall provide notification to the Department (via AskCR@hq.doe.gov) within one",
+      "while operating consistent with the emergency conditions. This Order does not provide"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "query": "DOE 202(c) emergency order PJM",
+   "search_uuid": "0ab18bb0-2821-4d72-b512-e959bc37c0a4",
+   "latency": 0.3155275889876066
+  }
+ }
+}
