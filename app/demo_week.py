@@ -4,8 +4,10 @@ A fake but complete replay week (Jan 23 to 30, 2026) in the exact shape of out/r
 dashboard works before Person A's replay exists. Deterministic. Nothing here is real data.
 
 Tables (TEAM-PLAN section 3): forecasts, orders, decisions, tiers, pnl, settlements.
-Index rows and observations come from the closure index on the local seed when it loads,
-else from a small synthetic set.
+Forecasts, prices and the tier path are made up. Decisions are NOT: they come from the real
+governor (governor.checks.evaluate_day) with the same event rule replay uses, so the demo
+exercises the real rules and can't drift from them. Index rows and observations are the real
+closure index on the local seed. Used by the dashboard only with DEMO=1.
 
     python -m app.demo_week --out out/demo     # writes out/demo/replay/ and out/demo/index/
 """
@@ -68,25 +70,22 @@ def forecasts(rng: np.random.Generator) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _decide(order: dict, tier: int, event: bool, ratio_rank: int) -> dict:
-    """Mimics the governor for the demo only. The real rules live in governor/."""
-    limit = LIMITS[tier]
-    base = {"order_id": order["id"], "tier": tier, "tier_limit_mw": limit,
-            "approver": "governor",
-            "decided_at": datetime.combine(order["day"] - timedelta(days=1), time(10, 45), ET)}
-    if tier == 0:
-        return base | {"verdict": "BLOCK", "approved_mw": 0.0, "reason_codes": ["MODEL_NOT_PROMOTED"]}
-    if tier == 1 and ratio_rank >= 4:
-        return base | {"verdict": "BLOCK", "approved_mw": 0.0, "reason_codes": ["TIER_HOURS"]}
-    codes = ["EVENT_REGIME"] if event else []
-    if order["mw"] > 3.0 * limit:
-        return base | {"verdict": "ESCALATE", "approved_mw": 0.0, "reason_codes": codes + ["TIER_CAP"]}
-    if order["mw"] > limit:
-        return base | {"verdict": "RESIZE", "approved_mw": limit, "reason_codes": codes + ["TIER_CAP"]}
-    return base | {"verdict": "APPROVE", "approved_mw": order["mw"], "reason_codes": codes}
+def _state(d: date, levels: tuple[float, float, str]):
+    """GovernorState for delivery day d, as replay builds it (decision at 10:50 ET on d-1)."""
+    from governor.types import GovernorState
+
+    now = datetime.combine(d - timedelta(days=1), time(10, 50), ET)
+    headline, top, top_zone = levels
+    return GovernorState(now=now, data_asof=now - timedelta(hours=1), promoted_model=MODEL,
+                         earned_tier=TIER_PATH[d], event_headline=headline, event_max_zone=top,
+                         event_max_zone_name=top_zone, pnl_last_day=0.0, drawdown=0.0)
 
 
-def orders_and_decisions(fc: pd.DataFrame, headline: dict[date, float]) -> tuple[pd.DataFrame, pd.DataFrame]:
+def orders_and_decisions(fc: pd.DataFrame, levels: dict[date, tuple[float, float, str]]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    from contracts.schemas import Order
+    from governor import checks
+
+    policy = checks.load_policy()
     orders, decisions = [], []
     for d in days():
         day = fc[fc["hour"].map(lambda t: t.date()) == d]
@@ -106,14 +105,12 @@ def orders_and_decisions(fc: pd.DataFrame, headline: dict[date, float]) -> tuple
                 "reason": (f"Our middle estimate is {abs(gap) / 1000:.1f} GW "
                            f"{'below' if gap < 0 else 'above'} PJM's forecast ({ratio:.1f} sigma)."),
             })
-        event = headline.get(d, 0) >= 50
-        tier = TIER_PATH[d]
-        if event:
-            tier = max(0, tier - 1) if tier > 1 else tier
-        for rank, o in enumerate(sorted(cands, key=lambda c: -c["ratio"])):
+        objs = [Order.from_dict(c) for c in cands]
+        for o, dec in zip(cands, checks.evaluate_day(objs, _state(d, levels.get(d, (0.0, 0.0, "DOM"))), policy)):
             orders.append(o)
-            decisions.append(_decide(o, tier, event, rank) | {"index_level": round(headline.get(d, 0.0), 1)})
-    return pd.DataFrame(orders), pd.DataFrame(decisions)
+            decisions.append(dec.to_dict() | {"day": d})
+    dec_df = pd.DataFrame(decisions).drop(columns="day") if decisions else pd.DataFrame()
+    return pd.DataFrame(orders), dec_df
 
 
 def _prices(rng: np.random.Generator, d: date, h: int, direction: str) -> tuple[float, float]:
@@ -171,42 +168,34 @@ def tiers(rng: np.random.Generator) -> pd.DataFrame:
 
 
 def index_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Real closure index on the local seed when it loads; else a synthetic one."""
-    try:
-        from events.index import compute_index
-        from events.observations import ObservationStore, load_institutions
+    """The real closure index computed on the local seed (events/seed_fern.json).
+    Raises if the seed can't be read: there is no synthetic fallback to hide that."""
+    from events.index import compute_index
+    from events.observations import ObservationStore, load_institutions
 
-        obs = [o for o in ObservationStore(use_mongo=False).query() if START <= o.day <= END]
-        rows = compute_index(load_institutions(), obs, days())
-        return pd.DataFrame([r.to_dict() for r in rows]), pd.DataFrame([o.to_dict() for o in obs])
-    except Exception:
-        peak = {date(2026, 1, 26): (55, 85), date(2026, 1, 27): (65, 90), date(2026, 1, 28): (20, 30)}
-        rows = []
-        for d in days():
-            for i, z in enumerate(ZONES):
-                da, rt = peak.get(d, (0, 0))
-                w = 1.0 if i < 3 else 0.4
-                rows.append({"day": d.isoformat(), "zone": z, "closure_da": da * w, "closure_rt": rt * w,
-                             "confidence": 0.8, "n_observations": 3 if da else 0})
-        return pd.DataFrame(rows), pd.DataFrame()
+    obs = [o for o in ObservationStore(use_mongo=False).query() if START - timedelta(days=1) <= o.day <= END]
+    rows = compute_index(load_institutions(), obs, days(START - timedelta(days=1), END))
+    return pd.DataFrame([r.to_dict() for r in rows]), pd.DataFrame([o.to_dict() for o in obs])
 
 
-def headline_by_day(idx: pd.DataFrame) -> dict[date, float]:
-    """Index level the demo governor reads for day D (design fix 10): the highest zone score among
-    closure_da for D and closure_rt for D-1, both known at 11:00 ET on D-1. Demo only."""
-    if idx.empty:
-        return {}
-    df = idx.assign(day=idx["day"].map(lambda v: date.fromisoformat(str(v)[:10])))
-    da = df.groupby("day")["closure_da"].max()
-    rt = df.groupby("day")["closure_rt"].max()
-    return {d: float(max(da.get(d, 0.0), rt.get(d - timedelta(days=1), 0.0))) for d in days()}
+def event_levels(idx: pd.DataFrame) -> dict[date, tuple[float, float, str]]:
+    """(headline, max zone, zone) per delivery day with replay's own rule (TEAM-PLAN fixes 9, 10)."""
+    from contracts.schemas import IndexRow
+    from replay.run import event_level, zone_weights
+
+    rows = {}
+    for r in idx.to_dict("records"):
+        row = IndexRow.from_dict({**r, "day": date.fromisoformat(str(r["day"])[:10])})
+        rows[(row.day, row.zone)] = row
+    w = zone_weights()
+    return {d: event_level(rows, d, w) for d in days()}
 
 
 def build(seed: int = 7) -> dict[str, pd.DataFrame]:
     rng = np.random.default_rng(seed)
     idx, obs = index_tables()
     fc = forecasts(rng)
-    orders, dec = orders_and_decisions(fc, headline_by_day(idx))
+    orders, dec = orders_and_decisions(fc, event_levels(idx))
     st = settlements(rng, orders, dec)
     return {"forecasts": fc, "orders": orders, "decisions": dec, "tiers": tiers(rng),
             "pnl": pnl(st), "settlements": st, "index": idx, "observations": obs}
