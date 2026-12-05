@@ -57,3 +57,22 @@ def test_archive_is_idempotent_and_keeps_the_raw_message():
     assert oa.archive(msgs, coll, "room-1") == (0, 5)
     assert coll.docs["m3"]["content"] == "msg 3" and coll.docs["m3"]["room_id"] == "room-1"
     assert oa.count(coll) == 5
+
+
+def test_latest_is_newest_first_and_paged():
+    class Cur(list):
+        def sort(self, k, d):
+            return Cur(sorted(self, key=lambda m: m[k], reverse=d == -1))
+
+        def skip(self, n):
+            return Cur(self[n:])
+
+        def limit(self, n):
+            return Cur(self[:n])
+
+    class C:
+        def find(self, q, proj=None):
+            return Cur({"_id": f"m{i}", "sent_at": f"2026-12-05T19:{i:02d}:00+00:00", "content": "x"} for i in range(25))
+
+    assert [m["_id"] for m in oa.latest(0, 3, coll=C())] == ["m24", "m23", "m22"]
+    assert [m["_id"] for m in oa.latest(20, 20, coll=C())] == ["m4", "m3", "m2", "m1", "m0"]
