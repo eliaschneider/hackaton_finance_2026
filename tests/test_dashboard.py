@@ -241,11 +241,12 @@ def test_demo_week_without_paper_fields_still_renders(demo):
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
     assert [b.key for b in at.button if b.key and b.key.startswith("story-")] == [
-        "story-next", "story-2026-01-25", "story-2026-01-27", "story-2026-01-30"]
-    [b for b in at.button if b.key == "story-next"][0].click().run()  # from Jan 27 to the next stop
-    assert at.select_slider[0].value == date(2026, 1, 30)
-    [b for b in at.button if b.key == "story-next"][0].click().run()  # wraps to the first stop
-    assert at.select_slider[0].value == date(2026, 1, 25)
+        "story-2026-01-25", "story-2026-01-27", "story-2026-01-30"]
+    [b for b in at.button if b.key == "day-next"][0].click().run()  # from Jan 27 to Jan 28
+    assert at.select_slider[0].value == date(2026, 1, 28)
+    [b for b in at.button if b.key == "story-2026-01-27"][0].click().run()  # stop 3 hides the outcome
+    assert at.select_slider[0].value == date(2026, 1, 27) and at.toggle[0].value is False
+    assert any(m.value == "Hidden until reveal" for m in at.metric)
 
 
 def test_committed_index_is_used_not_the_seed_fallback(monkeypatch):
