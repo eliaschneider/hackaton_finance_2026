@@ -19,6 +19,9 @@ def main(argv: list[str]) -> int:
             print(f"{o['id']}  {o['direction']} {o['mw']} MW  via {item['channel']}  since {item['submitted_at']}")
         return 0
     if argv[0] in ("approve", "reject") and len(argv) == 2:
+        if not fallback.is_pending(argv[1]):
+            print(f"{argv[1]} is not waiting for an answer")
+            return 1
         fallback.answer(argv[1], argv[0] == "approve", approver="dashboard")
         print(f"{argv[0]}d {argv[1]}")
         return 0
