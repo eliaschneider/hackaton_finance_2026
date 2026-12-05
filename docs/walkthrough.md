@@ -1,35 +1,61 @@
 # Demo walkthrough (three minutes)
 
-For the presenter. Four stops, about 40 seconds each. Each stop is one button at the top of the Desk tab; the button also sets the right evidence view and, on stop 3, hides the outcome. Numbers are from the replay snapshot committed in `out/replay/`; if the replay is rerun, check them against the screen before recording.
+For the presenter. Seven parts; the times add up to 3:00. Numbers are from the replay snapshot committed in `out/replay/`; if the replay is rerun, check them against the screen before recording. Before recording: reload the page, and run `python scripts/demo_check.py`.
 
-**Opening line (10 s):** "This is a trading agent that has to earn its trading limit. Its record is measured every day, its authority follows the record, and it does not police itself."
+| Part | Tab | Time |
+|---|---|---|
+| Introduction | Overview (still) | 0:00 to 0:30 |
+| Seven weeks, played | Overview | 0:30 to 0:55 |
+| Governed action and a human decision | Desk, stop 2 | 0:55 to 1:35 |
+| Right but blocked | Desk, stop 3 | 1:35 to 2:10 |
+| Authority lost | Desk, stop 4 | 2:10 to 2:25 |
+| Sponsor tools | Sponsor tools | 2:25 to 2:50 |
+| Close | Sponsor tools | 2:50 to 3:00 |
 
-## 1. Authority earned: Tuesday, January 20
+## Introduction (30 s)
 
-- **Show:** press **1 · Authority earned**. The first card reads Tier 1 · 5 MW; the Record view on the right shows the paper record.
-- **Say:** "For five weeks this agent was allowed to trade nothing. Every order it proposed was settled on paper, and its paper trades were wrong more often than right. On January 20 the record turned: 13 paper trades, 62% right, profitable after costs. The governor gives it 5 MW."
-- **Point at:** "The governor's reason" in the Record view (it is the governor's sentence, not ours), then marker 1 on the timeline at the bottom.
+- **Show:** the Overview tab, not yet playing.
+- **Say:** "This is a junior trader that learns under supervision, not a trading bot. It trades electricity in the PJM market, on paper. We took a well-known problem on purpose. We are not trying to beat the market in this demo; we are showing how to give an AI agent authority safely, using close to state-of-the-art forecasting and reasoning about events. We started with one kind of event, school and office closures, and built an Events Index that adds to the weather forecast what the weather forecast cannot see."
 
-## 2. Governed action: Sunday, January 25
+## Seven weeks, played (25 s)
 
-- **Show:** press **2 · Governed action**. The cards read "6 sell orders" and "4 of 6"; the Decisions table lists each one.
-- **Say:** "The agent asks for 4 to 6 MW an hour. It does not know its limit. The governor allows two orders in full, cuts two to 5 MW, and blocks two because probation allows four hours a day. The four that traded made $1,234."
-- **Approval card:** nothing in this replay was large enough to go to a person. Press **Show an example request**, then **Approve**. Say: "An order more than three times the limit goes to a person. This is an example, labelled as one and not counted: even when a person approves, the order trades at the limit."
+- **Do:** press **Play the storm (Jan 18 to 30)**. It runs for about 15 seconds.
+- **Say, over it:** "Before this, five weeks with no trading limit: every trade it proposed was blocked and settled on paper, and its paper trades lost money. On January 20 the paper record turns and the governor gives it 5 megawatts. Now watch the storm. Green and blue bars are trades allowed. Red bars in the closures row are days when schools and offices shut, and each time the governor cuts the limit. At the end the agent loses its limit altogether."
+- **Point at:** the ticker: tier, trades so far, simulated profit so far.
 
-## 3. Disagreement: Tuesday, January 27
+## Governed action and a human decision: January 25 (40 s)
 
-- **Show:** press **3 · Right but blocked**. The outcome is hidden. The chart legend gives the peaks: PJM's forecast 147.2 GW, the agent's 141.4 GW.
-- **Say:** "The storm is here and the agent disagrees with PJM by almost 6 GW. It proposes six sell orders."
-- **Show:** the pink "Unusual day rule" note under the Decisions table. "But schools and offices are closed across the region. That is information neither forecast has. The governor cuts the agent's tier and blocks all six."
-- **Switch to the Closures view** to show the announcements and their source links.
-- **Turn on "Show what happened":** actual demand peaks at 136.8 GW. "The agent was right, and on paper those orders made $2,700 per MW. The caution cost money. The governor does not know who will be right; it knows when conditions are unusual."
+- **Do:** go to the **Desk** tab and press **2 · Governed action**.
+- **Say:** "One day in detail. The agent asked for six trades without knowing its limit. The governor, which is fixed rules and not a language model, allowed two in full, cut two down to 5 megawatts, and blocked two because probation allows four hours a day."
+- **Do:** press **Show an example request** under the table, then **Approve**.
+- **Say:** "A much larger order goes to a person. This request is posted to an Oasis room, I approve it, and the answer shown here is read back from Oasis. Even approved, it trades at the limit. It is marked as an example and not counted in the results."
 
-## 4. Authority lost: Friday, January 30
+## Right but blocked: January 27 (35 s)
 
-- **Show:** press **4 · Authority lost**. The first card reads Tier 0 · 0 MW and the timeline shows the two red triangles. Open "Simulated profit by day" below for the final line: the agent made $4,262 simulated on 12 trades, 9 of which made money.
-- **Say:** "On the 27th and 28th demand fell outside the agent's own range most of the day. It was right about direction and wrong about its uncertainty. Two days later, when those results are known, it loses a tier, and then another. Being right once does not keep authority."
+- **Do:** press **3 · Right but blocked**. The outcome is hidden.
+- **Say:** "The peak of the storm. The grid operator forecasts 147 gigawatts; the agent says 141 and wants to sell. But closures are at the top of the scale, a condition its forecast has never seen, so the governor cuts its limit to zero and blocks all six trades."
+- **Do:** turn on **Show what happened**.
+- **Say:** "Actual demand was 137. The agent was right, and the caution cost money. The governor does not know who will be right; it knows when conditions are unusual."
 
-**Closing line (10 s):** "We have not shown this agent beats the market. What we built is an agent that only gets authority if its trades work, and loses it when its forecasts stop being honest about their own uncertainty."
+## Authority lost: January 30 (15 s)
+
+- **Do:** press **4 · Authority lost**.
+- **Say:** "On the 27th and 28th demand fell outside the agent's own range most of the day. It was right about direction and wrong about its uncertainty, so it loses its limit. Being right once does not keep authority. Over the seven weeks: 12 trades, $4,262 simulated."
+
+## Sponsor tools (25 s)
+
+- **Do:** open the **Sponsor tools** tab.
+- **Say:** "Each sponsor tool has one job. Archil freezes the data and runs each forecasting model on its own fork, so the model that trades is chosen on identical data. Oasis carries the human approval you just saw. You.com checks every closure announcement against a cited source and explains forecast misses after the fact. MongoDB Atlas stores the closure observations and the approval record. We built in Coder workspaces with Claude Code."
+
+## Close (10 s)
+
+- **Say:** "We have not shown that this agent beats the market. We have shown an agent that gets authority only when its trades work, and loses it when its forecasts stop being honest about their own uncertainty."
+
+## If something goes wrong
+
+- Oasis does not answer: the card says the decision was made on the dashboard. Say "the dashboard button is the fallback" and carry on.
+- The replay does not play: use **Next day** on the Desk tab, or skip to stop 2.
+- Stop 1 (**1 · Authority earned**, January 20) is not in the three-minute cut; use it for questions about how the limit was earned.
 
 ## Likely questions
 
