@@ -23,6 +23,7 @@ import json
 import logging
 import os
 import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -72,8 +73,8 @@ def _mongo():
     except ImportError:
         pass
     uri = os.environ.get("MONGODB_URI")
-    if not uri:
-        return None
+    if not uri or time.monotonic() < _down_until[0]:
+        return None  # not configured, or failed recently: use the local file without waiting again
     return _client(uri)[os.environ.get("MONGODB_DB", "ead")][COLLECTION]
 
 
@@ -83,7 +84,17 @@ def _client(uri: str):
     meant to be reused; a new one per call paid a full connect and TLS handshake (~0.3 s) each read."""
     from pymongo import MongoClient
 
-    return MongoClient(uri, serverSelectionTimeoutMS=4000, tz_aware=True)
+    return MongoClient(uri, serverSelectionTimeoutMS=2000, connectTimeoutMS=2000, tz_aware=True)
+
+
+DOWN_FOR_S = 60.0
+_down_until = [0.0]
+
+
+def mark_down() -> None:
+    """After a failed MongoDB call, skip MongoDB for DOWN_FOR_S seconds. Streamlit reruns every tab
+    on each click, and an unreachable cluster cost a full connection timeout per read per click."""
+    _down_until[0] = time.monotonic() + DOWN_FOR_S
 
 
 def record(kind: str, order_id: str, **fields: Any) -> dict:
@@ -107,6 +118,7 @@ def record(kind: str, order_id: str, **fields: Any) -> dict:
         if coll is not None:
             coll.insert_one(dict(ev))
     except Exception:
+        mark_down()
         log.exception("audit: MongoDB copy failed for %s (the local file has it)", order_id)
     return ev
 
@@ -134,6 +146,7 @@ def read_store() -> tuple[list[dict], str]:
             return [{**e, "at": e["at"].isoformat() if hasattr(e["at"], "isoformat") else e["at"]}
                     for e in evs], "MongoDB"
     except Exception:
+        mark_down()
         log.exception("audit: MongoDB read failed; using the local file")
     return read(), "local file"
 

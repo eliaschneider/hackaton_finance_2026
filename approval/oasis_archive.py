@@ -60,6 +60,9 @@ def count(coll=None) -> int | None:
         coll = coll if coll is not None else (mongo.database[COLLECTION] if mongo is not None else None)
         return coll.count_documents({}) if coll is not None else None
     except Exception:
+        from approval import audit
+
+        audit.mark_down()
         return None
 
 
@@ -75,6 +78,9 @@ def latest(skip: int = 0, limit: int = 20, coll=None) -> list[dict]:
         cur = coll.find({}, {"_id": 1, "sent_at": 1, "content": 1, "sender_type": 1}).sort("sent_at", -1)
         return list(cur.skip(skip).limit(limit))
     except Exception:
+        from approval import audit
+
+        audit.mark_down()
         return []
 
 

@@ -15,3 +15,13 @@ def no_real_mongodb(monkeypatch):
 def own_approval_dir(tmp_path, monkeypatch):
     # Approval decisions and the audit log go to a per-test folder, never out/approvals/.
     monkeypatch.setenv("APPROVAL_DIR", str(tmp_path / "approvals"))
+
+
+@pytest.fixture(autouse=True)
+def mongodb_not_marked_down():
+    # approval.audit remembers a failed MongoDB call for 60 s; never let that leak between tests.
+    from approval import audit
+
+    audit._down_until[0] = 0.0
+    yield
+    audit._down_until[0] = 0.0
