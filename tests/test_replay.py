@@ -60,3 +60,11 @@ def test_event_level_uses_day_ahead_for_today_and_morning_for_yesterday():
            (d - timedelta(days=1), "BGE"): IndexRow(d - timedelta(days=1), "BGE", 0.0, 80.0, 1.0, 2)}
     headline, top, zone = R.event_level(idx, d)
     assert (top, zone) == (80.0, "BGE") and headline == pytest.approx(100 / 8)
+
+
+def test_headline_weights_zones_by_headcount():
+    d = date(2026, 1, 27)
+    idx = {(d, z): IndexRow(d, z, 45.0, 0.0, 1.0, 1) for z in ("COMED", "DOM", "AEP", "PECO")}
+    assert R.event_level(idx, d)[0] == pytest.approx(22.5)
+    big = {"COMED": 4.0, "DOM": 3.0, "AEP": 2.0, "PECO": 1.0, "BGE": 0.5, "PEPCO": 0.5}
+    assert R.event_level(idx, d, big)[0] == pytest.approx(45 * 10 / 11)

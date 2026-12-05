@@ -29,6 +29,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--start", type=date.fromisoformat)
     ap.add_argument("--end", type=date.fromisoformat)
     ap.add_argument("--n-estimators", type=int, default=300, help="trees per quantile (lgbm only)")
+    ap.add_argument("--static", action="store_true", help="skip the daily recalibration of the range")
     a = ap.parse_args(argv)
 
     feats = build_features(champion.read_hourly(a.data))
@@ -47,6 +48,10 @@ def main(argv: list[str] | None = None) -> None:
     mod = MODELS[a.model]
     model = mod.fit(feats, train_end, n_estimators=a.n_estimators)
     rows = mod.predict(model, feats, start, end)
+    if not a.static:
+        from forecast.recalibrate import recalibrate
+
+        rows, _ = recalibrate(rows)
     res = backtest_result(rows, mod.MODEL_ID)
     res.write(a.out)
     print(f"{res.model_id}: pinball {res.pinball_loss:.1f} cov80 {res.coverage_80:.3f} "

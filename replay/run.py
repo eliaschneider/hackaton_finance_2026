@@ -37,22 +37,34 @@ def _day(r: ForecastRow) -> date:
     return r.hour.astimezone(ET).date()
 
 
-def event_level(index: dict[tuple[date, str], IndexRow], day: date) -> tuple[float, float, str]:
+def zone_weights(path: Path = Path("events/institutions.json")) -> dict[str, float]:
+    """Total tracked headcount per zone, from B's roster. Empty (so equal weights) if the file is absent."""
+    if not path.exists():
+        return {}
+    out: dict[str, float] = {}
+    for inst in json.loads(path.read_text()):
+        out[inst["zone"]] = out.get(inst["zone"], 0.0) + float(inst["headcount"])
+    return out
+
+
+def event_level(index: dict[tuple[date, str], IndexRow], day: date, weights: dict[str, float] | None = None) -> tuple[float, float, str]:
     """(headline, max zone level, its zone) known at 11:00 ET on day-1:
-    zone level = max(closure_da for `day`, closure_rt for day-1); headline = mean over all zones."""
+    zone level = max(closure_da for `day`, closure_rt for day-1); headline = mean over all zones,
+    weighted by tracked headcount when `weights` is given (equal weights otherwise)."""
     levels = {}
     for z in ZONES:
         today, prev = index.get((day, z)), index.get((day - timedelta(days=1), z))
         levels[z] = max(today.closure_da if today else 0.0, prev.closure_rt if prev else 0.0)
     top = max(levels, key=lambda z: levels[z])
-    return sum(levels.values()) / len(levels), levels[top], top
+    w = {z: (weights or {}).get(z, 0.0) for z in ZONES} if weights else {z: 1.0 for z in ZONES}
+    total = sum(w.values())
+    headline = sum(levels[z] * w[z] for z in ZONES) / total if total else 0.0
+    return headline, levels[top], top
 
 
-def promoted_model(policy: dict, comparison: Path = Path("out/archil/comparison.json")) -> str:
-    if comparison.exists():
-        champion = json.loads(comparison.read_text()).get("champion")
-        if champion:
-            return champion
+def promoted_model(policy: dict) -> str:
+    """policy.yaml only. A comparison record must not switch the champion inside a replay: its
+    backtest window can include the replayed days, which would be hindsight."""
     return policy["promoted_model"]
 
 
@@ -65,6 +77,7 @@ def run(
     end: date,
     published_at: dict[date, datetime] | None = None,
     audit_path: Path | None = None,
+    weights: dict[str, float] | None = None,
 ) -> dict[str, list]:
     """Pure replay over [start, end] (start should be the warm-up start). prices: hour, da_lmp, rt_lmp."""
     by_day: dict[date, list[ForecastRow]] = {}
@@ -89,7 +102,7 @@ def run(
         known = d - timedelta(days=policy["score_lag_days"])          # latest day whose outcome is known
         pnl_known = pnl_rows(settlements, [x for x in days if x <= known])
         now = datetime.combine(d - timedelta(days=1), DECISION_TIME, tzinfo=ET)
-        headline, top, top_zone = event_level(index, d)
+        headline, top, top_zone = event_level(index, d, weights)
         gstate = GovernorState(
             now=now,
             data_asof=(published_at or {}).get(d, now),
@@ -170,7 +183,7 @@ def main(argv: list[str] | None = None) -> None:
     audit_path = out / "audit.jsonl"
     audit_path.unlink(missing_ok=True)
     tables = run(frame_to_rows(pd.read_parquet(a.forecasts)), hourly[["hour", "da_lmp", "rt_lmp"]], index_rows, policy,
-                 date.fromisoformat(a.warmup_start), date.fromisoformat(a.end), published_at, audit_path)
+                 date.fromisoformat(a.warmup_start), date.fromisoformat(a.end), published_at, audit_path, zone_weights())
     write_tables(tables, out)
     verdicts = pd.Series([d.verdict.value for d in tables["decisions"]]).value_counts().to_dict()
     print(f"{len(tables['orders'])} orders {verdicts}; tiers by day:")

@@ -50,7 +50,7 @@ class GovernorState:
     data_asof: datetime          # publish time of the newest input used, tz-aware
     promoted_model: str
     earned_tier: int             # from governor.tiers, before any event step-down
-    event_headline: float        # 0..100, mean of zone levels
+    event_headline: float        # 0..100, mean of zone levels (headcount-weighted when the roster exists)
     event_max_zone: float        # 0..100; zone level = max(closure_da for D, closure_rt for D-1)
     event_max_zone_name: str
     pnl_last_day: float          # simulated P&L (USD) of the latest day whose outcome is known (D-2)

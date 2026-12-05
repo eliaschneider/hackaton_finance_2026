@@ -3,7 +3,7 @@
 window_days: 14
 min_score_days: 7       # fewer scored days than this in the window means Tier 0 (new model)
 score_lag_days: 2       # tier and stops for delivery day D use outcomes through D-2 (known at 11:00 ET D-1)
-promoted_model: lgbm-v1 # overwritten by out/archil/comparison.json "champion" when that file exists
+promoted_model: lgbm-v1 # set by hand after the model comparison; replay never reads comparison.json (hindsight)
 
 tiers:
   0: {name: Observe,   limit_mw: 0,  hours_per_day: 0}
@@ -21,7 +21,7 @@ breach:               # a breach day: too few hours inside the 80% range, or the
 
 checks:               # run in this order; first failure decides
   stale_data_max_age_hours: 30         # placeholder
-  # event level = max(closure_da for day D, closure_rt for day D-1); headline = headcount-weighted mean of zones
+  # event level = max(closure_da for day D, closure_rt for day D-1); headline = mean of zones, weighted by headcount once events/institutions.json exists
   event_regime: {headline_min: 30, any_zone_min: 50, tier_step_down: 1}
   escalate_if_over_limit_factor: 3.0   # over the limit: resize; over 3x the limit: escalate
   daily_loss_stop_usd: 5000            # placeholder
@@ -34,6 +34,6 @@ sizing:               # d = q50 - pjm_forecast; s = (q90 - q10) / 2.56; trade on
   max_mw: 100
 
 replay:
-  warmup_start: 2026-01-02
+  warmup_start: 2025-12-10   # forecasts start 2025-12-01 (model trained through November); prices, so P&L, start 2026-01-01
 
 approval_timeout_s: 120                # placeholder: request_approval returns REJECT after this

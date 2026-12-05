@@ -3,7 +3,7 @@
 Champion "lgbm-v1": LightGBM quantile regression (q10/q50/q90) on PJM's error (load - pjm_forecast),
 with conformal-style width scaling from a held-out calibration window. Produces ForecastRow.
 
-python -m forecast.champion --data PATH --train-end 2025-12-31 --start 2026-01-02 --end 2026-01-30 \
+python -m forecast.champion --data PATH --train-end 2025-11-30 --start 2025-12-01 --end 2026-01-30 \
     --out out/forecasts_lgbm-v1.parquet
 """
 
@@ -149,13 +149,21 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--start", required=True, type=date.fromisoformat)
     ap.add_argument("--end", required=True, type=date.fromisoformat)
     ap.add_argument("--out", default=f"out/forecasts_{MODEL_ID}.parquet")
+    ap.add_argument("--static", action="store_true", help="skip the daily recalibration of the range")
     a = ap.parse_args(argv)
     feats = build_features(read_hourly(a.data))
     model = fit(feats, a.train_end)
     rows = predict(model, feats, a.start, a.end)
+    note = ""
+    if not a.static:
+        from forecast.recalibrate import recalibrate
+
+        rows, used = recalibrate(rows)
+        lo, hi = zip(*used.values())
+        note = f"; daily recalibration x{min(lo):.2f}..{max(lo):.2f} below, x{min(hi):.2f}..{max(hi):.2f} above"
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     rows_to_frame(rows).to_parquet(a.out, index=False)
-    print(f"{MODEL_ID}: {len(rows)} rows, widths x{model.mult_lo:.2f}/x{model.mult_hi:.2f} -> {a.out}")
+    print(f"{MODEL_ID}: {len(rows)} rows, training widths x{model.mult_lo:.2f}/x{model.mult_hi:.2f}{note} -> {a.out}")
 
 
 if __name__ == "__main__":
