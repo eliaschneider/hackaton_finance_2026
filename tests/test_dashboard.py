@@ -230,8 +230,9 @@ def test_authority_story_on_real_replay(monkeypatch):
     monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
-    assert [t.label for t in at.tabs] == ["Overview", "Desk", "Models", "Approvals", "Walkthrough", "About"]
+    assert [t.label for t in at.tabs] == ["Overview", "Desk", "Models", "Approvals", "Walkthrough", "About", "Sponsor tools"]
     assert any("Seven weeks on one timeline" in m.value for m in at.markdown)
+    assert any("How the sponsor tools are used" in m.value for m in at.markdown)
     earned = [b for b in at.button if b.key == "story-2026-01-20"]
     assert earned and "Authority earned" in earned[0].label
     earned[0].click().run()
