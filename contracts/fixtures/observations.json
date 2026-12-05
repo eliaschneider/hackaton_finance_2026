@@ -1,0 +1,28 @@
+[
+ {
+  "day": "2026-01-27",
+  "zone": "PEPCO",
+  "institution": "PLACEHOLDER school district",
+  "status": "closed",
+  "score": 1.0,
+  "headcount": 160000,
+  "announced_at": "2026-01-26T09:30:00-05:00",
+  "url": "https://example.org/placeholder-not-a-real-source",
+  "quote": "Placeholder fixture row, not a real announcement.",
+  "confidence": 1.0,
+  "source_type": "official"
+ },
+ {
+  "day": "2026-01-27",
+  "zone": "PEPCO",
+  "institution": "PLACEHOLDER government offices",
+  "status": "optional_telework",
+  "score": 0.25,
+  "headcount": 90000,
+  "announced_at": "2026-01-26T17:10:00-05:00",
+  "url": "https://example.org/placeholder-not-a-real-source",
+  "quote": "Placeholder fixture row, not a real announcement.",
+  "confidence": 0.7,
+  "source_type": "local_news"
+ }
+]
