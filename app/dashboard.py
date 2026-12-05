@@ -1270,6 +1270,33 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
                             key="desk-weather")
     if reveal:
         miss_explanation(day)
+    youcom_panel()
+
+
+def youcom_panel() -> None:
+    """Powered by You.com: what the sponsor's API did, counted from committed files (no key, no network)."""
+    from events.youcom_usage import usage
+
+    u = usage()
+    if not u["n_calls"]:
+        return
+    with st.expander(f"Powered by You.com: {u['n_calls']} calls, {u['sources']} cited sources"):
+        v = u["verdicts"]
+        c = st.columns(4)
+        c[0].metric("Closures checked", u["checks"],
+                    f"{v.get('verified', 0)} verified · {v.get('corroborated', 0)} corroborated · "
+                    f"{v.get('unconfirmed', 0)} unconfirmed", delta_color="off")
+        c[1].metric("Forecast misses explained", u["misses"], "You.com Research", delta_color="off")
+        c[2].metric("API calls", u["n_calls"],
+                    f"{u['calls'].get('search', 0)} Search · {u['calls'].get('research', 0)} Research (standard)",
+                    delta_color="off")
+        c[3].metric("Estimated spend", f"${u['spend_usd']:.2f}", "at list price", delta_color="off")
+        st.markdown("- **Search** checks each school and office closure against date-limited results, official "
+                    "domains first; fixed text rules give the verdict, not a language model. Badges are in the "
+                    "Closures view.\n"
+                    "- **Research** explains, with cited sources, why the grid operator's forecast missed on storm "
+                    "days (under the forecast chart).")
+        st.caption("All of this is after the fact: it explains and verifies. The agent and the governor never read it.")
 
 
 main()
