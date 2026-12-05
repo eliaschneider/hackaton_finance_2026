@@ -181,6 +181,15 @@ def approval_card(t: data.Tables, day: date, human: pd.DataFrame) -> None:
         return
     allowed, note = _approvals_allowed()
     st.caption(note)
+    from events.explain import explanation_for  # cached You.com Research answer, if any
+
+    why = explanation_for(day)
+    if why:
+        with st.expander("Why did the forecast miss? (after the fact, You.com Research)"):
+            st.markdown(why["primary_cause"])
+            for e in why["evidence"][:4]:
+                st.markdown(f"- [{e['claim']}]({e['url']})")
+            st.caption(why["label"])
     for o, d in todo:
         with st.container(border=True):
             st.markdown(f"**{data.ACTIONS[o['direction']]}, {int(o['hour']):02d}:00, {o['mw']:.0f} MW** "
