@@ -1,5 +1,7 @@
 """The four contracts between Person A and Person B. Source of truth: do not change without agreeing first.
 
+See TEAM-PLAN.md section 3 for the amendments (TierRow, PnlRow, Settlement, Observation, Order.ratio).
+
 1. ForecastRow       A -> A's agent, B's dashboard
 2. IndexRow          B -> A's governor and model, B's dashboard
 3. Order / Decision  A -> B's approval and dashboard
@@ -10,7 +12,8 @@
 
 Plus two rules:
 - approval.request_approval(order, decision) -> ApprovalResult (APPROVE or REJECT; REJECT on timeout).
-  The dashboard calls it (or answer_now), not replay.
+  Called by the dashboard's approval card (answer_now / start_approval), never by replay: replay does not
+  wait for a human.
 - Replay output: A writes out/replay/{forecasts,orders,decisions,tiers,pnl,settlements}.parquet; B's
   dashboard reads only those files and B's index table.
 
@@ -40,6 +43,7 @@ REASON_CODES = (
     "DAILY_LOSS_STOP", "DRAWDOWN_STOP", "CALIBRATION_BREACH", "INTERNAL_ERROR",
     "HUMAN_APPROVED", "HUMAN_REJECTED",
 )
+APPROVALS_FILE = Path("out/approvals/decisions.jsonl")
 
 
 def _aware(name: str, ts: datetime) -> None:
@@ -219,18 +223,18 @@ class Order(_Record):
     location: str  # e.g. "WESTERN HUB"
     reason: str
     model_id: str
-    ratio: float | None = None  # abs(d)/s: conviction, used by the hours rule and the decision detail
+    ratio: float = 0.0  # |d| / s, the agent's conviction; the governor keeps the highest when hours are limited
 
     def __post_init__(self) -> None:
         _normalise_day(self)
         object.__setattr__(self, "direction", Direction(self.direction))
         if not 0 <= self.hour <= 23:
             raise ValueError("hour must be in 0..23")
-        _finite("mw", self.mw)
+        # mw and ratio may be NaN/inf here on purpose: governor.checks.evaluate blocks such an order
+        # (INTERNAL_ERROR) and is tested with them, so the contract must not refuse to build one.
         if self.mw <= 0:
             raise ValueError("mw must be positive; direction carries the sign")
-        _finite("ratio", self.ratio)
-        if self.ratio is not None and self.ratio < 0:
+        if self.ratio < 0:
             raise ValueError("ratio must be >= 0")
 
 
@@ -238,10 +242,10 @@ class Order(_Record):
 class Decision(_Record):
     """The governor's (or a human's) answer to one Order.
 
-    reason_codes: see REASON_CODES. The first failing check decides, so a governor decision lists one.
+    reason_codes: any of REASON_CODES. The first failing check decides, so a governor decision lists one.
     approver: "governor", or the human ("oasis:<name>" / "dashboard").
-    A human decision for the same order_id comes later and wins: APPROVE + HUMAN_APPROVED, or
-    BLOCK + HUMAN_REJECTED.
+    A human's answer to an ESCALATE is a second Decision for the same order_id: APPROVE with
+    HUMAN_APPROVED, or BLOCK with HUMAN_REJECTED. The dashboard appends it to APPROVALS_FILE.
     RESIZE has 0 < approved_mw <= tier_limit_mw; APPROVE has approved_mw <= tier_limit_mw.
     """
 
@@ -290,9 +294,10 @@ def _unit(name: str, x: float | None) -> None:
 
 @dataclass(frozen=True)
 class TierRow(_Record):
-    """One per delivery day. earned_tier is what the scores earn; tier_in_force is what the governor
-    applies (scores through D-2, lowered by the event regime). limit_mw is the limit in force.
-    coverage_80, skill_vs_pjm and sign_rate are None while the rolling window is still empty."""
+    """One per delivery day. tier_in_force applies to orders FOR `day`; it is set at 11:00 ET on
+    day-1 from scores through day-2 (later outcomes are not known yet). earned_tier is before any
+    event-regime step down. coverage_80, skill_vs_pjm, sign_rate are the rolling-window values used
+    (None while the window is empty)."""
 
     day: date
     earned_tier: int
@@ -319,7 +324,7 @@ class TierRow(_Record):
 
 @dataclass(frozen=True)
 class PnlRow(_Record):
-    """Simulated profit and loss of governor-approved orders only. drawdown is a magnitude (>= 0)."""
+    """Simulated profit and loss per delivery day, FILLED settlements only (USD). drawdown is a magnitude (>= 0)."""
 
     day: date
     pnl_day: float
@@ -336,12 +341,13 @@ class PnlRow(_Record):
 
 class SettlementStatus(str, Enum):
     FILLED = "FILLED"
-    PENDING_HUMAN = "PENDING_HUMAN"  # escalated; settled in advance, applied if a human approves
+    PENDING_HUMAN = "PENDING_HUMAN"  # escalated; pnl is what it earns IF a human approves
 
 
 @dataclass(frozen=True)
 class Settlement(_Record):
-    """Simulated settlement of one order. For PENDING_HUMAN, mw = min(order.mw, limit in force)."""
+    """One per order that is filled or could be. INC pnl = (da - rt) x mw; DEC = (rt - da) x mw.
+    For PENDING_HUMAN, mw = min(order.mw, limit in force)."""
 
     order_id: str
     day: date
@@ -368,9 +374,13 @@ class Settlement(_Record):
 # ---------------------------------------------------------------------------
 
 
+STATUS_SCORES = {"closed": 1.0, "remote": 1.0, "delayed": 0.4, "early_dismissal": 0.3, "optional_telework": 0.25, "open": 0.0}
+SOURCE_CONFIDENCE = {"official": 1.0, "local_news": 0.7, "aggregator": 0.4}
+
+
 @dataclass(frozen=True)
 class Observation(_Record):
-    """What one source said about one institution for one day, and when it said it.
+    """One closure announcement for one institution and day.
 
     events/observations.py extends this with provenance fields (announced_at_exact, needs_check, note).
     """
@@ -392,6 +402,10 @@ class Observation(_Record):
         _aware("announced_at", self.announced_at)
         if self.zone not in ZONES:
             raise ValueError(f"unknown zone {self.zone!r}; expected one of {ZONES}")
+        if self.status not in STATUS_SCORES:
+            raise ValueError(f"unknown status {self.status!r}")
+        if self.source_type not in SOURCE_CONFIDENCE:
+            raise ValueError(f"unknown source_type {self.source_type!r}")
         _unit("score", self.score)
         _unit("confidence", self.confidence)
         if self.headcount < 0:
@@ -428,15 +442,15 @@ class BacktestResult(_Record):
 
 def load_fixture(name: str) -> list:
     """name in {"forecast_rows", "index_rows", "orders", "decisions", "backtest_result",
-    "tier_rows", "pnl_rows", "settlements", "observations"}."""
+    "tiers", "pnl", "settlements", "observations"}."""
     cls = {
         "forecast_rows": ForecastRow,
         "index_rows": IndexRow,
         "orders": Order,
         "decisions": Decision,
         "backtest_result": BacktestResult,
-        "tier_rows": TierRow,
-        "pnl_rows": PnlRow,
+        "tiers": TierRow,
+        "pnl": PnlRow,
         "settlements": Settlement,
         "observations": Observation,
     }[name]

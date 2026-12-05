@@ -7,21 +7,20 @@ gridstatus; weather forecasts via Open-Meteo. Everything is cached as parquet in
 Pull everything once (needs PJM_API_KEY in .env and internet):
     python -m data.loaders --start 2024-10-01 --end 2026-01-31
 Re-pull only some tables (the combined hourly table is always rebuilt from the cached parts):
-    python -m data.loaders --start 2024-10-01 --end 2026-01-31 --refresh weather
+    python -m data.loaders --start 2024-10-01 --end 2026-01-31 --refresh weather_prev2
 
 Every table carries the time each value became known:
     load        actuals; known after the hour (use only lagged in features)
     pjm_fcst    `pjm_published_at` = publish time of the vintage we picked (before 11:00 ET D-1)
     prices      DA known ~13:30 ET D-1; RT known after the hour (settlement only)
-    weather     Open-Meteo Previous Runs API, `temperature_2m_previous_day2`: the forecast issued two
-                days before the day it is for, so it is known at 11:00 ET on D-1. The historical-forecast
-                API stitches the freshest runs together and leaks, so it is not used.
+    weather     Open-Meteo Previous Runs API: the forecast issued 2 days earlier (temperature_2m_previous_day2)
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import time
 import warnings
 from collections.abc import Callable, Iterable
 from pathlib import Path
@@ -44,14 +43,17 @@ CITIES: dict[str, tuple[float, float]] = {
     "columbus": (39.96, -83.00),
     "chicago": (41.88, -87.63),
 }
-OPEN_METEO_PREVIOUS_RUNS = "https://previous-runs-api.open-meteo.com/v1/forecast"
+OPEN_METEO_PREV_RUNS = "https://previous-runs-api.open-meteo.com/v1/forecast"
 WEATHER_VAR = "temperature_2m_previous_day2"
+WEATHER_CHUNK_DAYS = 90
+WEATHER_RETRIES = 3
+WEATHER_SLEEP_S = 0.5
 
-# Part of every cache file name. Bump a tag when the source or the logic of that table changes, so
-# stale files (e.g. the leaky historical-forecast weather) are never returned silently.
-SOURCE_TAGS = {"load": "v1", "pjm_fcst": "v1", "prices": "hub-v2", "weather": "prevruns2-v1"}
-HOURLY_TAG = "v2"
-TABLES = tuple(SOURCE_TAGS)
+# Part of the cache file name for these tables. Bump a tag when the source or the logic of a table
+# changes, so stale files are never returned silently. The weather table is versioned in its name
+# (weather_prev2: the old, leaky historical-forecast files were called `weather`).
+SOURCE_TAGS = {"load": "v1", "pjm_fcst": "v1", "prices": "hub-v2", "hourly": "v2"}
+TABLES = ("load", "pjm_fcst", "prices", "weather_prev2")
 
 # Aggregate rows of hrl_load_metered that would double-count if summed together with the zones.
 AGGREGATE_AREAS = {"RTO", "PJM RTO", "PJM_RTO", "MIDATL", "WEST", "SOUTH"}
@@ -69,8 +71,8 @@ def _ts(d: str | pd.Timestamp) -> pd.Timestamp:
 
 
 def cache_path(name: str, start: str, end: str) -> Path:
-    tag = HOURLY_TAG if name == "hourly" else SOURCE_TAGS.get(name, "v1")
-    return CACHE / f"{name}-{tag}_{pd.Timestamp(start):%Y%m%d}_{pd.Timestamp(end):%Y%m%d}.parquet"
+    tag = f"-{SOURCE_TAGS[name]}" if name in SOURCE_TAGS else ""
+    return CACHE / f"{name}{tag}_{pd.Timestamp(start):%Y%m%d}_{pd.Timestamp(end):%Y%m%d}.parquet"
 
 
 def wants_refresh(refresh: bool | Iterable[str], name: str) -> bool:
@@ -179,10 +181,11 @@ def hub_prices(da: pd.DataFrame, rt: pd.DataFrame, hub: str = HUB, hub_id: int =
     return one(da, "da_lmp").merge(one(rt, "rt_lmp"), on="hour", how="outer").sort_values("hour").reset_index(drop=True)
 
 
-def parse_open_meteo(payload: dict, city: str, var: str = WEATHER_VAR) -> pd.DataFrame:
-    """Open-Meteo hourly JSON (timezone=America/New_York) -> hour, temp_<city>."""
+def parse_open_meteo(payload: dict, city: str, variable: str = WEATHER_VAR) -> pd.DataFrame:
+    """Open-Meteo hourly JSON (timezone=America/New_York) -> hour, temp_<city>. Nulls become NaN."""
     h = payload["hourly"]
-    df = pd.DataFrame({"hour": pd.to_datetime(h["time"]), f"temp_{city}": h[var]})
+    vals = pd.to_numeric(pd.Series(h[variable], dtype="object"), errors="coerce")
+    df = pd.DataFrame({"hour": pd.to_datetime(h["time"]), f"temp_{city}": vals.to_numpy(dtype=float)})
     df["hour"] = df["hour"].dt.tz_localize(TZ, ambiguous="NaT", nonexistent="NaT")
     return df.dropna(subset=["hour"])
 
@@ -216,7 +219,7 @@ def load_pjm_load(start: str, end: str, refresh: bool | Iterable[str] = False) -
 def load_pjm_forecast(start: str, end: str, refresh: bool | Iterable[str] = False) -> pd.DataFrame:
     def fetch() -> pd.DataFrame:
         pjm = _pjm()
-        parts = [pjm.get_load_forecast_historical(s, end=e) for s, e in _months(start, end)]
+        parts = [pjm.get_load_forecast_historical(s, end=e + pd.Timedelta(days=1)) for s, e in _months(start, end)]
         return pick_da_vintage(pd.concat(parts, ignore_index=True))
 
     return cached("pjm_fcst", start, end, fetch, refresh)
@@ -238,30 +241,54 @@ def load_westhub_prices(start: str, end: str, refresh: bool | Iterable[str] = Fa
     return cached("prices", start, end, fetch, refresh)
 
 
+def _get_json(url: str, params: dict) -> dict:
+    import requests
+
+    for attempt in range(WEATHER_RETRIES):
+        try:
+            r = requests.get(url, params=params, timeout=60)
+            r.raise_for_status()
+            return r.json()
+        except requests.HTTPError:
+            if attempt == WEATHER_RETRIES - 1:
+                raise
+            time.sleep(2.0 * (attempt + 1))
+    raise RuntimeError("unreachable")
+
+
+def _chunks(start: str, end: str, days: int = WEATHER_CHUNK_DAYS) -> list[tuple[pd.Timestamp, pd.Timestamp]]:
+    s, e = pd.Timestamp(start), pd.Timestamp(end)
+    out, cur = [], s
+    while cur <= e:
+        nxt = min(cur + pd.Timedelta(days=days - 1), e)
+        out.append((cur, nxt))
+        cur = nxt + pd.Timedelta(days=1)
+    return out
+
+
 def load_weather(start: str, end: str, refresh: bool | Iterable[str] = False) -> pd.DataFrame:
     def fetch() -> pd.DataFrame:
-        import requests
-
         out = None
         for city, (lat, lon) in CITIES.items():
-            r = requests.get(
-                OPEN_METEO_PREVIOUS_RUNS,
-                params={
-                    "latitude": lat, "longitude": lon, "hourly": WEATHER_VAR,
-                    "start_date": pd.Timestamp(start).date().isoformat(),
-                    "end_date": pd.Timestamp(end).date().isoformat(),
-                    "timezone": TZ, "temperature_unit": "fahrenheit",
-                },
-                timeout=60,
-            )
-            r.raise_for_status()
-            df = parse_open_meteo(r.json(), city)
+            parts = []
+            for s, e in _chunks(start, end):
+                payload = _get_json(
+                    OPEN_METEO_PREV_RUNS,
+                    {
+                        "latitude": lat, "longitude": lon, "hourly": WEATHER_VAR,
+                        "start_date": s.date().isoformat(), "end_date": e.date().isoformat(),
+                        "timezone": TZ, "temperature_unit": "fahrenheit",
+                    },
+                )
+                parts.append(parse_open_meteo(payload, city))
+                time.sleep(WEATHER_SLEEP_S)
+            df = pd.concat(parts, ignore_index=True).drop_duplicates("hour")
             out = df if out is None else out.merge(df, on="hour", how="outer")
         assert out is not None
         out["temp_mean"] = out[[f"temp_{c}" for c in CITIES]].mean(axis=1)
         return out.sort_values("hour").reset_index(drop=True)
 
-    return cached("weather", start, end, fetch, refresh)
+    return cached("weather_prev2", start, end, fetch, refresh)
 
 
 def hourly_index(start: str, end: str) -> pd.DatetimeIndex:
@@ -317,11 +344,18 @@ def main() -> None:
     ap.add_argument("--end", default="2026-01-31")
     ap.add_argument("--refresh", nargs="*", metavar="TABLE",
                     help=f"re-pull these tables ({', '.join(TABLES)}); with no name, all of them")
+    ap.add_argument("--only", choices=["weather"], help="pull just one table (weather needs no PJM key)")
     a = ap.parse_args()
     unknown = set(a.refresh or []) - set(TABLES)
     if unknown:
         ap.error(f"unknown table(s) {sorted(unknown)}; choose from {list(TABLES)}")
     refresh: bool | list[str] = False if a.refresh is None else (a.refresh or True)
+    if a.only == "weather":
+        w = load_weather(a.start, a.end, refresh)
+        print(f"{len(w):,} rows, {w['hour'].min()} .. {w['hour'].max()}")
+        print(w.drop(columns="hour").isna().mean().round(4).to_string())
+        print(f"cached in {CACHE}")
+        return
     df = load_all(a.start, a.end, refresh)
     print(f"{len(df):,} hours, {df['hour'].min()} .. {df['hour'].max()}")
     print(nan_report(df))

@@ -91,9 +91,22 @@ def test_price_pull_asks_for_the_hub_only(monkeypatch, tmp_path):
 
 
 def test_parse_open_meteo():
-    p = {"hourly": {"time": ["2026-01-27T00:00", "2026-01-27T01:00"], "temperature_2m_previous_day2": [12.5, 11.0]}}
+    p = {"hourly": {"time": ["2026-01-27T00:00", "2026-01-27T01:00"], "temperature_2m_previous_day2": [12.5, None]}}
     out = L.parse_open_meteo(p, "washington")
     assert list(out.columns) == ["hour", "temp_washington"] and out["hour"].iloc[0] == ts("2026-01-27 00:00")
+    assert out["temp_washington"].iloc[0] == 12.5 and pd.isna(out["temp_washington"].iloc[1])
+
+
+def test_parse_open_meteo_custom_variable():
+    p = {"hourly": {"time": ["2026-01-27T00:00"], "temperature_2m": [3.0]}}
+    assert L.parse_open_meteo(p, "x", "temperature_2m")["temp_x"].iloc[0] == 3.0
+
+
+def test_chunks_cover_range_in_90_day_pieces():
+    c = L._chunks("2025-01-01", "2025-07-01")
+    assert c[0][0] == pd.Timestamp("2025-01-01") and c[-1][1] == pd.Timestamp("2025-07-01")
+    assert all((b - a).days <= 89 for a, b in c)
+    assert all(c[i + 1][0] == c[i][1] + pd.Timedelta(days=1) for i in range(len(c) - 1))
 
 
 def test_months_chunks_inclusive():
@@ -113,15 +126,16 @@ def test_cached_fetches_once(tmp_path, monkeypatch):
 
 def test_cache_key_carries_a_source_tag(tmp_path, monkeypatch):
     monkeypatch.setattr(L, "CACHE", tmp_path)
-    assert "prevruns2" in L.cache_path("weather", "2026-01-01", "2026-01-02").name
-    monkeypatch.setitem(L.SOURCE_TAGS, "weather", "other")
-    assert "other" in L.cache_path("weather", "2026-01-01", "2026-01-02").name
+    assert "hub-v2" in L.cache_path("prices", "2026-01-01", "2026-01-02").name
+    assert L.cache_path("hourly_eia", "2026-01-01", "2026-01-02").name == "hourly_eia_20260101_20260102.parquet"
+    monkeypatch.setitem(L.SOURCE_TAGS, "prices", "other")
+    assert "other" in L.cache_path("prices", "2026-01-01", "2026-01-02").name
 
 
 def test_old_untagged_cache_files_are_not_returned(tmp_path, monkeypatch):
     monkeypatch.setattr(L, "CACHE", tmp_path)
-    pd.DataFrame({"a": [0]}).to_parquet(tmp_path / "weather_20260101_20260102.parquet", index=False)
-    out = L.cached("weather", "2026-01-01", "2026-01-02", lambda: pd.DataFrame({"a": [1]}))
+    pd.DataFrame({"a": [0]}).to_parquet(tmp_path / "prices_20260101_20260102.parquet", index=False)
+    out = L.cached("prices", "2026-01-01", "2026-01-02", lambda: pd.DataFrame({"a": [1]}))
     assert out["a"].tolist() == [1]
 
 
@@ -139,12 +153,12 @@ def test_refresh_only_the_named_table(tmp_path, monkeypatch):
     def pull(name):
         return lambda: calls.append(name) or pd.DataFrame({"a": [1]})
 
-    for name in ("prices", "weather"):
+    for name in ("prices", "weather_prev2"):
         L.cached(name, "2026-01-01", "2026-01-02", pull(name))
     calls.clear()
-    for name in ("prices", "weather"):
-        L.cached(name, "2026-01-01", "2026-01-02", pull(name), refresh=["weather"])
-    assert calls == ["weather"]
+    for name in ("prices", "weather_prev2"):
+        L.cached(name, "2026-01-01", "2026-01-02", pull(name), refresh=["weather_prev2"])
+    assert calls == ["weather_prev2"]
 
 
 def test_hourly_index_has_23_and_25_hour_dst_days():

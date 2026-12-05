@@ -14,8 +14,7 @@ from contracts.schemas import (
 ET = ZoneInfo("America/New_York")
 
 
-@pytest.mark.parametrize("name", ["forecast_rows", "index_rows", "orders", "decisions", "backtest_result",
-                                  "tier_rows", "pnl_rows", "settlements", "observations"])
+@pytest.mark.parametrize("name", ["forecast_rows", "index_rows", "orders", "decisions", "backtest_result", "tiers", "pnl", "settlements", "observations"])
 def test_fixtures_load_and_round_trip(name):
     rows = load_fixture(name)
     assert rows
@@ -98,8 +97,6 @@ def test_timestamp_day_is_normalised_to_date():
 def test_nan_is_rejected():
     nan = float("nan")
     with pytest.raises(ValueError):
-        Order("x", date(2026, 1, 27), 18, "INC", nan, "WESTERN HUB", "r", "m")
-    with pytest.raises(ValueError):
         IndexRow(date(2026, 1, 27), "BGE", nan, 0, 1, 0)
     with pytest.raises(ValueError):
         _forecast(q50=nan)
@@ -123,8 +120,8 @@ def test_decision_verdict_rules():
         _decision("APPROVE", float("nan"))
 
 
-def test_order_ratio_is_optional_but_validated():
-    assert Order("x", date(2026, 1, 27), 18, "INC", 5, "WESTERN HUB", "r", "m").ratio is None
+def test_order_ratio_defaults_to_zero_and_is_validated():
+    assert Order("x", date(2026, 1, 27), 18, "INC", 5, "WESTERN HUB", "r", "m").ratio == 0.0
     with pytest.raises(ValueError):
         Order("x", date(2026, 1, 27), 18, "INC", 5, "WESTERN HUB", "r", "m", ratio=-1)
 
