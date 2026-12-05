@@ -38,7 +38,10 @@ SITE = "/site"
 # Everything the dashboard imports or reads, from the committed tree (git archive HEAD).
 PATHS = ("app", "approval", "contracts", "events", "governor", "replay", "agent", "forecast", "out",
          "policy.yaml")
-PIP_DEPS = "streamlit plotly pandas pyarrow pyyaml python-dotenv numpy requests"
+PIP_DEPS = "streamlit plotly pandas pyarrow pyyaml python-dotenv numpy requests pymongo dnspython"
+# Passed to the Streamlit process environment when set (never written to a file or the bundle):
+# Oasis carries approvals, MongoDB Atlas keeps the permanent approval record.
+FORWARD_ENV = ("APPROVE_PASSWORD", "OASIS_API_KEY", "OASIS_ROOM_ID", "MONGODB_URI", "MONGODB_DB")
 TTL_SECONDS = 24 * 3600  # the hackathon credit window
 LABELS = {"project": "earned-authority-desk", "role": "dashboard"}
 
@@ -113,16 +116,19 @@ def deploy(open_approvals: bool = False) -> str:
             sb = sb.resume()
         print(f"updating sandbox {sb.id} in place (same URL)")
         sb.exec("pkill -f 'streamlit run' || true")
+        _exec(sb, f"pip install -q {PIP_DEPS}")
     with tempfile.TemporaryDirectory() as tmp:
         sb.files.upload_file(bundle(Path(tmp) / "site.tgz"), f"{SITE}/site.tgz")
     _exec(sb, "find . -mindepth 1 -maxdepth 1 ! -name site.tgz ! -name out -exec rm -rf {} + ; "
               "rm -rf out/replay out/index out/archil; tar xzf site.tgz && rm site.tgz")
-    env = {"APPROVE_PASSWORD": password} if password else {}
+    env = {k: os.environ[k] for k in FORWARD_ENV if os.environ.get(k)}
     sb.run(streamlit_cmd(), cwd=SITE, env=env, collect_output=False)
     host = sb.expose_port(PORT)
     ok = public_health(host)
     print(f"{'live' if ok else 'NOT ANSWERING'}: https://{host}")
     print("approvals: " + ("password required" if password else "OPEN to anyone with the link"))
+    print("oasis: " + ("on" if env.get("OASIS_API_KEY") and env.get("OASIS_ROOM_ID") else "off")
+          + " | approval record in MongoDB: " + ("on" if env.get("MONGODB_URI") else "off (sandbox file only)"))
     return host
 
 
