@@ -223,8 +223,16 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Hackathon: never commit data cache, replay output or model weights
-data/cache/
-out/
+data/cache/*
+out/*
+# Exception: the small frozen snapshot the demo replays from (about 1 MB), so both clones show the same numbers
+!data/cache/hourly_eia_20241101_20260131.parquet
+!data/cache/da_hrl_lmps.csv
+!data/cache/rt_hrl_lmps.csv
+!out/replay/
+!out/forecasts_lgbm-v1.parquet
+!out/results_lgbm.json
+!out/results_pjm-band.json
 *.safetensors
 *.bin
 *.ckpt

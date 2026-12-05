@@ -1,0 +1,35 @@
+[
+ {
+  "day": "2026-01-26",
+  "earned_tier": 2,
+  "tier_in_force": 2,
+  "limit_mw": 25.0,
+  "coverage_80": 0.81,
+  "skill_vs_pjm": 0.07,
+  "sign_rate": 0.6,
+  "breach": false,
+  "reason": "Promoted to Tier 2: coverage 81%, skill 7%, no breach in 7 days"
+ },
+ {
+  "day": "2026-01-27",
+  "earned_tier": 2,
+  "tier_in_force": 1,
+  "limit_mw": 5.0,
+  "coverage_80": 0.8,
+  "skill_vs_pjm": 0.06,
+  "sign_rate": 0.58,
+  "breach": false,
+  "reason": "Event regime: closure index 62 in PEPCO lowers the tier one step"
+ },
+ {
+  "day": "2026-01-29",
+  "earned_tier": 1,
+  "tier_in_force": 1,
+  "limit_mw": 5.0,
+  "coverage_80": 0.72,
+  "skill_vs_pjm": 0.02,
+  "sign_rate": 0.5,
+  "breach": true,
+  "reason": "Breach on Jan 27: 38% of hours inside the 80% range; dropped one tier"
+ }
+]
