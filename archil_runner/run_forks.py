@@ -7,13 +7,19 @@ Freeze the data snapshot, run each model's backtest on its own fork of it, colle
     python -m archil_runner.run_forks --probe             # Archil hello-world only
     python -m archil_runner.upload                        # upload step alone (run_forks does it too)
 
+Data: by default the snapshot is read from the Archil disk `ead-snapshot` (archil_runner.fetch
+downloads it and checks its sha256 against the disk's manifest), not from the repo copy.
+`--data PATH` uses a local parquet instead (e.g. to push a new snapshot).
+
 Archil route (archil SDK 0.26; run against the live service on Dec 5, 2026, results identical
-to the local run): upload the parquet and the code to the Archil disk `ead-snapshot` and verify
-the hashes (archil_runner.upload), create one sandbox with that disk mounted read-only at /data,
-copy the files in, install dependencies, pause it. If disk staging fails, the files are sent
-straight to the sandbox as in the first live run (set ARCHIL_REQUIRE_DISK=1 to fail instead). The pause gives the checkpoint that is the frozen snapshot.
-Each model then gets `sandbox.fork()` of that checkpoint, runs the backtest command there, and
-its results.json is downloaded. compare.py turns the results into out/archil/comparison.json.
+to the local run): sync the code bundle to the disk and verify the hashes (archil_runner.upload),
+create one sandbox with that disk mounted read-only at /data, unpack the code, install
+dependencies, check the parquet hash on the disk, stop it. Archil forks a sandbox with a mounted
+disk only when it is stopped; the stop checkpoint is the frozen snapshot. Each model then gets
+`sandbox.fork()` of that checkpoint, inherits the mount, reads the parquet straight from /data,
+and its results.json is downloaded. If disk staging fails, the files are sent straight to the
+sandbox as in the first live run (set ARCHIL_REQUIRE_DISK=1 to fail instead). compare.py turns
+the results into out/archil/comparison.json.
 """
 
 from __future__ import annotations
@@ -205,8 +211,8 @@ class ArchilBackend:
         rec = upload(data, archil=self._archil)
         print(f"upload: disk {rec['disk_id']} {'uploaded' if rec['uploaded'] else 'already current'}, verified")
         sb = self._new_sandbox(mounts=[SandboxMountSpec(disk=rec["disk_id"], path="/data", read_only=True)])
-        self._exec(sb, f"mkdir -p {REMOTE_ROOT}/out {REMOTE_ROOT}/snapshot && cd {REMOTE_ROOT} "
-                       f"&& cp /data/{snapshot_key(data)} snapshot/ && tar xf /data/{BUNDLE_KEY}", cwd="/")
+        # Code is unpacked locally; the parquet stays on the disk and the forks read it from /data.
+        self._exec(sb, f"mkdir -p {REMOTE_ROOT}/out && cd {REMOTE_ROOT} && tar xf /data/{BUNDLE_KEY}", cwd="/")
         return sb, rec["disk_id"]
 
     def _stage_by_upload(self, data: Path):
@@ -229,10 +235,13 @@ class ArchilBackend:
                   file=sys.stderr)
             sb, disk_id, staged = self._stage_by_upload(data), "", "upload"
         self._exec(sb, f"pip install -q {PIP_DEPS}")
-        digest = self._exec(sb, f"sha256sum snapshot/{data.name}").split()[0]
+        digest = self._exec(sb, f"sha256sum {remote_data(staged, data.name)}").split()[0]
         if digest != sha256(data):
             raise RuntimeError("snapshot in the sandbox does not match the local file")
-        self._base = sb = sb.pause()  # pause returns the checkpoint that forks start from
+        # Live Archil refuses to fork a sandbox with a mounted disk unless it is stopped. The stop
+        # checkpoint keeps the local files and pip installs, and every fork inherits the read-only
+        # /data mount (checked live on Dec 5). The upload route has no mount, so pause is enough.
+        self._base = sb = sb.stop() if staged == "disk" else sb.pause()
         return Snapshot(path=str(data), sha256=digest, bytes=data.stat().st_size,
                         checkpoint=sb.checkpoint or "", sandbox_id=sb.id, disk_id=disk_id, staged_from=staged)
 
@@ -241,7 +250,9 @@ class ArchilBackend:
         fork = self._base.fork(name=f"ead-{model}", labels={"project": "earned-authority-desk", "model": model})
         self._live.append(fork)
         run, logs = ForkRun(model, self.name, fork.id, snap.checkpoint, 0.0), []
-        data = f"snapshot/{Path(snap.path).name}"
+        data = remote_data(snap.staged_from, Path(snap.path).name)
+        if snap.staged_from == "disk" and self._exec(fork, f"sha256sum {data}").split()[0] != snap.sha256:
+            raise RuntimeError(f"fork {fork.id}: {data} on the Archil disk does not match the frozen snapshot")
         for window in WINDOWS:
             name = result_name(model, window)
             logs.append(self._exec(fork, shlex.join(backtest_cmd(model, data, f"out/{name}", window))).strip())
@@ -258,6 +269,11 @@ class ArchilBackend:
                 dispose(sb)
             except Exception as e:  # cleanup is best effort; the free plan stops idle sandboxes anyway
                 print(f"warning: could not delete sandbox {sb.id}: {e}", file=sys.stderr)
+
+
+def remote_data(staged_from: str, name: str) -> str:
+    """Where a sandbox reads the parquet: straight off the mounted Archil disk, or the uploaded copy."""
+    return f"/data/snapshot/{name}" if staged_from == "disk" else f"snapshot/{name}"
 
 
 def dispose(sb) -> None:
@@ -311,10 +327,22 @@ def run_all(backend: Backend, data: Path, out_dir: Path, models=MODELS) -> tuple
         backend.close()
 
 
+def resolve_data(choice: str) -> Path:
+    """'archil': the verified copy of the snapshot on the Archil disk (no fallback to the repo file)."""
+    if choice != "archil":
+        return Path(choice)
+    from archil_runner.fetch import fetch
+
+    path = fetch()
+    return path.relative_to(REPO) if path.is_relative_to(REPO) else path
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[2])
     ap.add_argument("--backend", choices=["auto", "archil", "local"], default="auto")
-    ap.add_argument("--data", default=DATA)
+    ap.add_argument("--data", default="archil",
+                    help="'archil' (default): the snapshot on the Archil disk, via archil_runner.fetch; "
+                         f"or a local parquet path, e.g. {DATA}")
     ap.add_argument("--out-dir", default=str(OUT_DIR))
     ap.add_argument("--keep", action="store_true", help="leave the Archil sandboxes for inspection")
     ap.add_argument("--probe", action="store_true", help="Archil hello-world only")
@@ -331,16 +359,18 @@ def main(argv: list[str] | None = None) -> None:
     from archil_runner.compare import write_comparison
 
     out_dir = Path(a.out_dir)
+    data = resolve_data(a.data)
+    print(f"data: {data}")
     backend, note = pick_backend(a.backend, a.keep)
     print(f"backend: {backend.name} ({note})")
     try:
-        snap, runs = run_all(backend, Path(a.data), out_dir)
+        snap, runs = run_all(backend, data, out_dir)
     except Exception as e:
         if a.backend != "auto" or backend.name == "local":
             raise
         print(f"archil run failed ({type(e).__name__}: {e}); running locally instead", file=sys.stderr)
         note = f"archil run failed ({type(e).__name__}: {str(e)[:200]}); ran locally"
-        snap, runs = run_all(LocalBackend(), Path(a.data), out_dir)
+        snap, runs = run_all(LocalBackend(), data, out_dir)
     for r in runs:
         print(f"[{r.backend} fork {r.fork_id}] {r.model}: {r.seconds}s\n{r.log}")
     rec = write_comparison(snap=asdict(snap), runs=[asdict(r) for r in runs], note=note,

@@ -102,6 +102,10 @@ def write_comparison(snap: dict, runs: list[dict], note: str, unverified: list[s
     test = {m: BacktestResult.read(r["results"]["test"]) for m, r in by_model.items()}
     storm = {m: BacktestResult.read(r["results"]["storm"]) for m, r in by_model.items() if "storm" in r["results"]}
     rec = build_record(test, storm, by_model, snap, note, unverified, backend=runs[0]["backend"])
+    try:  # "verified" is kept by hand (what was checked live); a rerun must not wipe it
+        rec["verified"] = json.loads(out.read_text()).get("verified", [])
+    except (OSError, ValueError):
+        pass
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rec, indent=2))
     return rec

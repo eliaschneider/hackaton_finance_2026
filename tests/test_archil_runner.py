@@ -102,6 +102,7 @@ class _Sandbox:
     def __init__(self, root: Path, log: list):
         _Sandbox.count += 1
         self.id, self.root, self.log, self.checkpoint, self.deleted = f"sbx-{_Sandbox.count}", root, log, None, False
+        self.mounted, self.stopped = False, False
         self.files = _Files(self)
         (root / "work").mkdir(parents=True, exist_ok=True)
 
@@ -122,10 +123,21 @@ class _Sandbox:
         self.checkpoint = f"chk-{self.id}"
         return self
 
+    def stop(self):
+        if self.stopped:
+            raise RuntimeError("already stopped")
+        self.checkpoint, self.stopped = f"chk-{self.id}", True
+        return self
+
     def fork(self, name=None, labels=None):
         assert self.checkpoint, "fork of an unpaused sandbox"
+        if self.mounted and not self.stopped:  # live Archil rule, found on Dec 5
+            raise RuntimeError("sandbox has mounted disks; stop the sandbox before forking it")
         child = _Sandbox(self.root.parent / name, self.log)
         shutil.copytree(self.root / "work", child.root / "work", dirs_exist_ok=True)
+        if self.mounted:  # the fork inherits the read-only mount
+            shutil.copytree(self.root / "data", child.root / "data")
+            child.mounted = True
         return child
 
     def delete(self):
@@ -144,6 +156,7 @@ def fake_archil(monkeypatch, tmp_path):
         return sb
 
     mod.create_sandbox = create_sandbox
+    mod._log = log
     monkeypatch.setitem(sys.modules, "archil", mod)
     monkeypatch.setenv("ARCHIL_API_KEY", "test-key")
     return log, made
@@ -254,6 +267,7 @@ def fake_archil_disk(fake_archil, monkeypatch, tmp_path):
             assert m.read_only and m.path == "/data"
             disk = next(d for d in disks.values() if d.id == m.disk)
             shutil.copytree(disk.root, sb.root / "data")
+            sb.mounted = True
         return sb
 
     mod.create_sandbox = create_sandbox
@@ -305,3 +319,30 @@ def test_forks_start_from_the_uploaded_disk(fake_archil_disk, tmp_path, monkeypa
     snap, (run,) = run_forks.run_all(backend, DATA, tmp_path / "out", models=("pjm-band",))
     assert snap.staged_from == "disk" and snap.disk_id == "dsk-ead-snapshot"
     assert BacktestResult.read(run.results["test"]).n_days == 10
+    # the backtest read the parquet straight off the mounted disk, not a copy
+    log = sys.modules["archil"]._log
+    assert any("/data/snapshot/" in c for sid, c in log if sid == run.fork_id and "forecast.backtest" in c)
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="frozen snapshot not on disk")
+def test_fetch_reads_the_snapshot_from_the_archil_disk(fake_archil_disk, tmp_path, monkeypatch):
+    from archil_runner import fetch, upload
+
+    archil = sys.modules["archil"]
+    with pytest.raises(RuntimeError, match="no Archil disk"):
+        fetch.fetch(archil=archil, dest_dir=tmp_path / "cache")
+    upload.upload(DATA, archil=archil, out_dir=tmp_path)
+    got = fetch.fetch(archil=archil, dest_dir=tmp_path / "cache")
+    assert got.parent == tmp_path / "cache" and run_forks.sha256(got) == run_forks.sha256(DATA)
+    # a good local copy is reused: only the manifest is read
+    disk = fake_archil_disk[upload.DISK_NAME]
+    reads = []
+    monkeypatch.setattr(disk, "get_object", lambda k, _g=disk.get_object: reads.append(k) or _g(k))
+    fetch.fetch(archil=archil, dest_dir=tmp_path / "cache")
+    assert reads == [upload.MANIFEST]
+    # a file on the disk that no longer matches its manifest is refused, never used
+    got.unlink()
+    (disk.root / upload.snapshot_key(DATA)).write_bytes(b"not the snapshot")
+    with pytest.raises(RuntimeError, match="does not match"):
+        fetch.fetch(archil=archil, dest_dir=tmp_path / "cache")
+    assert not got.exists()
