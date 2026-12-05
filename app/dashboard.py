@@ -1024,7 +1024,7 @@ def story_cards(t: data.Tables, day: date, log: pd.DataFrame, extra: pd.Series, 
         label = "4 · What happened: simulated profit" + (" (DEMO, made up)" if t.source == "demo" else "")
         if not reveal:
             st.metric(label, "Hidden until reveal")
-            st.markdown("Turn on “Show what happened”")
+            st.markdown("Turn on “Reveal outcome”")
         else:
             traded = c["APPROVE"] + c["RESIZE"]
             st.metric(label, f"{_money(today)} simulated" if traded or today else "$0 traded")
