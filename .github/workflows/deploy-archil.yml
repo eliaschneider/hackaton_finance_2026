@@ -1,0 +1,43 @@
+# Redeploy the hosted dashboard on Archil whenever main changes.
+# `deploy` updates the existing ead-dashboard sandbox in place, so the public URL stays the same.
+# Repository secrets: ARCHIL_API_KEY, APPROVE_PASSWORD (and optionally ARCHIL_REGION).
+name: Deploy dashboard to Archil
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: archil-dashboard
+  cancel-in-progress: false  # let a running deploy finish; the next one picks up the newest main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the Archil SDK
+        run: pip install "archil>=0.26" python-dotenv
+
+      - name: Deploy (update in place, same URL)
+        env:
+          ARCHIL_API_KEY: ${{ secrets.ARCHIL_API_KEY }}
+          ARCHIL_REGION: ${{ secrets.ARCHIL_REGION || 'aws-us-east-1' }}
+          APPROVE_PASSWORD: ${{ secrets.APPROVE_PASSWORD }}
+        run: |
+          test -n "$ARCHIL_API_KEY" || { echo "::error::ARCHIL_API_KEY secret is not set"; exit 1; }
+          test -n "$APPROVE_PASSWORD" || { echo "::error::APPROVE_PASSWORD secret is not set"; exit 1; }
+          python -m archil_runner.host_dashboard deploy | tee deploy.log
+          grep -q "^live:" deploy.log || { echo "::error::dashboard did not answer after deploy"; exit 1; }
+          echo "### Dashboard deployed" >> "$GITHUB_STEP_SUMMARY"
+          grep "^live:" deploy.log >> "$GITHUB_STEP_SUMMARY"
