@@ -146,14 +146,14 @@ def paper_record(r: pd.Series) -> None:
                 f"needs {n_min}: {mark(n >= n_min)}" if n_min is not None else None, delta_color="off")
     if n and win is not None and not pd.isna(win):
         w_min = need.get("paper_win_min")
-        s[1].metric("Profitable share", f"{win:.0%}",
+        s[1].metric("Share that made money", f"{win:.0%}",
                     f"needs {w_min:.0%}: {mark(win >= w_min)}" if w_min is not None else None, delta_color="off")
         p_min = need.get("paper_pnl_min")
         s[2].metric("Simulated profit per MW", f"${pnl:+,.0f}".replace("$+", "+$").replace("$-", "-$"),
                     f"needs above ${p_min:,.0f}: {mark(pnl > p_min)}" if p_min is not None else None,
                     delta_color="off")
     else:
-        s[1].metric("Profitable share", "n/a")
+        s[1].metric("Share that made money", "n/a")
         s[2].metric("Simulated profit per MW", "n/a")
 
 
