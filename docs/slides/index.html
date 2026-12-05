@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earned Authority Desk · slides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root {
+  --navy: #14213D;
+  --ink: #1F2A44;
+  --soft: #4A5568;
+  --paper: #F7F6F2;
+  --paper2: #ECEAE3;
+  --blue: #257DE0;
+  --orange: #E8692A;
+  --mute: #BFD0E6;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+section { padding: 128px; background: var(--paper); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px; }
+section.dark { background: var(--navy); color: var(--paper); }
+section.alt { background: var(--paper2); }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.02; letter-spacing: -2px; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.06; letter-spacing: -1px; color: var(--navy); }
+section.dark h2 { color: var(--paper); }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.15; color: var(--navy); }
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+.eyebrow { font-size: 28px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); }
+section.dark .eyebrow { color: #7FB3F0; }
+.lede { font-size: 40px; line-height: 1.35; color: var(--soft); }
+section.dark .lede { color: var(--mute); }
+.small { font-size: 26px; color: var(--soft); }
+section.dark .small { color: var(--mute); }
+.row { display: flex; gap: 32px; }
+.card { flex: 1; background: #FFFFFF; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 2px 12px rgba(20,33,61,0.08); }
+section.alt .card { background: var(--paper); }
+.card .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; color: var(--blue); line-height: 1; }
+.card .num.orange { color: var(--orange); }
+.card .label { font-size: 28px; color: var(--soft); line-height: 1.35; }
+.step { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700; color: var(--blue); }
+.pill { display: inline-block; padding: 8px 20px; border-radius: 999px; font-size: 24px; font-weight: 600; background: #E3EEFB; color: var(--navy); }
+.quote { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 600; line-height: 1.15; color: var(--paper); }
+table { font-size: 30px; color: var(--ink); width: 100%; }
+.flowbox { background: #FFFFFF; border-radius: 16px; padding: 22px 26px; box-shadow: 0 2px 10px rgba(20,33,61,0.08); display: flex; flex-direction: column; gap: 6px; }
+.flowbox h3 { font-size: 30px; }
+.flowbox p { font-size: 24px; line-height: 1.3; color: var(--soft); }
+.flowbox.key { background: var(--navy); }
+.flowbox.key h3 { color: var(--paper); }
+.flowbox.key p { color: var(--mute); }
+.flowbox.human { background: #FDF0E8; }
+.flowbox.human h3 { color: #8A3A12; }
+.flowbox.store { background: #E8F2EC; }
+.flowbox.store h3 { color: #1E5A3A; }
+.flowbox .tag { align-self: flex-start; font-size: 24px; font-weight: 600; padding: 4px 14px; border-radius: 999px; margin-top: 4px; }
+.flowbox .t-archil { background: #DCE8FA; color: #1D4F9E; }
+.flowbox .t-mongo { background: #D9F0E1; color: #1E5A3A; }
+.flowbox .t-oasis { background: #FBE3D4; color: #8A3A12; }
+.flowbox .t-you { background: #ECE3FA; color: #5B2E9E; }
+.flowbox .t-ours { background: #E4E6EA; color: #2F3A4D; }
+.flowbox.key .t-ours { background: #2E3E63; color: #E4E9F2; }
+.strip { display: flex; gap: 16px; align-items: center; background: var(--navy); border-radius: 16px; padding: 16px 26px; }
+.strip p { font-size: 24px; color: var(--mute); }
+.strip .tag { font-size: 24px; font-weight: 600; padding: 4px 14px; border-radius: 999px; }
+.strip .t-archil { background: #DCE8FA; color: #1D4F9E; }
+.strip .t-coder { background: #E4E6EA; color: #2F3A4D; }
+.sys { flex: 1; background: #FFFFFF; border-radius: 16px; padding: 26px 30px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 10px rgba(20,33,61,0.08); border-top: 10px solid #7A8699; }
+.sys h3 { font-size: 34px; }
+.sys p { font-size: 24px; line-height: 1.35; color: var(--soft); }
+.sys.archil { border-top-color: #2F6FD6; }
+.sys.mongo { border-top-color: #2E8B57; }
+.sys.oasis { border-top-color: #E8692A; }
+.sys.you { border-top-color: #7B4FC9; }
+.sys.coder { border-top-color: #4A5568; }
+.core { background: var(--navy); border-radius: 18px; padding: 28px 36px; display: flex; flex-direction: column; gap: 8px; }
+.core h3 { color: var(--paper); font-size: 40px; }
+.core p { color: var(--mute); font-size: 26px; }
+/* Intro slides (cover, problem), from the team's intro deck; scoped to section.intro so they keep their own look */
+section.intro { padding:128px; background:#FBFBF8; color:#14213D; gap:0; }
+section.intro.dark { background:#14213D; color:#FBFBF8; }
+section.intro .eyebrow { font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#C8374A; margin-bottom:20px; }
+section.intro.dark .eyebrow { color:#F2A65A; }
+section.intro .title { font-size:120px; font-weight:700; line-height:1.05; letter-spacing:0; }
+section.intro .sub { font-size:40px; line-height:1.35; color:#C9D3E6; margin-top:40px; width:1300px; }
+section.intro .meta { font-size:24px; color:#9FB0CF; }
+section.intro .spacer { flex:1; }
+section.intro .head { font-size:56px; font-weight:700; line-height:1.12; color:#14213D; letter-spacing:0; }
+section.intro .row { display:flex; flex-direction:row; gap:48px; margin-top:30px; }
+section.intro .col { display:flex; flex-direction:column; }
+section.intro .facts { width:760px; gap:26px; }
+section.intro .fact { display:flex; flex-direction:row; gap:28px; align-items:baseline; }
+section.intro .fact .num { font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; font-weight:700; color:#1F5FBF; width:250px; line-height:1.1; }
+section.intro .fact .txt { font-size:28px; line-height:1.35; color:#3D4A63; width:480px; }
+section.intro .istrip { margin-top:22px; background:#14213D; border-radius:16px; padding:22px 36px; display:flex; flex-direction:row; gap:40px; align-items:center; }
+section.intro .istrip .big { font-family:'Space Grotesk', Arial, sans-serif; font-size:44px; font-weight:700; color:#F2A65A; width:330px; }
+section.intro .istrip .say { font-size:28px; line-height:1.35; color:#FBFBF8; width:1180px; }
+section.intro .map { position:relative; width:856px; height:400px; display:flex; flex-direction:row; gap:40px; align-items:center; }
+section.intro .hubdot { position:absolute; left:244px; top:184px; width:30px; height:30px; border:4px solid #FBFBF8; }
+section.intro .maplabel { width:400px; gap:12px; }
+section.intro .hubname { font-size:32px; font-weight:600; color:#C8374A; }
+section.intro .hubtxt { font-size:26px; line-height:1.4; color:#3D4A63; }
+section.intro .cards { display:flex; flex-direction:row; gap:32px; margin-top:44px; }
+section.intro .card { flex:1; background:#FFFFFF; border:2px solid #D9DEE8; border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px; box-shadow:none; }
+section.intro .card .step { font-family:'Inter', Arial, sans-serif; font-size:24px; font-weight:600; color:#C8374A; }
+section.intro .card .ct { font-size:36px; font-weight:700; line-height:1.15; color:#14213D; }
+section.intro .card .cb { font-size:26px; line-height:1.4; color:#3D4A63; }
+section.intro .nums { display:flex; flex-direction:row; gap:32px; margin-top:32px; }
+section.intro .stat { flex:1; display:flex; flex-direction:column; gap:8px; border-top:4px solid #14213D; padding-top:20px; }
+section.intro .stat .sv { font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; font-weight:700; color:#1F5FBF; }
+section.intro .stat .sl { font-size:24px; line-height:1.35; color:#3D4A63; }
+section.intro .formula { margin-top:32px; font-size:30px; line-height:1.4; color:#14213D; background:#EEF2F8; border-radius:12px; padding:24px 32px; }
+section.intro .source { font-size:24px; color:#6B7890; margin-top:24px; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--soft); }
+section.dark .foot { color: var(--mute); }
+.rise { animation: rise 600ms ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+
+html, body { margin: 0; padding: 0; background: #2B2F36; }
+.deck { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0; }
+.frame { width: calc(1920px * var(--k)); height: calc(1080px * var(--k)); overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.35); }
+.frame > section { width: 1920px; height: 1080px; position: relative; overflow: hidden; transform: scale(var(--k)); transform-origin: 0 0; }
+.xs { display: inline-block; flex: none; }
+.xs-arrow-right { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+.xs-arrow-up { clip-path: polygon(30% 100%, 30% 40%, 0 40%, 50% 0, 100% 40%, 70% 40%, 70% 100%); }
+.xs-ellipse { border-radius: 50%; box-sizing: border-box; }
+:root { --k: 0.5; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: none; } .deck { padding: 0; gap: 0; display: block; }
+  .frame { --k: 1; box-shadow: none; page-break-after: always; break-after: page; }
+}
+
+</style></head>
+<body><div class="deck">
+<div class="frame">
+<section id="cover" class="intro dark">
+<p class="eyebrow">Agentic Finance Hack · Markets and trading</p>
+<h1 class="title">Earned Authority Desk</h1>
+<p class="sub">A trading agent that has to earn its trading limit, tested on the PJM electricity market.</p>
+<div class="spacer"></div>
+<p class="meta">New York · December 5, 2026 · All trades simulated · Elia &amp; Yuri</p>
+</section>
+</div>
+<div class="frame">
+<section id="problem" class="intro">
+<p class="eyebrow">The problem</p>
+<h2 class="head">One wrong demand forecast moves the price of power for 67 million people</h2>
+<div class="row">
+<div class="col facts">
+<div class="fact"><p class="num">13 + DC</p><p class="txt">states on the PJM grid, about a fifth of the U.S. population.</p></div>
+<div class="fact"><p class="num">2 prices</p><p class="txt">set at Western Hub for every hour: day-ahead, from the forecast, and real-time, from what happened.</p></div>
+<div class="fact"><p class="num">10 GW</p><p class="txt">forecast miss on January 27: PJM expected 147 GW, demand peaked at 137.</p></div>
+</div>
+<div class="map">
+<img src="img/pjm-map.png" alt="Map of the eastern United States with the PJM territory highlighted, from Illinois to New Jersey and south to North Carolina" width="400" height="400" style="object-fit:contain">
+<span class="xs xs-ellipse hubdot" style="background:#C8374A"></span>
+<div class="col maplabel">
+<p class="hubname">Western Hub</p>
+<p class="hubtxt">PJM’s benchmark price point, marked in red. Position approximate.</p>
+</div>
+</div>
+</div>
+<div class="istrip">
+<p class="big">$890 vs $422</p>
+<p class="say">Western Hub, January 27, dollars per MWh on-peak: day-ahead against real-time. PJM said closures contributed to the miss. The weather forecast cannot see a closed school or office.</p>
+</div>
+</section>
+</div>
+<div class="frame">
+<section id="forecast" class="intro">
+<p class="eyebrow">What the agent does · 1</p>
+<h2 class="head">It forecasts tomorrow’s demand, and says how sure it is</h2>
+<div class="cards">
+<div class="card"><p class="step">Inputs</p><h3 class="ct">Only what was known the morning before</h3><p class="cb">Hourly demand, PJM’s own 9:45 AM forecast, and temperature forecasts issued two days ahead.</p></div>
+<div class="card"><p class="step">Forecast</p><h3 class="ct">A median with an 80% range, per hour</h3><p class="cb">A gradient-boosted model, recalibrated daily. The median is averaged equally with PJM’s forecast.</p></div>
+<div class="card"><p class="step">Proposal</p><h3 class="ct">A trade only when it disagrees with PJM</h3><p class="cb">If the gap is wider than its own uncertainty, it proposes a trade at Western Hub. It does not know its limit.</p></div>
+</div>
+<div class="nums">
+<div class="stat"><p class="sv">2.42% vs 2.44%</p><p class="sl">average error, agent against PJM over 44 days: about level, not better</p></div>
+<div class="stat"><p class="sv">71%</p><p class="sl">of hours inside its 80% range: the range is too narrow</p></div>
+<div class="stat"><p class="sv">10:45 AM</p><p class="sl">the day before delivery: every forecast is made by then, with no hindsight</p></div>
+</div>
+</section>
+</div>
+<div class="frame">
+<section id="index" class="intro">
+<p class="eyebrow">What the agent does · 2</p>
+<h2 class="head">The Events Index adds what the weather forecast cannot see</h2>
+<div class="cards">
+<div class="card"><p class="step">1 · Collect</p><h3 class="ct">Closure announcements</h3><p class="cb">Schools, governments and offices, each with its source link and the time it was announced.</p></div>
+<div class="card"><p class="step">2 · Verify</p><h3 class="ct">Checked against a cited source</h3><p class="cb">You.com search confirms each announcement. 41 closure checks in the replay.</p></div>
+<div class="card"><p class="step">3 · Store</p><h3 class="ct">One record per observation</h3><p class="cb">MongoDB Atlas keeps every observation with the time it became known.</p></div>
+<div class="card"><p class="step">4 · Score</p><h3 class="ct">0 to 100 per zone, per day</h3><p class="cb">The share of people at tracked institutions that are closed, across 8 PJM zones.</p></div>
+</div>
+<p class="formula"><b>Used the morning before:</b> only closures announced by 11:00 AM count. When a zone reaches 50, the governor cuts the agent’s limit one step and sends orders to a person. On January 27 one zone read 100.</p>
+<p class="source">First event type: school and office closures. Headcounts are rough public figures, not verified.</p>
+</section>
+</div>
+<div class="frame">
+<section id="dataflow" style="gap:30px;">
+<p class="eyebrow">Data flow · every day, before 11 AM</p>
+<h2>From data to a governed trade</h2>
+<div style="display:flex; align-items:center; gap:14px;">
+<div class="flowbox" style="flex:1;"><h3>Market data</h3><p>PJM load and PJM’s forecast, prices, weather as issued</p></div>
+<span class="xs xs-arrow-right" style="width:44px; height:24px; background:#7A8699;"></span>
+<div class="flowbox" style="flex:1;"><h3>Forecast</h3><p>A range for tomorrow, from data known by 11 AM</p></div>
+<span class="xs xs-arrow-right" style="width:44px; height:24px; background:#7A8699;"></span>
+<div class="flowbox" style="flex:1;"><h3>Agent</h3><p>Trades when it disagrees with PJM</p></div>
+<span class="xs xs-arrow-right" style="width:44px; height:24px; background:#7A8699;"></span>
+<div class="flowbox key" style="flex:1.1;"><h3>Governor</h3><p>Tier limit from the record; rules, not a model</p></div>
+<span class="xs xs-arrow-right" style="width:44px; height:24px; background:#7A8699;"></span>
+<div class="flowbox store" style="flex:1;"><h3>Trade</h3><p>Allowed, cut to the limit, or blocked</p></div>
+</div>
+<div style="display:flex; align-items:center; gap:14px;">
+<div class="flowbox" style="flex:1;"><h3>Closures</h3><p>Dated school, office and government announcements</p></div>
+<span class="xs xs-arrow-right" style="width:44px; height:24px; background:#7A8699;"></span>
+<div class="flowbox" style="flex:1;"><h3>Grid Events Index</h3><p>0–100 per zone; high = unusual day, less authority</p></div>
+<span class="xs xs-arrow-right" style="width:44px; height:24px; background:#7A8699;"></span>
+<div class="flowbox key" style="flex:1;"><h3>Escalate</h3><p>Too big, or an unusual day</p></div>
+<span class="xs xs-arrow-right" style="width:44px; height:24px; background:#7A8699;"></span>
+<div class="flowbox human" style="flex:1.1;"><h3>A person decides</h3><p>Approve or reject; no answer means reject</p></div>
+<span class="xs xs-arrow-right" style="width:44px; height:24px; background:#7A8699;"></span>
+<div class="flowbox store" style="flex:1;"><h3>Record</h3><p>Every step kept, tamper-evident</p></div>
+</div>
+<p class="small">Next day: the outcome is scored, and the 14-day record raises or cuts the limit. All trades are simulated; nothing is sent to PJM.</p>
+</section>
+</div>
+<div class="frame">
+<section id="system" class="alt" style="gap:20px;">
+<p class="eyebrow">System design</p>
+<h2 style="font-size:60px;">What runs where</h2>
+<div style="display:flex; align-items:stretch; gap:0; margin-top:8px;">
+<div class="flowbox" style="flex:1;"><h3>Market data</h3><p>PJM forecast and prices, demand, weather as issued</p></div>
+<div style="width:44px; display:flex; align-items:center; justify-content:center;"><span class="xs xs-arrow-right" style="width:32px; height:20px; background:#7A8699;"></span></div>
+<div class="flowbox" style="flex:1;"><h3>Agent</h3><p>Forecast range; trades on disagreement</p></div>
+<div style="width:44px; display:flex; align-items:center; justify-content:center;"><span class="xs xs-arrow-right" style="width:32px; height:20px; background:#7A8699;"></span></div>
+<div class="flowbox key" style="flex:1;"><h3>Governor</h3><p>Tier, events, stops. Rules, not a model</p></div>
+<div style="width:44px; display:flex; align-items:center; justify-content:center;"><span class="xs xs-arrow-right" style="width:32px; height:20px; background:#7A8699;"></span></div>
+<div class="flowbox" style="flex:1;"><h3>Settlement</h3><p>Simulated on historical prices</p></div>
+<div style="width:44px; display:flex; align-items:center; justify-content:center;"><span class="xs xs-arrow-right" style="width:32px; height:20px; background:#7A8699;"></span></div>
+<div class="flowbox" style="flex:1;"><div style="display:flex; align-items:center; gap:12px;"><img src="img/archil.png" alt="Archil logo" style="width:40px; height:40px; object-fit:contain; border-radius:8px;"><h3>Dashboard</h3></div><p>Live, hosted on Archil</p></div>
+</div>
+<div style="display:flex; gap:0;">
+<div style="flex:1;"></div><div style="width:44px;"></div>
+<div style="flex:1; display:flex; justify-content:center;"><span class="xs xs-arrow-up" style="width:22px; height:40px; background:#7A8699;"></span></div><div style="width:44px;"></div>
+<div style="flex:1; display:flex; justify-content:center;"><span class="xs xs-arrow-up" style="width:22px; height:40px; background:#7A8699;"></span></div><div style="width:44px;"></div>
+<div style="flex:1; display:flex; justify-content:center;"><span class="xs xs-arrow-up" style="width:22px; height:40px; background:#7A8699;"></span></div><div style="width:44px;"></div>
+<div style="flex:1; display:flex; justify-content:center;"><span class="xs xs-arrow-up" style="width:22px; height:40px; background:#7A8699;"></span></div>
+</div>
+<div style="display:flex; align-items:stretch; gap:0;">
+<div class="flowbox" style="flex:1;"><div style="display:flex; align-items:center; gap:12px;"><img src="img/coder.png" alt="Coder logo" style="width:40px; height:40px; object-fit:contain; border-radius:8px;"><h3>Built in</h3></div><p>Coder workspace, with Claude Code</p></div>
+<div style="width:44px;"></div>
+<div class="flowbox" style="flex:1;"><div style="display:flex; align-items:center; gap:12px;"><img src="img/archil.png" alt="Archil logo" style="width:40px; height:40px; object-fit:contain; border-radius:8px;"><h3>Model gate</h3></div><p>One fork per model, same frozen data</p></div>
+<div style="width:44px;"></div>
+<div class="flowbox store" style="flex:1;"><div style="display:flex; align-items:center; gap:10px;"><img src="img/mongodb.png" alt="MongoDB logo" style="width:40px; height:40px; object-fit:contain; border-radius:20px;"><img src="img/you.png" alt="You.com logo" style="width:40px; height:40px; object-fit:contain; border-radius:8px;"><h3>Events Index</h3></div><p>Closures checked with You.com, stored in MongoDB</p></div>
+<div style="width:44px;"></div>
+<div class="flowbox human" style="flex:1;"><div style="display:flex; align-items:center; gap:12px;"><img src="img/oasis.png" alt="Oasis logo" style="width:40px; height:40px; object-fit:contain; border-radius:8px;"><h3>Human approval</h3></div><p>Escalations decided in an Oasis room</p></div>
+<div style="width:44px;"></div>
+<div class="flowbox store" style="flex:1;"><div style="display:flex; align-items:center; gap:12px;"><img src="img/mongodb.png" alt="MongoDB logo" style="width:40px; height:40px; object-fit:contain; border-radius:20px;"><h3>Approval record</h3></div><p>Hash-chained, reviewed in the app</p></div>
+</div>
+<p class="small">No language model decides whether a trade is allowed. All trades simulated; nothing is sent to PJM.</p>
+</section>
+</div>
+</div>
+<script>function fit(){document.documentElement.style.setProperty('--k', Math.min(1, (window.innerWidth - 48) / 1920));}fit();addEventListener('resize', fit);</script>
+</body></html>
