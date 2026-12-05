@@ -114,11 +114,12 @@ Never cut: governor, tiers, forecast chart, status strip, decisions with one hum
 - **Closure timing.** If few closures were announced before 11:00 AM the day before, `closure_da` stays low on January 26 and 27 and acceptance criterion 4 is met only by the morning version. Fix 10 keeps the event regime working. State which version each number is.
 - **Unverified, from memory:** the field names of PJM's `load_frcstd_hist` feed, and that `data/loaders.py` loses the last day of each month in the forecast pull (`end=e` where the load pull uses `e + 1 day`). Check the missing-value shares the loader prints.
 
-## 9. Status at 12:10 PM (Person A)
+## 9. Status at 2:00 PM (Person A)
 
-- **Data source changed.** No PJM API key was available. Load and PJM's day-ahead forecast come from EIA's bulk files (`data/eia.py`), prices from two manual Data Miner exports. EIA gives no publish time (assumed before 11:00 AM the day before) and its forecast series sits about 1.4 GW below its demand series, which `data/eia.py` removes without leakage. Both need a line on the About tab.
-- **Built and tested (78 tests):** contracts amendments, governor, tiers, forecast models with daily recalibration, scoring, backtest command, order sizing, settlement, replay.
-- **Real replay output is committed** in `out/replay/` (six tables, rows are `Record.to_dict()`; read with `replay.run.read_table(path, cls)`). The dashboard can use it now instead of fixtures.
-- **Result:** the agent sits at Tier 0 until January 26, reaches Tier 2 on January 27, loses about $96,500 simulated on January 27 and 28, and is back at Tier 0 by January 30. No resize falls inside January 23 to 30 yet.
-- **Waiting on B:** `out/index/index.parquet` (IndexRow) and `events/institutions.json` (zone, institution, headcount). Replay picks both up automatically and the event regime starts to act.
-- **Backtest command for Archil:** `python -m forecast.backtest --model lgbm|pjm-band --data data/cache/hourly_eia_20241101_20260131.parquet --out results.json --train-end 2025-11-30 --end 2026-01-22`. Keep `--end` before the demo week so the comparison is not hindsight.
+- **Data.** No PJM API key was available. Demand comes from EIA's bulk files (`data/eia.py`); prices, PJM's own forecast history (`load_frcstd_hist`, area `RTO`) and the emergency-procedure postings are manual Data Miner exports committed under `data/cache/`. The benchmark is PJM's real forecast (latest run before 11:00 AM the day before), not EIA's forecast series.
+- **Built and tested (340 tests):** governor, tiers with a paper-trading record, forecast with daily recalibration and an equal-weight blend with PJM's forecast, scoring, backtest, sizing, settlement with a $3 per MWh cost, replay, storm-pattern analysis.
+- **Replay output is committed** in `out/replay/`. Tier 0 until January 19; Tier 1 earned January 20; closures cut the tier to 0 on January 24, 26 and 27; two range breaches take it back to Tier 0 by January 30. 60 orders: 48 blocked, 8 allowed in full, 4 cut to the limit, none escalated. Simulated total $4,262 on 12 filled orders.
+- **One setting changed after the first replay:** `sizing.mw_per_sigma` from 10 to 3.5, so the smallest orders fit under the 5 MW Tier 1 limit. Tier rules and thresholds are unchanged and the tier path is the same. Stated in `docs/about.md`, `docs/walkthrough.md` and `README.md`.
+- **Dashboard additions by Person A (in `app/`, agreed with Yuri):** authority timeline, paper record against the next tier's thresholds, story buttons and "Next demo stop", Walkthrough and About tabs, an example human-approval request (labelled, not logged or counted), and a sentence saying whether the agent made or lost money.
+- **Documents:** `docs/about.md`, `docs/walkthrough.md`, `docs/workflow.md`, `docs/storm-pattern.md`.
+- **Open:** the hosted copy on Archil needs redeploying from current main; offline run-through at 3:00 PM; freeze at 3:30 PM; video and submission.
