@@ -31,13 +31,19 @@ Order: **upload, then probe, then the fork run.** We have 24 hours of unlimited 
    cp out/archil/comparison.json /tmp/comparison.local.json     # keep the current record
    ARCHIL_REQUIRE_DISK=1 python -m archil_runner.run_forks --backend archil --keep
    ```
-   The snapshot sandbox mounts the disk read-only at `/data`, copies the files in, checks the sha256, installs dependencies and pauses: that checkpoint is the frozen snapshot. Each model gets its own fork of it. The run re-checks the upload first (nothing is sent if the disk is current). `--keep` leaves the snapshot and the two forks in the Archil console for the video.
-5. Check the record:
+   The data is read from the Archil disk, not the repo: `--data archil` is the default, and `archil_runner.fetch` downloads the parquet from `ead-snapshot` and checks its sha256 against the disk's manifest (it prints `data: data/cache/archil/...`). Pass `--data PATH` only to push a new snapshot.
+   The snapshot sandbox mounts the disk read-only at `/data`, unpacks the code, checks the parquet's sha256 on the disk, installs dependencies and stops: that checkpoint is the frozen snapshot (live Archil refuses to fork a sandbox with a mounted disk unless it is stopped). Each fork inherits the read-only mount and reads the parquet straight off the Archil disk after re-checking its sha256. Verified live on Dec 5. Each model gets its own fork of it. The run re-checks the upload first (nothing is sent if the disk is current). `--keep` leaves the snapshot and the two forks in the Archil console for the video; dispose of the `ead-snapshot` sandbox before the next run (names must be unique).
+5. **Other tools on the Archil copy** (forecast and replay take a path; fetch prints it):
+   ```bash
+   python -m forecast.champion --data "$(python -m archil_runner.fetch)" --train-end 2025-11-30 --start 2025-12-01 --end 2026-01-30
+   python -m replay.run --data "$(python -m archil_runner.fetch)"
+   ```
+6. Check the record:
    ```bash
    python -c "import json;c=json.load(open('out/archil/comparison.json'));s=c['snapshot'];print(c['backend'],s['disk_id'],s['staged_from'],s['sandbox_id'],[m['fork_id'] for m in c['models']],c['verdict']['status'])"
    ```
    Expect `archil dsk-... disk <sandbox id> ['<fork>', '<fork>'] champion kept`. The numbers should match the local run (same data, same code).
-6. Commit on a branch and open a PR: `git checkout -b b/archil-real && git add out/archil && git commit -m "Archil: upload and fork run" && git push -u origin b/archil-real`. Then update the Archil row in README.
+7. Commit on a branch and open a PR: `git checkout -b b/archil-real && git add out/archil && git commit -m "Archil: upload and fork run" && git push -u origin b/archil-real`. Then update the Archil row in README.
 
 ## Capture on video (about 20 s)
 

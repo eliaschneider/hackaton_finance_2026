@@ -12,8 +12,9 @@ The disk is the store of record for what the forks read. It holds:
 
 Upload is idempotent: when the manifest on the disk already has the same hashes, nothing is sent.
 Verification reads back object sizes and the manifest (no compute). run_forks mounts this disk
-read-only in the snapshot sandbox, copies the files in, checks the hashes, then pauses the
-sandbox: that checkpoint is what every fork starts from. Writes `out/archil/upload.json`.
+read-only in the snapshot sandbox, unpacks the code, checks the parquet hash, then stops the
+sandbox (Archil forks a sandbox with a mounted disk only when stopped): that checkpoint is what
+every fork starts from, and each fork inherits the mount and reads the parquet from /data. Writes `out/archil/upload.json`.
 
 Archil SDK 0.26 calls used: list_disks(name=), create_disk(name=).disk, disk.put_object,
 disk.head_object, disk.get_object, disk.exec. Checkpoints of the disk itself have no SDK call

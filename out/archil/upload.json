@@ -1,0 +1,24 @@
+{
+  "disk_id": "dsk-000000000026cce5",
+  "disk_name": "ead-snapshot",
+  "created": false,
+  "uploaded": false,
+  "exec_checked": false,
+  "data_key": "snapshot/hourly_eia_20241101_20260131.parquet",
+  "bundle_key": "code/bundle.tgz",
+  "manifest": {
+    "files": {
+      "snapshot/hourly_eia_20241101_20260131.parquet": {
+        "sha256": "eee7911785a762baa878f9d96455488428cca1edb06421c79fd60e038631feea",
+        "bytes": 529762
+      },
+      "code/bundle.tgz": {
+        "sha256": "cdafd4e4f5718387cb8ed04de2c3919116138b75d5d5ea1a2ce1edc427e5e815",
+        "bytes": 92160
+      }
+    },
+    "data_sha256": "eee7911785a762baa878f9d96455488428cca1edb06421c79fd60e038631feea",
+    "git_commit": "e40552a50c364bd5789c69ed3c483ffcd7b69c33",
+    "uploaded_at": "2026-12-05T18:49:20+00:00"
+  }
+}

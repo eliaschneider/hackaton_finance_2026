@@ -1,13 +1,15 @@
 {
-  "created_at": "2026-12-05T17:52:19+00:00",
+  "created_at": "2026-12-05T18:59:52+00:00",
   "backend": "archil",
   "note": "archil",
   "snapshot": {
-    "path": "data/cache/hourly_eia_20241101_20260131.parquet",
+    "path": "data/cache/archil/hourly_eia_20241101_20260131.parquet",
     "sha256": "eee7911785a762baa878f9d96455488428cca1edb06421c79fd60e038631feea",
     "bytes": 529762,
-    "checkpoint": "sandbox-01a24755-4523-70c1-87a1-318c7df309ce-epoch-1",
-    "sandbox_id": "01a24755-4523-70c1-87a1-318c7df309ce"
+    "checkpoint": "sandbox-01a24793-1038-708d-b374-bba68ab2242d-epoch-1",
+    "sandbox_id": "01a24793-1038-708d-b374-bba68ab2242d",
+    "disk_id": "dsk-000000000026cce5",
+    "staged_from": "disk"
   },
   "results": [
     {
@@ -34,9 +36,9 @@
       "model": "lgbm",
       "model_id": "lgbm-v1",
       "role": "champion",
-      "fork_id": "01a24755-890e-7acb-8788-76d993257708",
-      "checkpoint": "sandbox-01a24755-4523-70c1-87a1-318c7df309ce-epoch-1",
-      "seconds": 11.8,
+      "fork_id": "01a24793-524b-7188-857d-0c8f010926c1",
+      "checkpoint": "sandbox-01a24793-1038-708d-b374-bba68ab2242d-epoch-1",
+      "seconds": 14.4,
       "test": {
         "model_id": "lgbm-v1",
         "pinball_loss": 796.4438340524141,
@@ -60,9 +62,9 @@
       "model": "pjm-band",
       "model_id": "pjm-band-v1",
       "role": "challenger",
-      "fork_id": "01a24755-b71f-74a9-9432-192abfb6443a",
-      "checkpoint": "sandbox-01a24755-4523-70c1-87a1-318c7df309ce-epoch-1",
-      "seconds": 10.0,
+      "fork_id": "01a24793-8a6d-76b5-b65e-88342d54574e",
+      "checkpoint": "sandbox-01a24793-1038-708d-b374-bba68ab2242d-epoch-1",
+      "seconds": 5.3,
       "test": {
         "model_id": "pjm-band-v1",
         "pinball_loss": 810.1148788023313,
@@ -111,6 +113,8 @@
   "unverified": [],
   "verified": [
     "live Archil run on 2026-12-05: python:3.11 image, pip install inside the sandbox, one fork per model",
-    "results identical to the local run on the same snapshot (pinball, coverage, skill, both windows)"
+    "results identical to the local run on the same snapshot (pinball, coverage, skill, both windows)",
+    "live disk run on 2026-12-05: snapshot on Archil disk ead-snapshot (dsk-000000000026cce5), mounted read-only at /data; the snapshot sandbox is stopped (Archil refuses to fork one with a mounted disk while paused), forks inherit the mount and read the parquet straight off the disk after a sha256 check; ARCHIL_REQUIRE_DISK=1, no fallback; metrics identical to the earlier live run",
+    "data read from Archil, not the repo, on 2026-12-05: run_forks --data archil (default) fetched the parquet from the disk via archil_runner.fetch, sha256 checked against the disk manifest; metrics identical"
   ]
 }
