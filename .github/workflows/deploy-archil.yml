@@ -1,6 +1,7 @@
 # Redeploy the hosted dashboard on Archil whenever main changes.
 # `deploy` updates the existing ead-dashboard sandbox in place, so the public URL stays the same.
-# Repository secrets: ARCHIL_API_KEY, APPROVE_PASSWORD (and optionally ARCHIL_REGION).
+# Repository secrets: ARCHIL_API_KEY, APPROVE_PASSWORD; optional ARCHIL_REGION, and OASIS_API_KEY,
+# OASIS_ROOM_ID (approvals through Oasis), MONGODB_URI, MONGODB_DB (permanent approval record).
 name: Deploy dashboard to Archil
 
 on:
@@ -34,6 +35,10 @@ jobs:
           ARCHIL_API_KEY: ${{ secrets.ARCHIL_API_KEY }}
           ARCHIL_REGION: ${{ secrets.ARCHIL_REGION || 'aws-us-east-1' }}
           APPROVE_PASSWORD: ${{ secrets.APPROVE_PASSWORD }}
+          OASIS_API_KEY: ${{ secrets.OASIS_API_KEY }}
+          OASIS_ROOM_ID: ${{ secrets.OASIS_ROOM_ID }}
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DB: ${{ secrets.MONGODB_DB }}
         run: |
           test -n "$ARCHIL_API_KEY" || { echo "::error::ARCHIL_API_KEY secret is not set"; exit 1; }
           test -n "$APPROVE_PASSWORD" || { echo "::error::APPROVE_PASSWORD secret is not set"; exit 1; }
