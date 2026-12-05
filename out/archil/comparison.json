@@ -1,0 +1,112 @@
+{
+  "created_at": "2026-12-05T17:31:30+00:00",
+  "backend": "local",
+  "note": "local run requested",
+  "snapshot": {
+    "path": "data/cache/hourly_eia_20241101_20260131.parquet",
+    "sha256": "eee7911785a762baa878f9d96455488428cca1edb06421c79fd60e038631feea",
+    "bytes": 529762,
+    "checkpoint": "local:eee7911785a7",
+    "sandbox_id": ""
+  },
+  "results": [
+    {
+      "model_id": "lgbm-v1",
+      "pinball_loss": 796.4438340524141,
+      "coverage_80": 0.7044025157232704,
+      "mape": 0.023321627692673663,
+      "pjm_mape": 0.02471811982370052,
+      "skill_vs_pjm": 0.054542002346325225,
+      "n_days": 53
+    },
+    {
+      "model_id": "pjm-band-v1",
+      "pinball_loss": 810.1148788023313,
+      "coverage_80": 0.7382075471698113,
+      "mape": 0.023762075762209116,
+      "pjm_mape": 0.02471811982370052,
+      "skill_vs_pjm": 0.039187138798906784,
+      "n_days": 53
+    }
+  ],
+  "models": [
+    {
+      "model": "lgbm",
+      "model_id": "lgbm-v1",
+      "role": "champion",
+      "fork_id": "local-fork-lgbm",
+      "checkpoint": "local:eee7911785a7",
+      "seconds": 6.0,
+      "test": {
+        "model_id": "lgbm-v1",
+        "pinball_loss": 796.4438340524141,
+        "coverage_80": 0.7044025157232704,
+        "mape": 0.023321627692673663,
+        "pjm_mape": 0.02471811982370052,
+        "skill_vs_pjm": 0.054542002346325225,
+        "n_days": 53
+      },
+      "storm": {
+        "model_id": "lgbm-v1",
+        "coverage_80": 0.3541666666666667,
+        "pinball_loss": 1249.7711821782793,
+        "skill_vs_pjm": 0.14840081023251284,
+        "n_days": 4,
+        "held_up": false
+      },
+      "status": "promoted"
+    },
+    {
+      "model": "pjm-band",
+      "model_id": "pjm-band-v1",
+      "role": "challenger",
+      "fork_id": "local-fork-pjm-band",
+      "checkpoint": "local:eee7911785a7",
+      "seconds": 2.1,
+      "test": {
+        "model_id": "pjm-band-v1",
+        "pinball_loss": 810.1148788023313,
+        "coverage_80": 0.7382075471698113,
+        "mape": 0.023762075762209116,
+        "pjm_mape": 0.02471811982370052,
+        "skill_vs_pjm": 0.039187138798906784,
+        "n_days": 53
+      },
+      "storm": {
+        "model_id": "pjm-band-v1",
+        "coverage_80": 0.5,
+        "pinball_loss": 1027.2272527010216,
+        "skill_vs_pjm": 0.24745400151108754,
+        "n_days": 4,
+        "held_up": true
+      },
+      "status": "not promoted"
+    }
+  ],
+  "verdict": {
+    "promoted_model": "lgbm-v1",
+    "status": "champion kept",
+    "reason": "lgbm-v1 kept: pjm-band-v1 is not better on skill_vs_pjm (better on coverage_80)",
+    "checks": {
+      "skill_vs_pjm": {
+        "champion": 0.054542002346325225,
+        "challenger": 0.039187138798906784,
+        "challenger_better": false
+      },
+      "coverage_80": {
+        "champion": 0.7044025157232704,
+        "challenger": 0.7382075471698113,
+        "target": 0.8,
+        "challenger_better": true
+      },
+      "pinball_loss": {
+        "champion": 796.4438340524141,
+        "challenger": 810.1148788023313,
+        "challenger_better": false,
+        "gated": false
+      }
+    },
+    "storm": "lgbm-v1 covered 35% of storm hours (below the breach line); reported only, not used for the verdict"
+  },
+  "unverified": []
+}
