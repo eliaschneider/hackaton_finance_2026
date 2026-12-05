@@ -14,11 +14,11 @@ D0 = date(2026, 1, 1)
 
 def good(day: date) -> DayScore:
     # coverage 19/24 = 79%, skill 1 - 85/100 = 15%, sign 6/10
-    return DayScore(day=day, n_hours=24, n_inside=19, abs_err_ours=85.0, abs_err_pjm=100.0, sign_hits=6, sign_n=10)
+    return DayScore(day=day, n_hours=24, n_inside=19, abs_err_ours=85.0, abs_err_pjm=100.0, sign_hits=6, sign_n=10, paper_n=5, paper_wins=4, paper_pnl=50.0)
 
 
 def breach(day: date) -> DayScore:
-    return DayScore(day=day, n_hours=24, n_inside=10, abs_err_ours=85.0, abs_err_pjm=100.0, sign_hits=6, sign_n=10)
+    return DayScore(day=day, n_hours=24, n_inside=10, abs_err_ours=85.0, abs_err_pjm=100.0, sign_hits=6, sign_n=10, paper_n=5, paper_wins=4, paper_pnl=50.0)
 
 
 def history(n: int, start: date = D0) -> dict[date, DayScore]:
@@ -95,7 +95,7 @@ def test_conditions_lapsing_demotes():
     for i in range(20):
         d = D0 + timedelta(days=i)
         # coverage 16/24 = 67% (no breach day, but outside tier 1's 70..90% range)
-        scores[d] = DayScore(day=d, n_hours=24, n_inside=16, abs_err_ours=90, abs_err_pjm=100, sign_hits=6, sign_n=10)
+        scores[d] = DayScore(day=d, n_hours=24, n_inside=16, abs_err_ours=90, abs_err_pjm=100, sign_hits=6, sign_n=10, paper_n=5, paper_wins=4, paper_pnl=50.0)
     s, row = tiers.step(TierState(earned_tier=2, days_at_tier=9), scores, D0 + timedelta(days=21), POLICY)
     assert s.earned_tier == 1 and s.days_at_tier == 0
     assert row.reason.startswith("Down to Tier 1: conditions no longer met")
@@ -123,3 +123,21 @@ def test_step_never_reads_after_day_minus_lag():
         poisoned[d] = DayScore(day=d, n_hours=24, n_inside=0, abs_err_ours=1e9, abs_err_pjm=1.0,
                                sign_hits=0, sign_n=24, loss_stop_hit=True)
     assert tiers.step(start, poisoned, day, POLICY) == clean
+
+
+def test_paper_record_gates_promotion():
+    """A calibrated, accurate forecast is not enough: the paper trades must win and make money after costs."""
+    def day(i, **kw):
+        base = dict(n_hours=24, n_inside=19, abs_err_ours=85.0, abs_err_pjm=100.0, sign_hits=6, sign_n=10)
+        return DayScore(day=D0 + timedelta(days=i), **{**base, **kw})
+    target = D0 + timedelta(days=11)
+    for kw, expect, word in [
+        (dict(paper_n=0), 0, "paper trades needed"),
+        (dict(paper_n=5, paper_wins=1, paper_pnl=50.0), 0, "right 20%"),
+        (dict(paper_n=5, paper_wins=4, paper_pnl=-10.0), 0, "lost $100"),
+        (dict(paper_n=5, paper_wins=4, paper_pnl=50.0), 1, "Promoted to Tier 1"),
+    ]:
+        scores = {D0 + timedelta(days=i): day(i, **kw) for i in range(10)}
+        state, row = tiers.step(TierState(), scores, target, POLICY)
+        assert state.earned_tier == expect and word in row.reason, (kw, row.reason)
+    assert row.paper_trades == 50 and row.paper_win_rate == 0.8 and row.paper_pnl_per_mw == 500.0

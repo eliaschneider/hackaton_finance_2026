@@ -11,12 +11,13 @@ from datetime import date
 from contracts.schemas import Decision, Direction, Order, PnlRow, Settlement, SettlementStatus, Verdict
 
 
-def pnl(direction: Direction, mw: float, da_lmp: float, rt_lmp: float) -> float:
+def pnl(direction: Direction, mw: float, da_lmp: float, rt_lmp: float, cost: float = 0.0) -> float:
+    """cost: USD per MWh charged on every MW traded (uplift and deviation charges, a flat estimate)."""
     spread = da_lmp - rt_lmp
-    return round((spread if direction is Direction.INC else -spread) * mw, 2)
+    return round(((spread if direction is Direction.INC else -spread) - cost) * mw, 2)
 
 
-def settle(order: Order, decision: Decision, da_lmp: float, rt_lmp: float) -> Settlement | None:
+def settle(order: Order, decision: Decision, da_lmp: float, rt_lmp: float, cost: float = 0.0) -> Settlement | None:
     """FILLED for APPROVE / RESIZE at the approved MW. PENDING_HUMAN for ESCALATE at
     min(order.mw, limit in force): what it earns if a human approves. None for BLOCK or missing prices."""
     if da_lmp != da_lmp or rt_lmp != rt_lmp:  # NaN
@@ -29,7 +30,7 @@ def settle(order: Order, decision: Decision, da_lmp: float, rt_lmp: float) -> Se
         return None
     if mw <= 0:
         return None
-    return Settlement(order.id, order.day, order.hour, mw, da_lmp, rt_lmp, pnl(order.direction, mw, da_lmp, rt_lmp), status)
+    return Settlement(order.id, order.day, order.hour, mw, da_lmp, rt_lmp, pnl(order.direction, mw, da_lmp, rt_lmp, cost), status)
 
 
 def pnl_rows(settlements: list[Settlement], days: list[date]) -> list[PnlRow]:

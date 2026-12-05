@@ -12,9 +12,16 @@ tiers:
   3: {name: Extended,  limit_mw: 50, hours_per_day: null}
 
 promotion:            # one tier at a time, at most once per day; a breach drops one tier at once
-  1: {coverage_80: [0.70, 0.90], skill_min: 0.0}
-  2: {coverage_80: [0.75, 0.85], skill_min: 0.05, sign_hit_min: 0.55, no_breach_days: 7}
+  # Authority follows the PRICE record, not only demand accuracy: at every tier, including Tier 0, each
+  # order the agent proposes is also settled on paper at 1 MW, net of costs. Thresholds were set before
+  # looking at the replay and are not tuned to it.
+  1: {coverage_80: [0.70, 0.90], skill_min: -0.10, paper_trades_min: 10, paper_win_min: 0.50, paper_pnl_min: 0}
+  2: {coverage_80: [0.75, 0.85], skill_min: 0.0, sign_hit_min: 0.55, no_breach_days: 7,
+      paper_trades_min: 20, paper_win_min: 0.55, paper_pnl_min: 0}
   3: {days_at_tier_2: 14, skill_min: 0.10, requires_promoted_model: true}
+
+costs:                # charged on every MW traded, real or paper. PJM's market monitor reports deviation-type
+  uplift_usd_per_mwh: 3.0   # charges of about $0.7 to $3 per MWh; 3 is the stress case
 
 breach:               # a breach day: too few hours inside the 80% range, or the daily loss stop was hit
   coverage_day_min: 0.5
