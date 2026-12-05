@@ -316,7 +316,8 @@ def test_models_tab_shows_the_archil_comparison(demo, monkeypatch):
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
     verdicts = [s.value for s in list(at.success) + list(at.warning)]
-    assert any(c["verdict"]["status"].capitalize() in v for v in verdicts)
+    expected = "stays in charge" if c["verdict"]["status"] == "champion kept" else "takes over"
+    assert any(expected in v for v in verdicts)
     tables = [df.value for df in at.dataframe]
     assert any("Archil fork" in t.columns and len(t) == len(c["models"]) for t in tables)
     assert any("Challenger better" in t.columns for t in tables)

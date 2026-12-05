@@ -36,8 +36,8 @@ NAME = "ead-dashboard"
 PORT = 8501
 SITE = "/site"
 # Everything the dashboard imports or reads, from the committed tree (git archive HEAD).
-PATHS = ("app", "approval", "contracts", "events", "governor", "replay", "agent", "forecast", "out",
-         "policy.yaml")
+PATHS = ("app", "approval", "contracts", "docs", "events", "governor", "replay", "agent", "forecast", "out",
+         "policy.yaml")  # docs/: the Walkthrough and About tabs read docs/walkthrough.md and docs/about.md
 PIP_DEPS = "streamlit plotly pandas pyarrow pyyaml python-dotenv numpy requests pymongo dnspython"
 # Passed to the Streamlit process environment when set (never written to a file or the bundle):
 # Oasis carries approvals, MongoDB Atlas keeps the permanent approval record.
