@@ -6,8 +6,8 @@ Freeze the data snapshot, run each model's backtest on its own fork of it, colle
     python -m archil_runner.run_forks --backend local     # same comparison, no Archil
     python -m archil_runner.run_forks --probe             # Archil hello-world only
 
-Archil route (archil SDK 0.26, read from the wheel's source on Dec 5; not yet run against the
-live service from here, see UNVERIFIED): create one sandbox, upload the code and the parquet,
+Archil route (archil SDK 0.26; run against the live service on Dec 5, 2026, results identical
+to the local run): create one sandbox, upload the code and the parquet,
 install dependencies, pause it. The pause gives the checkpoint that is the frozen snapshot.
 Each model then gets `sandbox.fork()` of that checkpoint, runs the backtest command there, and
 its results.json is downloaded. compare.py turns the results into out/archil/comparison.json.
@@ -43,11 +43,7 @@ BUNDLE_FILES = ("policy.yaml",)
 REMOTE_ROOT = "/work"
 PIP_DEPS = "pandas>=2.2 pyarrow lightgbm scikit-learn pyyaml numpy"
 CMD_TIMEOUT_S = 280  # Archil serverless commands stop at 5 minutes; stay under it
-UNVERIFIED = [
-    "Archil calls are written from archil 0.26.0's source, not yet run against the live service",
-    "default base image ARCHIL_BASE_IMAGE=python:3.11 (Debian, has libgomp for LightGBM) is assumed",
-    "the sandbox is assumed to have outbound network for the one pip install before the checkpoint",
-]
+UNVERIFIED: list[str] = []  # all three earlier assumptions held in the live run on Dec 5
 
 
 @dataclass
@@ -203,9 +199,20 @@ class ArchilBackend:
             return
         for sb in reversed(self._live):
             try:
-                sb.delete()
+                dispose(sb)
             except Exception as e:  # cleanup is best effort; the free plan stops idle sandboxes anyway
                 print(f"warning: could not delete sandbox {sb.id}: {e}", file=sys.stderr)
+
+
+def dispose(sb) -> None:
+    """Archil refuses to delete a sandbox that is running or paused ("Stop the sandbox before
+    deleting it unless it has exited or failed"), so stop it first. Stop errors are ignored:
+    a sandbox that already exited cannot be stopped but can be deleted."""
+    try:
+        sb = sb.stop()
+    except Exception:
+        pass
+    sb.delete()
 
 
 def probe() -> None:
@@ -219,7 +226,7 @@ def probe() -> None:
             r = sb.exec("python -c 'import sys; print(sys.version)'", timeout_seconds=60)
             print(f"archil probe: yes. sandbox {sb.id}: {r.stdout.strip()} (exit {r.exit_code})")
         finally:
-            sb.delete()
+            dispose(sb)
     except Exception as e:
         print(f"archil probe: no. {type(e).__name__}: {e}")
         sys.exit(1)

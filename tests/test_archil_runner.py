@@ -165,3 +165,30 @@ def test_archil_flow_on_fake_sdk(fake_archil, tmp_path, monkeypatch):
     # backtests ran in the fork, never in the snapshot sandbox; everything was cleaned up
     assert all(sid == run.fork_id for sid, c in log if "forecast.backtest" in c)
     assert all(sb.deleted for sb in made)
+
+
+def test_dispose_stops_before_deleting():
+    # Live Archil refuses to delete a running or paused sandbox ("Stop the sandbox before deleting
+    # it unless it has exited or failed"); found by the first live probe on Dec 5.
+    from archil_runner.run_forks import dispose
+
+    calls = []
+
+    class Sb:
+        def __init__(self, stopped=False):
+            self.stopped = stopped
+
+        def stop(self):
+            if self.stopped:
+                raise RuntimeError("already exited")
+            calls.append("stop")
+            return Sb(stopped=True)
+
+        def delete(self):
+            if not self.stopped:
+                raise RuntimeError("Stop the sandbox before deleting it")
+            calls.append("delete")
+
+    dispose(Sb())
+    dispose(Sb(stopped=True))  # an exited sandbox: stop fails, delete still runs
+    assert calls == ["stop", "delete", "delete"]
