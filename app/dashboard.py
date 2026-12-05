@@ -560,11 +560,14 @@ def approvals_review() -> None:
                     "request: on the Desk, open a day where the agent has a limit (for example Jan 21 or Jan 25), "
                     "click **Show an example request**, then **Approve** or **Reject**.")
         return
-    ok, msg = audit.verify(audit.read()) if source == "local file" else audit.verify(events)
+    ok, msg = audit.verify(audit.read()) if source == "local file" else audit.verify_chains(events)
     c = st.columns(4)
     rows = audit.summary(events)
     real = [r for r in rows if not r["example"]]
-    c[0].metric("Orders sent to a person", len(real))
+    examples = len(rows) - len(real)
+    c[0].metric("Orders sent to a person", len(real),
+                f"+ {examples} example request{'s' if examples != 1 else ''} answered" if examples else None,
+                delta_color="off")
     c[1].metric("Approved", sum(r["verdict"] == "APPROVE" for r in real))
     c[2].metric("Rejected or blocked", sum(r["verdict"] in ("REJECT", "BLOCK") for r in real))
     c[3].metric("Record integrity", "Intact" if ok else "BROKEN", msg, delta_color="off" if ok else "inverse")

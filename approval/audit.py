@@ -141,6 +141,25 @@ def verify(events: list[dict]) -> tuple[bool, str]:
     return True, f"intact: {len(events)} events"
 
 
+def verify_chains(events: list[dict]) -> tuple[bool, str]:
+    """Check a store that holds several writers' chains (MongoDB: the laptop and the hosted copy each
+    append their own chain). Every event must hash correctly (no edits), point at GENESIS or an event
+    that is present (no deletions), and no two events may claim the same predecessor (no insertions)."""
+    by_hash = {e.get("hash"): e for e in events}
+    children: dict[str, int] = {}
+    for i, ev in enumerate(events):
+        prev = ev.get("prev")
+        if ev.get("hash") != _digest(prev or "", ev):
+            return False, f"event {i + 1} of {len(events)} was changed ({ev.get('kind')} {ev.get('order_id')})"
+        if prev != GENESIS and prev not in by_hash:
+            return False, f"an event before {ev.get('kind')} {ev.get('order_id')} is missing"
+        children[prev] = children.get(prev, 0) + 1
+        if children[prev] > 1 and prev != GENESIS:
+            return False, f"an event was inserted next to {ev.get('kind')} {ev.get('order_id')}"
+    starts = children.get(GENESIS, 0)
+    return True, f"intact: {len(events)} events in {starts} chain{'s' if starts != 1 else ''}"
+
+
 def summary(events: list[dict]) -> list[dict]:
     """One row per order for the manager: what was asked, how it was answered, by whom, how fast."""
     rows: dict[str, dict] = {}
