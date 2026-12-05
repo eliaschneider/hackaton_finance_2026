@@ -111,6 +111,7 @@ class _Sandbox:
     def exec(self, cmd, cwd=None, timeout_seconds=None):
         self.log.append((self.id, cmd))
         cmd = cmd.replace("/work", str(self.root / "work")).replace("pip install", "true")
+        cmd = cmd.replace("/data/", str(self.root / "data") + "/")
         cmd = cmd.replace("python -m", f"{sys.executable} -m")
         if shutil.which("sha256sum") is None:  # macOS: the real sandbox is Linux, where sha256sum exists
             cmd = cmd.replace("sha256sum", "shasum -a 256")
@@ -192,3 +193,115 @@ def test_dispose_stops_before_deleting():
     dispose(Sb())
     dispose(Sb(stopped=True))  # an exited sandbox: stop fails, delete still runs
     assert calls == ["stop", "delete", "delete"]
+
+
+# ---- fake Archil disks: the upload step and disk staging ------------------------------------
+
+class _Head:
+    def __init__(self, size):
+        self.size = size
+
+
+class _Disk:
+    def __init__(self, root: Path, name: str):
+        self.id, self.name, self.root, self.puts = f"dsk-{name}", name, root, []
+        root.mkdir(parents=True, exist_ok=True)
+
+    def put_object(self, key, body, content_type=None):
+        self.puts.append(key)
+        (self.root / key).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / key).write_bytes(body)
+
+    def head_object(self, key):
+        f = self.root / key
+        return _Head(f.stat().st_size) if f.exists() else None
+
+    def object_exists(self, key):
+        return (self.root / key).exists()
+
+    def get_object(self, key):
+        return (self.root / key).read_bytes()
+
+    def exec(self, cmd):
+        cmd = cmd.replace("/mnt/archil", str(self.root))
+        if shutil.which("sha256sum") is None:
+            cmd = cmd.replace("sha256sum", "shasum -a 256")
+        return _Result(subprocess.run(cmd, shell=True, capture_output=True, text=True))
+
+
+class _MountSpec:
+    def __init__(self, disk, path=None, read_only=False, **kw):
+        self.disk, self.path, self.read_only = disk, path, read_only
+
+
+@pytest.fixture
+def fake_archil_disk(fake_archil, monkeypatch, tmp_path):
+    mod = sys.modules["archil"]
+    disks: dict[str, _Disk] = {}
+    mod.list_disks = lambda name=None: [d for d in disks.values() if name in (None, d.name)]
+
+    def create_disk(name):
+        disks[name] = _Disk(tmp_path / "disks" / name, name)
+        return types.SimpleNamespace(disk=disks[name])
+
+    mod.create_disk = create_disk
+    mod.SandboxMountSpec = _MountSpec
+    plain = mod.create_sandbox
+
+    def create_sandbox(mounts=None, **kw):
+        sb = plain(**kw)
+        for m in mounts or []:
+            assert m.read_only and m.path == "/data"
+            disk = next(d for d in disks.values() if d.id == m.disk)
+            shutil.copytree(disk.root, sb.root / "data")
+        return sb
+
+    mod.create_sandbox = create_sandbox
+    return disks
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="frozen snapshot not on disk")
+def test_upload_creates_disk_verifies_and_is_idempotent(fake_archil_disk, tmp_path):
+    from archil_runner import upload
+
+    archil = sys.modules["archil"]
+    rec = upload.upload(DATA, archil=archil, check_exec=True, out_dir=tmp_path)
+    disk = fake_archil_disk[upload.DISK_NAME]
+    assert rec["created"] and rec["uploaded"] and rec["exec_checked"]
+    assert rec["manifest"]["data_sha256"] == run_forks.sha256(DATA)
+    assert set(disk.puts) == {upload.snapshot_key(DATA), upload.BUNDLE_KEY, upload.MANIFEST}
+    assert json.loads((tmp_path / "upload.json").read_text())["disk_id"] == disk.id
+    # second run: same disk, same hashes, nothing sent
+    again = upload.upload(DATA, archil=archil, out_dir=tmp_path)
+    assert not again["created"] and not again["uploaded"] and len(disk.puts) == 3
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="frozen snapshot not on disk")
+def test_upload_check_catches_a_truncated_file(fake_archil_disk, tmp_path):
+    from archil_runner import upload
+
+    archil = sys.modules["archil"]
+    upload.upload(DATA, archil=archil, out_dir=tmp_path)
+    disk = fake_archil_disk[upload.DISK_NAME]
+    f = disk.root / upload.snapshot_key(DATA)
+    f.write_bytes(f.read_bytes()[:100])
+    problems = upload.verify(disk, json.loads(disk.get_object(upload.MANIFEST)))
+    assert len(problems) == 1 and "bytes on disk" in problems[0]
+    # and a re-run notices the hash no longer matches what it would upload? No: the manifest
+    # still matches, so upload() relies on verify() to catch it and raise
+    with pytest.raises(RuntimeError, match="upload check failed"):
+        upload.upload(DATA, archil=archil, out_dir=tmp_path)
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="frozen snapshot not on disk")
+def test_forks_start_from_the_uploaded_disk(fake_archil_disk, tmp_path, monkeypatch):
+    monkeypatch.setattr(run_forks, "WINDOWS", {"test": ("2025-12-01", "2025-12-10")})
+    monkeypatch.setattr(run_forks, "OUT_DIR", tmp_path / "out")
+    monkeypatch.setenv("ARCHIL_REQUIRE_DISK", "1")
+    import archil_runner.upload as up
+
+    monkeypatch.setattr(up, "OUT_DIR", tmp_path / "out")
+    backend, _ = run_forks.pick_backend("archil", keep=False)
+    snap, (run,) = run_forks.run_all(backend, DATA, tmp_path / "out", models=("pjm-band",))
+    assert snap.staged_from == "disk" and snap.disk_id == "dsk-ead-snapshot"
+    assert BacktestResult.read(run.results["test"]).n_days == 10
