@@ -14,6 +14,10 @@ Limits to state in the demo:
   11:00 ET on D-1). The untouched series is kept as pjm_forecast_raw. Without this, "skill against
   PJM" and every trade would mostly be that offset.
 
+Where a PJM Data Miner export of load_frcstd_hist is supplied (December 2025 on), the table also
+carries pjm_real: PJM's own forecast with its real issue time. forecast/combine.py then scores and
+trades against pjm_real; the EIA series stays as a model input because it covers the training years.
+
 Prices are not in EIA. Western Hub day-ahead and real-time prices come from two CSV exports of
 PJM Data Miner (feeds da_hrl_lmps and rt_hrl_lmps, pnode WESTERN HUB), read by `prices_from_csv`.
 
@@ -105,6 +109,22 @@ def prices_from_csv(da_csv: str | Path, rt_csv: str | Path, hub: str = L.HUB) ->
     return one(da_csv, "total_lmp_da", "da_lmp").merge(one(rt_csv, "total_lmp_rt", "rt_lmp"), on="hour", how="outer").sort_values("hour")
 
 
+def pjm_forecast_from_csv(path: str | Path, area: str = "RTO") -> pd.DataFrame:
+    """PJM Data Miner export of load_frcstd_hist -> hour, pjm_real, pjm_real_published_at: for each
+    delivery hour, the latest forecast PJM issued before 11:00 ET on the day before (in practice the
+    09:45 run). This is PJM's own forecast with its real issue time."""
+    df = pd.read_csv(path)
+    df = df[df["forecast_area"] == area]
+    fmt = "%m/%d/%Y %I:%M:%S %p"
+    raw = pd.DataFrame({
+        "Interval Start": pd.to_datetime(df["forecast_hour_beginning_utc"], format=fmt).dt.tz_localize("UTC"),
+        "Publish Time": pd.to_datetime(df["evaluated_at_utc"], format=fmt).dt.tz_localize("UTC"),
+        "Load Forecast": pd.to_numeric(df["forecast_load_mw"], errors="coerce"),
+    })
+    out = L.pick_da_vintage(raw)
+    return out.rename(columns={"pjm_forecast": "pjm_real", "pjm_published_at": "pjm_real_published_at"})
+
+
 def _weather(start: str, end: str) -> pd.DataFrame:
     """Reuse any cached weather_prev2 tables that overlap the range; fetch only if none do."""
     parts = [pd.read_parquet(p) for p in sorted(L.CACHE.glob("weather_prev2_*.parquet"))]
@@ -113,8 +133,11 @@ def _weather(start: str, end: str) -> pd.DataFrame:
     return pd.concat(parts).drop_duplicates("hour").sort_values("hour")
 
 
-def build_hourly(start: str, end: str, da_csv: str | None = None, rt_csv: str | None = None) -> pd.DataFrame:
+def build_hourly(start: str, end: str, da_csv: str | None = None, rt_csv: str | None = None,
+                 pjm_fcst_csv: str | None = None) -> pd.DataFrame:
     df = debias(load_eia(start, end))
+    if pjm_fcst_csv:
+        df = df.merge(pjm_forecast_from_csv(pjm_fcst_csv), on="hour", how="left")
     if da_csv and rt_csv:
         df = df.merge(prices_from_csv(da_csv, rt_csv), on="hour", how="left")
     else:
@@ -134,8 +157,9 @@ def main() -> None:
     ap.add_argument("--end", default="2026-01-31")
     ap.add_argument("--da-csv")
     ap.add_argument("--rt-csv")
+    ap.add_argument("--pjm-fcst-csv", help="Data Miner export of load_frcstd_hist (area RTO)")
     a = ap.parse_args()
-    build_hourly(a.start, a.end, a.da_csv, a.rt_csv)
+    build_hourly(a.start, a.end, a.da_csv, a.rt_csv, a.pjm_fcst_csv)
 
 
 if __name__ == "__main__":

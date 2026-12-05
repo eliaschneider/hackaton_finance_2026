@@ -28,7 +28,7 @@ where it disagrees with `PLAN.md`, `implementation-plan.md` or a brief in `tasks
 ## Commands
 - Tests: pytest -q
 - Backtest: python -m forecast.backtest --model NAME --data PATH --out results.json
-- Data (no key needed): python -m data.eia --da-csv data/cache/da_hrl_lmps.csv --rt-csv data/cache/rt_hrl_lmps.csv
+- Data (no key needed): python -m data.eia --da-csv data/cache/da_hrl_lmps.csv --rt-csv data/cache/rt_hrl_lmps.csv --pjm-fcst-csv data/cache/load_frcstd_hist.csv
 - Forecasts: python -m forecast.champion --data data/cache/hourly_eia_20241101_20260131.parquet --train-end 2025-11-30 --start 2025-12-01 --end 2026-01-30
 - Replay: python -m replay.run --data data/cache/hourly_eia_20241101_20260131.parquet
 - Dashboard: streamlit run app/dashboard.py
