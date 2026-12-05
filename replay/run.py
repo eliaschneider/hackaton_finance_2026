@@ -175,8 +175,9 @@ def main(argv: list[str] | None = None) -> None:
 
     hourly = pd.read_parquet(a.data)
     hourly["hour"] = pd.to_datetime(hourly["hour"]).dt.tz_convert(MARKET_TZ)
-    published = (hourly.dropna(subset=["pjm_published_at"])
-                 .assign(day=lambda x: x["hour"].dt.date).groupby("day")["pjm_published_at"].max())
+    pub_col = "pjm_real_published_at" if "pjm_real_published_at" in hourly.columns else "pjm_published_at"
+    published = (hourly.dropna(subset=[pub_col])
+                 .assign(day=lambda x: x["hour"].dt.date).groupby("day")[pub_col].max())
     published_at = {d: pd.Timestamp(t).tz_convert(MARKET_TZ).to_pydatetime() for d, t in published.items()}
     index_rows = read_table(Path(a.index), IndexRow) if Path(a.index).exists() else []
     if not index_rows:

@@ -154,6 +154,11 @@ def main(argv: list[str] | None = None) -> None:
     feats = build_features(read_hourly(a.data))
     model = fit(feats, a.train_end)
     rows = predict(model, feats, a.start, a.end)
+    from forecast.combine import pjm_real_by_hour, with_pjm_benchmark
+
+    real = pjm_real_by_hour(read_hourly(a.data))
+    if real:
+        rows = with_pjm_benchmark(rows, real)
     note = ""
     if not a.static:
         from forecast.recalibrate import recalibrate
