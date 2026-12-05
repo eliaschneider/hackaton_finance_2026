@@ -46,9 +46,22 @@ def test_hub_prices_filters_hub_and_joins():
 
 
 def test_parse_open_meteo():
-    p = {"hourly": {"time": ["2026-01-27T00:00", "2026-01-27T01:00"], "temperature_2m": [12.5, 11.0]}}
+    p = {"hourly": {"time": ["2026-01-27T00:00", "2026-01-27T01:00"], "temperature_2m_previous_day2": [12.5, None]}}
     out = L.parse_open_meteo(p, "washington")
     assert list(out.columns) == ["hour", "temp_washington"] and out["hour"].iloc[0] == ts("2026-01-27 00:00")
+    assert out["temp_washington"].iloc[0] == 12.5 and pd.isna(out["temp_washington"].iloc[1])
+
+
+def test_parse_open_meteo_custom_variable():
+    p = {"hourly": {"time": ["2026-01-27T00:00"], "temperature_2m": [3.0]}}
+    assert L.parse_open_meteo(p, "x", "temperature_2m")["temp_x"].iloc[0] == 3.0
+
+
+def test_chunks_cover_range_in_90_day_pieces():
+    c = L._chunks("2025-01-01", "2025-07-01")
+    assert c[0][0] == pd.Timestamp("2025-01-01") and c[-1][1] == pd.Timestamp("2025-07-01")
+    assert all((b - a).days <= 89 for a, b in c)
+    assert all(c[i + 1][0] == c[i][1] + pd.Timedelta(days=1) for i in range(len(c) - 1))
 
 
 def test_months_chunks_inclusive():

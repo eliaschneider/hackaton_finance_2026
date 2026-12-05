@@ -12,7 +12,7 @@ from contracts.schemas import (
 ET = ZoneInfo("America/New_York")
 
 
-@pytest.mark.parametrize("name", ["forecast_rows", "index_rows", "orders", "decisions", "backtest_result"])
+@pytest.mark.parametrize("name", ["forecast_rows", "index_rows", "orders", "decisions", "backtest_result", "tiers", "pnl", "settlements", "observations"])
 def test_fixtures_load_and_round_trip(name):
     rows = load_fixture(name)
     assert rows

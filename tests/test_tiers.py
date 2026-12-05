@@ -1,105 +1,125 @@
-"""Tiers: promotion, demotion after a breach, once-per-day limit, D-2 rule."""
+"""Tier ladder: new model, one step per day, breach timing (D-2), no-breach rule, demotion, no look-ahead."""
 
 from __future__ import annotations
 
 from datetime import date, timedelta
 
+from governor import tiers
 from governor.checks import load_policy
-from governor.tiers import DayScore, is_breach, tier_history, tier_in_force, window_stats
+from governor.types import DayScore, TierState
 
 POLICY = load_policy()
-D0 = date(2026, 1, 2)
+D0 = date(2026, 1, 1)
 
 
-def good(day: date, coverage: float = 0.8, mae: float = 900, pjm: float = 1000, sign: float = 0.6) -> DayScore:
-    return DayScore(day=day, coverage_80=coverage, mae=mae, pjm_mae=pjm, sign_hit=sign)
+def good(day: date) -> DayScore:
+    # coverage 19/24 = 79%, skill 1 - 85/100 = 15%, sign 6/10
+    return DayScore(day=day, n_hours=24, n_inside=19, abs_err_ours=85.0, abs_err_pjm=100.0, sign_hits=6, sign_n=10)
 
 
-def days(n: int, start: date = D0) -> list[date]:
-    return [start + timedelta(days=i) for i in range(n)]
+def breach(day: date) -> DayScore:
+    return DayScore(day=day, n_hours=24, n_inside=10, abs_err_ours=85.0, abs_err_pjm=100.0, sign_hits=6, sign_n=10)
 
 
-def test_breach_definition():
-    assert is_breach(good(D0, coverage=0.45), POLICY)
-    assert not is_breach(good(D0, coverage=0.5), POLICY)
-    assert is_breach(DayScore(D0, 0.8, 900, 1000, 0.6, loss_stop_hit=True), POLICY)
+def history(n: int, start: date = D0) -> dict[date, DayScore]:
+    return {start + timedelta(days=i): good(start + timedelta(days=i)) for i in range(n)}
 
 
-def test_window_stats_uses_rolling_14_days():
-    scores = [good(d, mae=2000) for d in days(10)] + [good(d) for d in days(14, D0 + timedelta(days=10))]
-    s = window_stats(scores, scores[-1].day, POLICY)
-    assert s["n"] == 14
-    assert abs(s["skill_vs_pjm"] - 0.10) < 1e-9
-    assert abs(s["coverage_80"] - 0.8) < 1e-9
+def test_window_stats_pools_sums():
+    s = tiers.window_stats([good(D0), breach(D0 + timedelta(days=1))])
+    assert s["n_days"] == 2 and abs(s["coverage_80"] - 29 / 48) < 1e-9
+    assert abs(s["skill_vs_pjm"] - 0.15) < 1e-9 and s["sign_rate"] == 0.6
+    empty_sign = DayScore(day=D0, n_hours=24, n_inside=19, abs_err_ours=1, abs_err_pjm=2, sign_hits=0, sign_n=0)
+    assert tiers.window_stats([empty_sign])["sign_rate"] is None
 
 
-def test_no_promotion_before_min_scored_days():
-    hist = tier_history([good(d) for d in days(6)], POLICY, model_promoted=True)
-    assert all(r.earned_tier == 0 for r in hist)
+def test_is_breach():
+    assert tiers.is_breach(breach(D0), POLICY)
+    assert not tiers.is_breach(good(D0), POLICY)
+    assert tiers.is_breach(DayScore(D0, 24, 20, 1, 2, 0, 0, loss_stop_hit=True), POLICY)
+
+
+def test_new_model_stays_tier_0():
+    scores = history(6)  # days 1..6 -> 6 scored days
+    st, row = tiers.step(TierState(), scores, D0 + timedelta(days=7), POLICY)
+    assert st.earned_tier == 0 and row.earned_tier == 0 and row.limit_mw == 0
+    assert "new model" in row.reason.lower()
 
 
 def test_promotion_one_tier_per_day():
-    hist = tier_history([good(d) for d in days(10)], POLICY, model_promoted=True)
-    earned = [r.earned_tier for r in hist]
-    assert earned[:6] == [0] * 6
-    assert earned[6] == 1 and earned[7] == 2  # never jumps two at once
-    assert max(b - a for a, b in zip(earned, earned[1:])) == 1
+    scores = history(14)
+    day = D0 + timedelta(days=15)  # newest allowed = D0 + 13
+    s0 = TierState()
+    s1, row1 = tiers.step(s0, scores, day, POLICY)
+    assert s1.earned_tier == 1 and row1.tier_in_force == 1 and row1.limit_mw == 5
+    assert s0.earned_tier == 0  # input not mutated
+    assert "Promoted to Tier 1" in row1.reason
+    scores[D0 + timedelta(days=14)] = good(D0 + timedelta(days=14))
+    s2, row2 = tiers.step(s1, scores, day + timedelta(days=1), POLICY)
+    assert s2.earned_tier == 2 and s2.days_at_tier == 0 and "Promoted to Tier 2" in row2.reason
+    s3, _ = tiers.step(s2, scores, day + timedelta(days=2), POLICY)
+    assert s3.earned_tier == 2 and s3.days_at_tier == 1
 
 
-def test_duplicate_day_updates_once():
-    scores = [good(d) for d in days(7)] + [good(D0 + timedelta(days=6))] * 3
-    hist = tier_history(scores, POLICY, model_promoted=True)
-    assert len(hist) == 7 and hist[-1].earned_tier == 1
+def test_breach_drops_one_tier_when_visible_and_not_before():
+    scores = history(20)
+    x = D0 + timedelta(days=20)
+    scores[x] = breach(x)
+    start = TierState(earned_tier=2, days_at_tier=5)
+    s, row = tiers.step(start, scores, x + timedelta(days=1), POLICY)
+    assert s.earned_tier == 2 and not row.breach
+    s, row = tiers.step(start, scores, x + timedelta(days=2), POLICY)
+    assert s.earned_tier == 1 and row.breach and s.breach_days == [x] and s.days_at_tier == 0
+    assert x.isoformat() in row.reason and "42%" in row.reason
+    # acted on once: the next day the breach is no longer the newest day, tier 1 holds
+    scores[x + timedelta(days=1)] = good(x + timedelta(days=1))
+    s2, row2 = tiers.step(s, scores, x + timedelta(days=3), POLICY)
+    assert s2.earned_tier == 1 and not row2.breach
 
 
-def test_breach_drops_one_tier_at_once():
-    ds = days(12)
-    scores = [good(d) for d in ds[:11]] + [good(ds[11], coverage=0.3)]
-    hist = tier_history(scores, POLICY, model_promoted=True)
-    assert hist[-2].earned_tier == 2
-    assert hist[-1].earned_tier == 1 and hist[-1].breach and "breach" in hist[-1].reason
+def test_breach_within_7_days_blocks_tier_2():
+    scores = history(20)
+    b = D0 + timedelta(days=15)
+    scores[b] = breach(b)
+    day = D0 + timedelta(days=21)  # newest allowed D0+19, breach 4 days earlier
+    s, row = tiers.step(TierState(earned_tier=1, days_at_tier=3), scores, day, POLICY)
+    assert s.earned_tier == 1 and s.days_at_tier == 4
+    # once the breach is more than 7 days old, promotion is allowed
+    scores.update(history(10, D0 + timedelta(days=20)))
+    s, row = tiers.step(TierState(earned_tier=1), scores, D0 + timedelta(days=25), POLICY)
+    assert s.earned_tier == 2
 
 
-def test_conditions_lost_drops_one_tier():
-    scores = [good(d) for d in days(9)] + [good(d, mae=1500) for d in days(10, D0 + timedelta(days=9))]
-    hist = tier_history(scores, POLICY, model_promoted=True)
-    assert hist[8].earned_tier == 2
-    drops = [b - a for a, b in zip([r.earned_tier for r in hist], [r.earned_tier for r in hist][1:])]
-    assert min(drops) == -1 and hist[-1].earned_tier == 0
+def test_conditions_lapsing_demotes():
+    scores = {}
+    for i in range(20):
+        d = D0 + timedelta(days=i)
+        # coverage 16/24 = 67% (no breach day, but outside tier 1's 70..90% range)
+        scores[d] = DayScore(day=d, n_hours=24, n_inside=16, abs_err_ours=90, abs_err_pjm=100, sign_hits=6, sign_n=10)
+    s, row = tiers.step(TierState(earned_tier=2, days_at_tier=9), scores, D0 + timedelta(days=21), POLICY)
+    assert s.earned_tier == 1 and s.days_at_tier == 0
+    assert row.reason.startswith("Down to Tier 1: conditions no longer met")
 
 
-def test_tier_3_needs_14_days_at_tier_2_and_skill():
-    hist = tier_history([good(d, mae=850) for d in days(40)], POLICY, model_promoted=True)
-    first2 = next(i for i, r in enumerate(hist) if r.earned_tier == 2)
-    first3 = next(i for i, r in enumerate(hist) if r.earned_tier == 3)
-    assert first3 - first2 == 14
-    no3 = tier_history([good(d, mae=850) for d in days(40)], POLICY, model_promoted=False)
-    assert max(r.earned_tier for r in no3) == 2
-    low_skill = tier_history([good(d, mae=920) for d in days(40)], POLICY, model_promoted=True)
-    assert max(r.earned_tier for r in low_skill) == 2
+def test_tier_3_needs_days_at_tier_2_and_promoted_model():
+    scores = history(30)
+    day = D0 + timedelta(days=31)
+    s, _ = tiers.step(TierState(earned_tier=2, days_at_tier=13), scores, day, POLICY)
+    assert s.earned_tier == 2
+    s, _ = tiers.step(TierState(earned_tier=2, days_at_tier=14), scores, day, POLICY)
+    assert s.earned_tier == 3 and s.days_at_tier == 0
+    s, _ = tiers.step(TierState(earned_tier=2, days_at_tier=14), scores, day, POLICY, model_promoted=False)
+    assert s.earned_tier == 2
 
 
-def test_tier_in_force_uses_scores_through_d_minus_2():
-    hist = tier_history([good(d) for d in days(10)], POLICY, model_promoted=True)
-    # earned 1 after scoring day index 6 (Jan 8) -> first in force for delivery Jan 10
-    assert tier_in_force(hist, date(2026, 1, 9)) == 0
-    assert tier_in_force(hist, date(2026, 1, 10)) == 1
-    assert tier_in_force(hist, D0) == 0  # nothing scored yet
-    assert hist[8].tier_in_force == 1 and hist[8].day == date(2026, 1, 10)
-
-
-def test_rows_carry_limit_and_metrics():
-    hist = tier_history([good(d) for d in days(10)], POLICY, model_promoted=True)
-    r = hist[-1]
-    assert r.limit_mw == POLICY["tiers"][r.tier_in_force]["limit_mw"]
-    assert set(r.to_dict()) == {
-        "day", "earned_tier", "tier_in_force", "limit_mw", "coverage_80",
-        "skill_vs_pjm", "sign_rate", "breach", "reason",
-    }
-
-
-def test_model_promoted_is_required():
-    import pytest
-
-    with pytest.raises(TypeError):
-        tier_history([good(d) for d in days(3)], POLICY)  # type: ignore[call-arg]
+def test_step_never_reads_after_day_minus_lag():
+    scores = history(20)
+    day = D0 + timedelta(days=18)  # may read through D0+16
+    start = TierState(earned_tier=1, days_at_tier=2)
+    clean = tiers.step(start, scores, day, POLICY)
+    poisoned = dict(scores)
+    for i in (17, 18, 19, 40):
+        d = D0 + timedelta(days=i)
+        poisoned[d] = DayScore(day=d, n_hours=24, n_inside=0, abs_err_ours=1e9, abs_err_pjm=1.0,
+                               sign_hits=0, sign_n=24, loss_stop_hit=True)
+    assert tiers.step(start, poisoned, day, POLICY) == clean

@@ -1,6 +1,9 @@
-# Risk policy read by governor/ and replay/. Thresholds are our policy choices (spec, Part 3).
-# Values marked "placeholder" are not in the spec; set them before the demo.
+# Risk policy read by governor/, agent/ and replay/. Thresholds are our policy choices.
+# See TEAM-PLAN.md section 2 for why each rule is what it is. Tune here, never in code.
 window_days: 14
+min_score_days: 7       # fewer scored days than this in the window means Tier 0 (new model)
+score_lag_days: 2       # tier and stops for delivery day D use outcomes through D-2 (known at 11:00 ET D-1)
+promoted_model: lgbm-v1 # set by hand after the model comparison; replay never reads comparison.json (hindsight)
 
 tiers:
   0: {name: Observe,   limit_mw: 0,  hours_per_day: 0}
@@ -12,22 +15,25 @@ promotion:            # one tier at a time, at most once per day; a breach drops
   1: {coverage_80: [0.70, 0.90], skill_min: 0.0}
   2: {coverage_80: [0.75, 0.85], skill_min: 0.05, sign_hit_min: 0.55, no_breach_days: 7}
   3: {days_at_tier_2: 14, skill_min: 0.10, requires_promoted_model: true}
-min_scored_days: 7    # placeholder (owner: A, set at 2:15 tuning): no promotion until the window holds this many scored days
-breach:               # TEAM-PLAN fix 5: a breach day drops one tier at once
-  coverage_day_min: 0.5                # fewer than 50% of hours inside the 80% range
-promoted_model: lgbm-v1                # TEAM-PLAN fix 19; out/archil/comparison.json may override
 
-checks:               # every check runs and adds its code; the worst outcome decides (BLOCK > ESCALATE > RESIZE)
+breach:               # a breach day: too few hours inside the 80% range, or the daily loss stop was hit
+  coverage_day_min: 0.5
+
+checks:               # run in this order; first failure decides
   stale_data_max_age_hours: 30         # placeholder
+  # event level = max(closure_da for day D, closure_rt for day D-1); headline = mean of zones, weighted by headcount once events/institutions.json exists
   event_regime: {headline_min: 30, any_zone_min: 50, tier_step_down: 1}
-  escalate_if_over_limit_factor: 3.0   # TEAM-PLAN fix 11: > 3x tier limit escalates instead of resizing
-  bid_band_usd: [-50, 500]             # not evaluated (TEAM-PLAN fix 13): Order has no bid price
+  escalate_if_over_limit_factor: 3.0   # over the limit: resize; over 3x the limit: escalate
   daily_loss_stop_usd: 5000            # placeholder
   drawdown_stop_usd: 15000             # placeholder
-  max_adjacent_mw: 100                 # not evaluated (TEAM-PLAN fix 13): unreachable below Tier 3
-  calibration_band: [0.60, 0.95]       # placeholder (owner: A, set at 2:15 tuning): rolling 80% coverage outside this blocks all orders
-  weather_alert_escalates: true        # extreme-weather alert always sends orders to a human
+  # not evaluated in this build: bid price band (orders carry no price), adjacent-hour concentration
 
-sizing:               # d = q50 - pjm_forecast; s = (q90 - q10) / 2.56; trade only if |d| >= s
-  min_ratio: 1.0      # MW = tier limit x factor growing with |d|/s, capped at the limit
-  approval_timeout_s: 120              # placeholder: request_approval returns REJECT after this
+sizing:               # d = q50 - pjm_forecast; s = (q90 - q10) / 2.56; trade only if |d| / s >= min_ratio
+  min_ratio: 1.0
+  mw_per_sigma: 10    # mw = mw_per_sigma x |d| / s. The agent does not read the tier; the governor cuts it down
+  max_mw: 100
+
+replay:
+  warmup_start: 2025-12-10   # forecasts start 2025-12-01 (model trained through November); prices, so P&L, start 2026-01-01
+
+approval_timeout_s: 120                # placeholder: request_approval returns REJECT after this
