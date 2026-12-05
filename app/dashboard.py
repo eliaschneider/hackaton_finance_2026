@@ -610,7 +610,12 @@ def main() -> None:
             st.info(n)
     st.markdown("<style>.stMarkdown p, .stMarkdown li, .stMarkdown td, .stMarkdown th "
                 "{font-size: 18px;}</style>", unsafe_allow_html=True)
-    desk, models_tab_, approvals_tab, walk, about = st.tabs(["Desk", "Models", "Approvals", "Walkthrough", "About"])
+    if st.session_state.get("day") not in days:
+        st.session_state["day"] = date(2026, 1, 27) if date(2026, 1, 27) in days else days[0]
+    over, desk, models_tab_, approvals_tab, walk, about = st.tabs(
+        ["Overview", "Desk", "Models", "Approvals", "Walkthrough", "About"])
+    with over:
+        _overview(t, human, st.session_state["day"])
     with models_tab_:
         models_tab()
     with approvals_tab:
@@ -621,6 +626,63 @@ def main() -> None:
         _doc("about.md")
     with desk:
         _desk(t, human, days)
+
+
+def trades_chart(t: data.Tables, extra: pd.Series, first: date, last: date, day: date) -> go.Figure:
+    """Per day: how many proposed trades were allowed, cut, blocked or sent to a person, and the running
+    simulated profit. Same date axis as the authority timeline."""
+    d = t.replay["decisions"].merge(t.replay["orders"][["id", "day"]], left_on="order_id", right_on="id")
+    f = go.Figure()
+    for verdict, name, colour in (("APPROVE", "Allowed in full", GOOD), ("RESIZE", "Allowed, cut to the limit", OURS),
+                                  ("ESCALATE", "Sent to a person", PJM), ("BLOCK", "Blocked", BAD)):
+        n = d[d["verdict"] == verdict].groupby("day").size()
+        if len(n):
+            f.add_trace(go.Bar(x=list(n.index), y=n.values, name=name, marker_color=colour,
+                               hovertemplate="%{x|%a %b %d}: %{y} " + name.lower() + "<extra></extra>"))
+    p = t.replay["pnl"].sort_values("day")
+    total = p["pnl_cum"] + p["day"].map(lambda x: float(extra.get(x, 0.0))).cumsum()
+    f.add_trace(go.Scatter(x=p["day"], y=total, name="Simulated profit, running total ($)", yaxis="y2",
+                           line=dict(color=ACTUAL, width=3, shape="hv"),
+                           hovertemplate="%{x|%a %b %d}: $%{y:,.0f} simulated<extra></extra>"))
+    if first <= day <= last:
+        f.add_vline(x=pd.Timestamp(day), line=dict(color=ACTUAL, width=1, dash="dash"))
+    f.update_layout(**(LAYOUT | dict(height=280, hovermode="closest", font=dict(size=18), margin=TIMELINE_MARGIN,
+                                     hoverlabel=dict(font_size=16))), barmode="stack", bargap=0.2,
+                    yaxis=dict(title="Trades proposed", automargin=False, dtick=2),
+                    yaxis2=dict(title="Simulated $", overlaying="y", side="right", showgrid=False,
+                                automargin=False, rangemode="tozero"))
+    f.update_xaxes(range=_span(first, last))
+    return _grid(f)
+
+
+def _overview(t: data.Tables, human: pd.DataFrame, day: date) -> None:
+    """The whole replay on one date axis: authority, trades and simulated profit, weather, demand."""
+    tr = t.replay["tiers"].set_index("day")
+    if tr.empty:
+        st.markdown("No tier record in the replay output.")
+        return
+    first, last = tr.index.min(), tr.index.max()
+    extra = data.human_pnl(t, human)
+    st.markdown("**Seven weeks on one timeline.** The agent starts with no limit, earns one from its paper record, "
+                "trades inside it, is held back on unusual days and loses it when its forecast range fails. "
+                f"The dashed line is the day selected on the Desk tab ({day.strftime('%a %b %d')}).")
+    st.markdown("**1 · AUTHORITY** &nbsp; solid = limit in force · dotted = earned from the record · grey = days "
+                "still to come · triangles = changes (hover for the reason) · numbers = demo stops")
+    st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch",
+                    key="overview-authority")
+    st.markdown("**2 · TRADES AND SIMULATED PROFIT** &nbsp; bars = what the governor did with each day's proposed "
+                "trades · line = simulated profit after costs")
+    st.plotly_chart(trades_chart(t, extra, first, last, day), width="stretch", key="overview-trades")
+    w = _weather()
+    if len(w):
+        st.markdown("**3 · WEATHER** &nbsp; observed, average of seven PJM cities; context only, not what the agent saw")
+        st.plotly_chart(weather_chart(w, first, last, day), width="stretch", key="overview-weather")
+    st.markdown("**4 · POWER DEMAND** &nbsp; hourly: the agent's forecast and range, the grid operator's forecast, "
+                "and what happened")
+    f = forecast_chart(t.replay["forecasts"], day, True)
+    f.update_layout(margin=TIMELINE_MARGIN, height=300, font=dict(size=18))
+    f.update_xaxes(range=_span(first, last))
+    st.plotly_chart(f, width="stretch", key="overview-demand")
 
 
 def _doc(name: str) -> None:
@@ -940,7 +1002,8 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
         b.markdown("<div style='text-align:right;font-size:18px'>Solid = limit in force · dotted = earned from the "
                    "record · grey = days still to come · triangles = changes (hover for the reason) · "
                    "numbers = demo stops</div>", unsafe_allow_html=True)
-        st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch")
+        st.plotly_chart(authority_chart(t.replay["tiers"], data.applied_limits(t), day), width="stretch",
+                        key="desk-authority")
         st.select_slider("Any day", options=days, key="day", format_func=lambda d: d.strftime("%a %b %d"))
 
     st.markdown("Below: simulated profit by day · weather · why the grid operator's forecast missed")
@@ -954,7 +1017,8 @@ def _desk(t: data.Tables, human: pd.DataFrame, days: list) -> None:
         with st.expander("Weather over the seven weeks"):
             st.markdown("**Weather over the same days** (observed, average of seven PJM cities; context only, "
                         "not what the agent saw)")
-            st.plotly_chart(weather_chart(w, tr.index.min(), tr.index.max(), day), width="stretch")
+            st.plotly_chart(weather_chart(w, tr.index.min(), tr.index.max(), day), width="stretch",
+                            key="desk-weather")
     if reveal:
         miss_explanation(day)
 
