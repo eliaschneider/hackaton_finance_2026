@@ -13,6 +13,8 @@ REPLAY_DIR and INDEX_DIR env vars override the folders.
 
 from __future__ import annotations
 
+import dataclasses
+
 import os
 from dataclasses import dataclass, field
 from datetime import date
@@ -218,9 +220,10 @@ def event_view(t: Tables, day: date) -> dict:
     from governor.checks import load_policy
     from replay.run import event_level, zone_weights
 
+    names = {f.name for f in dataclasses.fields(IndexRow)}  # the export carries extra columns
     rows = {}
     for r in t.index.to_dict("records"):
-        row = IndexRow.from_dict({**r, "day": _as_day(r["day"])})
+        row = IndexRow.from_dict({**{k: v for k, v in r.items() if k in names}, "day": _as_day(r["day"])})
         rows[(row.day, row.zone)] = row
     headline, top, top_zone = event_level(rows, day, zone_weights())
     ev = load_policy()["checks"]["event_regime"]

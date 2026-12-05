@@ -189,3 +189,19 @@ def test_read_only_disables_approval(demo, monkeypatch):
     monkeypatch.setenv("READ_ONLY", "1")
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert _ok_buttons(at) and all(b.disabled for b in _ok_buttons(at))
+
+
+def test_index_export_with_extra_columns(tmp_path, monkeypatch):
+    # events.index exports more than the IndexRow contract (coverage, per-version confidence);
+    # the dashboard must read it the way replay does, by contract fields only.
+    demo_week.write(tmp_path / "w")
+    idx_dir = tmp_path / "w" / "index"
+    df = pd.read_parquet(idx_dir / "index.parquet")
+    df["coverage"], df["confidence_da"], df["n_observations_rt"] = 1.0, 0.5, 3
+    df.to_parquet(idx_dir / "index.parquet", index=False)
+    monkeypatch.setenv("REPLAY_DIR", str(tmp_path / "w" / "replay"))
+    monkeypatch.setenv("INDEX_DIR", str(idx_dir))
+    t = data.load()
+    ev = data.event_view(t, date(2026, 1, 27))
+    assert 0 <= ev["headline"] <= 100
+    demo_week.event_levels(df)
