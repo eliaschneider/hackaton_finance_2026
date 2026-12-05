@@ -14,7 +14,7 @@ For the presenter. Four stops, about 40 seconds each. Numbers are from the repla
 
 - **Show:** the decision log.
 - **Say:** "The agent asks for 4 to 6 MW an hour. It does not know its limit. The governor allows two orders in full, cuts two to 5 MW, and blocks two because probation allows four hours a day. The four that traded made $1,234."
-- **Approval card:** it is empty in this replay. Say: "An order more than three times the limit goes to a person instead. None was that large."
+- **Approval card:** nothing in this replay was large enough to go to a person. Press **Show an example request**, then **Approve**. Say: "An order more than three times the limit goes to a person. This is an example, labelled as one and not counted: even when a person approves, the order trades at the limit."
 
 ## 3. Disagreement: Tuesday, January 27
 
@@ -26,7 +26,7 @@ For the presenter. Four stops, about 40 seconds each. Numbers are from the repla
 
 ## 4. Authority lost: Friday, January 30
 
-- **Show:** the tier tile at Tier 0 and the authority card's last change.
+- **Show:** the tier tile at Tier 0, the authority card's last change, and the line under the profit chart: the agent made $4,262 simulated on 12 trades, 9 of which made money.
 - **Say:** "On the 27th and 28th demand fell outside the agent's own range most of the day. It was right about direction and wrong about its uncertainty. Two days later, when those results are known, it loses a tier, and then another. Being right once does not keep authority."
 
 **Closing line (10 s):** "We have not shown this agent beats the market. What we built is an agent that only gets authority if its trades work, and loses it when its forecasts stop being honest about their own uncertainty."
