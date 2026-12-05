@@ -12,14 +12,17 @@ Authority tiers from a rolling window of out-of-sample forecast scores.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 
-from contracts.schemas import _Record
+
+class _Row:
+    def to_dict(self) -> dict:
+        return {k: v.isoformat() if isinstance(v, date) else v for k, v in asdict(self).items()}
 
 
 @dataclass(frozen=True)
-class DayScore(_Record):
+class DayScore(_Row):
     """One out-of-sample day, from forecast/score.py.
 
     coverage_80: share of hours with actual inside [q10, q90].
@@ -36,7 +39,7 @@ class DayScore(_Record):
 
 
 @dataclass(frozen=True)
-class TierRow(_Record):
+class TierRow(_Row):
     """One row of out/replay/tiers (TEAM-PLAN section 3; move to contracts/ when agreed).
 
     day: the scored day. Metrics are the window ending that day. earned_tier: after scoring
@@ -114,9 +117,12 @@ def _step(tier: int, today: DayScore, st: dict, days_at_2: int, policy: dict, pr
 
 
 def tier_history(
-    scores: list[DayScore], policy: dict, start_tier: int = 0, model_promoted: bool = True
+    scores: list[DayScore], policy: dict, *, model_promoted: bool, start_tier: int = 0
 ) -> list[TierRow]:
-    """One TierRow per scored day, oldest first. Duplicate days keep the last score."""
+    """One TierRow per scored day, oldest first. Duplicate days keep the last score.
+
+    model_promoted is required: Tier 3 must never be reachable by a forgotten argument.
+    """
     by_day = {s.day: s for s in scores}
     ordered = [by_day[d] for d in sorted(by_day)]
     earned: dict[date, int] = {}
