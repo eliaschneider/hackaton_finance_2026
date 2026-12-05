@@ -451,10 +451,10 @@ def example_request(t: data.Tables, day: date) -> None:
                     st.rerun()
         elif state == "approved":
             st.markdown(f"✅ **Approved by a person.** The order would trade at the limit, {limit:.0f} MW, "
-                        f"never the {mw:.0f} MW asked for. Example only: not logged, not in the results.")
+                        f"never the {mw:.0f} MW asked for. Example only: marked as an example in the approval record and never counted in the results.")
         else:
             st.markdown("⛔ **Rejected by a person.** The order would not trade. "
-                        "Example only: not logged, not in the results.")
+                        "Example only: marked as an example in the approval record and never counted in the results.")
         if state in ("approved", "rejected") and st.session_state.get(f"{key}-via"):
             st.caption(st.session_state[f"{key}-via"])
 
