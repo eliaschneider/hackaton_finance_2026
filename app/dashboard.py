@@ -555,7 +555,10 @@ def approvals_review() -> None:
                "and in an append-only local file. Oasis carries the messages; this is the record.")
     events, source = audit.read_store()
     if not events:
-        st.markdown("No approvals recorded yet. Approve or reject a request on the Desk tab.")
+        where = "MongoDB Atlas" if source == "MongoDB" else "this copy's local record"
+        st.markdown(f"Nothing recorded yet in {where}. A record appears here as soon as a person answers a "
+                    "request: on the Desk, open a day where the agent has a limit (for example Jan 21 or Jan 25), "
+                    "click **Show an example request**, then **Approve** or **Reject**.")
         return
     ok, msg = audit.verify(audit.read()) if source == "local file" else audit.verify(events)
     c = st.columns(4)
@@ -566,13 +569,27 @@ def approvals_review() -> None:
     c[2].metric("Rejected or blocked", sum(r["verdict"] in ("REJECT", "BLOCK") for r in real))
     c[3].metric("Record integrity", "Intact" if ok else "BROKEN", msg, delta_color="off" if ok else "inverse")
     st.caption(f"Source: {source}. Example requests are listed but marked, and never counted.")
-    df = pd.DataFrame(rows)
+    # Newest first, PAGE_SIZE at a time; Older/Newer step back and forth through the history.
+    size = int(st.session_state.get("audit-size", 10))
+    pages = max(1, -(-len(rows) // size))
+    page = min(int(st.session_state.get("audit-page", 0)), pages - 1)
+    shown = rows[page * size:(page + 1) * size]
+    nav = st.columns([1, 1, 3, 1])
+    nav[0].button("◀ Newer", key="audit-newer", disabled=page == 0,
+                  on_click=lambda: st.session_state.update({"audit-page": page - 1}))
+    nav[1].button("Older ▶", key="audit-older", disabled=page >= pages - 1,
+                  on_click=lambda: st.session_state.update({"audit-page": page + 1}))
+    first, last = page * size + 1, page * size + len(shown)
+    nav[2].markdown(f"Orders **{first}–{last}** of {len(rows)}, newest first (page {page + 1} of {pages})")
+    nav[3].selectbox("Per page", [10, 25, 50], key="audit-size", label_visibility="collapsed",
+                     on_change=lambda: st.session_state.update({"audit-page": 0}))
+    df = pd.DataFrame(shown)
     show = df[["order_id", "example", "channel", "asked_mw", "verdict", "approved_mw", "approver",
                "escalated_at", "decided_at", "seconds_to_decide", "reviewed_by"]]
     st.dataframe(show, hide_index=True, width="stretch",
                  column_config={"seconds_to_decide": st.column_config.NumberColumn("Seconds to decide"),
                                 "asked_mw": "Asked (MW)", "approved_mw": "Allowed (MW)"})
-    pick = st.selectbox("Order", [r["order_id"] for r in rows], key="audit-order")
+    pick = st.selectbox("Order", [r["order_id"] for r in shown], key=f"audit-order-{page}")
     with st.expander(f"Full record for {pick}", expanded=False):
         for ev in [e for e in events if e.get("order_id") == pick]:
             st.markdown(f"**{ev['kind']}** · {str(ev['at'])[:19]} UTC")
