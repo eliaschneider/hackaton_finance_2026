@@ -9,7 +9,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from app import data, demo_week
-from contracts.schemas import Decision, Order, Verdict
+from contracts.schemas import Decision, Order, Verdict, load_fixture
 
 ROOT = Path(__file__).resolve().parent.parent
 DASH = str(ROOT / "app" / "dashboard.py")
@@ -228,7 +228,7 @@ def test_authority_story_on_real_replay(monkeypatch):
     monkeypatch.setenv("REPLAY_DIR", str(REAL_REPLAY))
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
-    assert [t.label for t in at.tabs] == ["Desk", "Walkthrough", "About"]
+    assert [t.label for t in at.tabs] == ["Desk", "Approvals", "Walkthrough", "About"]
     earned = [b for b in at.button if b.key == "story-2026-01-20"]
     assert earned and "Authority earned" in earned[0].label
     earned[0].click().run()
@@ -288,3 +288,17 @@ def test_weather_strip_on_real_replay(monkeypatch):
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
     assert any("Weather over the same days" in m.value for m in at.markdown)
+
+
+def test_approvals_tab_shows_the_audit_record(demo):
+    import approval
+    from approval import audit
+
+    approval.answer_now(Order.from_dict(load_fixture("orders")[2].to_dict()),
+                        Decision.from_dict(load_fixture("decisions")[2].to_dict()), approve=True)
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert not at.exception, at.exception
+    labels = {m.label: m.value for m in at.metric}
+    assert labels.get("Record integrity") == "Intact"
+    assert labels.get("Approved") == "1"
+    assert audit.verify(audit.read())[0]

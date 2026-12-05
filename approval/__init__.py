@@ -198,6 +198,11 @@ def record_decision(d: Decision) -> Decision:
                         existing.verdict.value)
             return existing
         _append(d)
+        from approval import audit
+
+        audit.record("decision", d.order_id, verdict=d.verdict.value, approved_mw=d.approved_mw,
+                     reason_codes=list(d.reason_codes), approver=d.approver, tier=d.tier,
+                     tier_limit_mw=d.tier_limit_mw, decided_at=d.decided_at.isoformat())
         return d
 
 
