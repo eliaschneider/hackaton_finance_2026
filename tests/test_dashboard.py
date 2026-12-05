@@ -217,7 +217,9 @@ def test_miss_explanation_shows_under_the_chart_on_storm_days(demo):
 
     if not explanation_for(date(2026, 1, 27)):
         pytest.skip("no cached explanation for Jan 27")
-    at = AppTest.from_file(DASH, default_timeout=60).run()  # opens on Jan 27
+    at = AppTest.from_file(DASH, default_timeout=60).run()  # opens on Jan 27, outcome hidden (U4)
+    assert not any("forecast miss" in e.label for e in at.expander)
+    at.toggle(key="reveal").set_value(True).run()
     assert any("forecast miss" in e.label for e in at.expander)
 
 
@@ -324,3 +326,12 @@ def test_models_tab_without_a_record(demo, tmp_path, monkeypatch):
     at = AppTest.from_file(DASH, default_timeout=60).run()
     assert not at.exception, at.exception
     assert any("No model comparison yet" in m.value for m in at.markdown)
+
+
+def test_each_day_opens_with_the_outcome_hidden(demo):
+    # U4: actual load stays hidden until "Reveal outcome"; moving to another day hides it again.
+    at = AppTest.from_file(DASH, default_timeout=60).run()
+    assert at.toggle(key="reveal").value is False
+    at.toggle(key="reveal").set_value(True).run()
+    [b for b in at.button if b.key == "day-next"][0].click().run()
+    assert at.toggle(key="reveal").value is False
