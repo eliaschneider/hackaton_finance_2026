@@ -1,0 +1,27 @@
+# Risk policy read by governor/ and replay/. Thresholds are our policy choices (spec, Part 3).
+# Values marked "placeholder" are not in the spec; set them before the demo.
+window_days: 14
+
+tiers:
+  0: {name: Observe,   limit_mw: 0,  hours_per_day: 0}
+  1: {name: Probation, limit_mw: 5,  hours_per_day: 4}
+  2: {name: Delegated, limit_mw: 25, hours_per_day: null}
+  3: {name: Extended,  limit_mw: 50, hours_per_day: null}
+
+promotion:            # one tier at a time, at most once per day; a breach drops one tier at once
+  1: {coverage_80: [0.70, 0.90], skill_min: 0.0}
+  2: {coverage_80: [0.75, 0.85], skill_min: 0.05, sign_hit_min: 0.55, no_breach_days: 7}
+  3: {days_at_tier_2: 14, skill_min: 0.10, requires_promoted_model: true}
+
+checks:               # run in this order; first failure decides
+  stale_data_max_age_hours: 30         # placeholder
+  event_regime: {headline_min: 30, any_zone_min: 50, tier_step_down: 1}
+  escalate_if_over_limit_factor: 2.0   # placeholder: > 2x tier limit escalates instead of resizing
+  bid_band_usd: [-50, 500]             # placeholder
+  daily_loss_stop_usd: 5000            # placeholder
+  drawdown_stop_usd: 15000             # placeholder
+  max_adjacent_mw: 100                 # placeholder: MW summed over 3 consecutive hours
+
+sizing:               # d = q50 - pjm_forecast; s = (q90 - q10) / 2.56; trade only if |d| >= s
+  min_ratio: 1.0      # MW = tier limit x factor growing with |d|/s, capped at the limit
+  approval_timeout_s: 120              # placeholder: request_approval returns REJECT after this

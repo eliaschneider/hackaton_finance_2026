@@ -1,0 +1,66 @@
+[
+ {
+  "day": "2026-01-27",
+  "zone": "PEPCO",
+  "closure_da": 62.0,
+  "closure_rt": 91.0,
+  "confidence": 0.94,
+  "n_observations": 5
+ },
+ {
+  "day": "2026-01-27",
+  "zone": "DOM",
+  "closure_da": 48.5,
+  "closure_rt": 86.0,
+  "confidence": 0.9,
+  "n_observations": 6
+ },
+ {
+  "day": "2026-01-27",
+  "zone": "BGE",
+  "closure_da": 40.0,
+  "closure_rt": 78.0,
+  "confidence": 0.85,
+  "n_observations": 4
+ },
+ {
+  "day": "2026-01-27",
+  "zone": "PECO",
+  "closure_da": 0.0,
+  "closure_rt": 35.0,
+  "confidence": 0.7,
+  "n_observations": 1
+ },
+ {
+  "day": "2026-01-27",
+  "zone": "DUQ",
+  "closure_da": 0.0,
+  "closure_rt": 0.0,
+  "confidence": 1.0,
+  "n_observations": 0
+ },
+ {
+  "day": "2026-01-27",
+  "zone": "AEP",
+  "closure_da": 0.0,
+  "closure_rt": 12.0,
+  "confidence": 0.7,
+  "n_observations": 1
+ },
+ {
+  "day": "2026-01-27",
+  "zone": "DEOK",
+  "closure_da": 0.0,
+  "closure_rt": 0.0,
+  "confidence": 1.0,
+  "n_observations": 0
+ },
+ {
+  "day": "2026-01-27",
+  "zone": "COMED",
+  "closure_da": 0.0,
+  "closure_rt": 0.0,
+  "confidence": 1.0,
+  "n_observations": 0
+ }
+]
