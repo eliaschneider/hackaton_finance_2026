@@ -6,6 +6,8 @@ The agent forecasts next-day electricity demand on the PJM grid, compares its fo
 
 **Live demo (no login):** https://8501-agreo2j4f5ycjnn4v7joirjwlq.prod-aws-us-east-1-green.archil.app (hosted on an Archil sandbox; open January 27. Approve/Reject need the presenter's password.)
 
+**Read-only copy on GitHub Pages:** https://eliaschneider.github.io/hackaton_finance_2026/ (the same dashboard running in your browser with stlite; no approvals; first load about 30 s. Built by `python -m app.pages`, published by `.github/workflows/pages.yml` on every push to main.)
+
 > **All trades and all profit and loss are simulated** on historical prices, less a flat $3/MWh trading cost, with no market impact. Nothing is sent to PJM.
 
 ## Why
